@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play Now</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <meta name="description" content="Play Choco Run instantly in your browser or download for Windows and Android." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="games.css" />
+</head>
+<body data-page="choco-run">
+  <!-- Global Ambient Background Layer -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-radial"></div>
+    <div class="watermark-z">
+      <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="watermarkGrad" x1="120" y1="60" x2="680" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065" />
+            <stop offset="50%" stop-color="#a8b0be" stop-opacity="0.025" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <path d="M180 110H615L555 190H372L562 435H205L265 355H435L245 190L180 110Z" fill="url(#watermarkGrad)" />
+      </svg>
+    </div>
+    <svg class="slash-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="slashRight" x1="880" y1="220" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="52%" stop-color="#d5dbe6" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="slashDiag" x1="180" y1="880" x2="1280" y2="90" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="55%" stop-color="#d8dee9" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M 760 280 C 1030 195, 1300 245, 1490 425" stroke="url(#slashRight)" stroke-width="1.5" />
+      <line x1="190" y1="880" x2="1260" y2="95" stroke="url(#slashDiag)" stroke-width="1" />
+    </svg>
+    <canvas id="mist-canvas"></canvas>
+    <div class="cursor-glow" id="cursor-glow"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Zelqorin Interactive Home">
+        <span class="brand-emblem">
+          <img src="assets/logo.jpg" alt="Zelqorin logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">ZELQORIN</span>
+          <span class="brand-sub">
+            <span class="sub-line"></span>
+            <span>INTERACTIVE</span>
+            <span class="sub-line"></span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="games.html" class="nav-link is-active">GAMES</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="games.html" class="mobile-nav-link is-active">GAMES</a>
+      <a href="about.html" class="mobile-nav-link">ABOUT</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+        <div class="back-bar">
+          <a href="games.html" class="back-link">← BACK TO GAMES</a>
+          <div class="stepped-rule" aria-hidden="true">
+            <svg viewBox="0 0 1200 14" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 11 H155 L165 2 H1200" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="play-grid">
+          <!-- Left: Choose How to Play -->
+          <div>
+            <p class="debut-kicker">ZELQORIN ORIGINAL</p>
+            <h1 class="debut-title">CHOCO RUN</h1>
+            <h2 class="choose-heading">Choose How to Play</h2>
+            <p class="choose-sub">Play instantly in your browser or download for your favorite platform.</p>
+
+            <a href="https://zelqorin.itch.io/choco-run-browser-pc" class="browser-play-btn magnetic-btn" id="launch-browser-game-btn">
+              <span class="btn-chrome-sheen" aria-hidden="true"></span>
+              <span class="browser-play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+                  <line x1="2.8" y1="9" x2="21.2" y2="9" />
+                  <line x1="2.8" y1="15" x2="21.2" y2="15" />
+                </svg>
+              </span>
+              <span class="browser-play-copy">
+                <span class="browser-play-title">PLAY NOW ON BROWSER</span>
+                <span class="browser-play-sub">Play Instantly • No Download Required</span>
+              </span>
+            </a>
+
+            <p class="download-kicker">DOWNLOAD FOR DESKTOP &amp; MOBILE</p>
+            <div class="download-cards">
+              <div class="download-card" id="card-windows">
+                <div class="download-card-head">
+                  <span class="download-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 5.4L10.8 4.3V11.4H3V5.4ZM11.7 4.2L21 2.9V11.4H11.7V4.2ZM3 12.3H10.8V19.6L3 18.5V12.3ZM11.7 12.3H21V21L11.7 19.7V12.3Z" />
+                    </svg>
+                  </span>
+                  <div class="download-card-meta">
+                    <strong>Download for Windows</strong>
+                    <span>v1.2.4 • 13 MB</span>
+                  </div>
+                </div>
+                <a href="https://zelqorin.itch.io/choco-run-windows" class="download-action-btn" id="download-windows-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>DOWNLOAD</span>
+                </a>
+              </div>
+
+              <div class="download-card" id="card-android">
+                <div class="download-card-head">
+                  <span class="download-card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M7.6 5.2L6.2 2.8C6 2.5 6.1 2.1 6.4 1.9C6.7 1.7 7.1 1.8 7.3 2.1L8.8 4.6C9.8 4.2 10.9 4 12 4C13.1 4 14.2 4.2 15.2 4.6L16.7 2.1C16.9 1.8 17.3 1.7 17.6 1.9C17.9 2.1 18 2.5 17.8 2.8L16.4 5.2C18.3 6.3 19.6 8.2 19.8 10.5H4.2C4.4 8.2 5.7 6.3 7.6 5.2ZM9 8.3C9.4 8.3 9.7 8 9.7 7.6C9.7 7.2 9.4 6.9 9 6.9C8.6 6.9 8.3 7.2 8.3 7.6C8.3 8 8.6 8.3 9 8.3ZM15 8.3C15.4 8.3 15.7 8 15.7 7.6C15.7 7.2 15.4 6.9 15 6.9C14.6 6.9 14.3 7.2 14.3 7.6C14.3 8 14.6 8.3 15 8.3ZM5.5 11.6H18.5V18.2C18.5 19.1 17.8 19.8 16.9 19.8H16V22.2C16 22.9 15.4 23.5 14.7 23.5C14 23.5 13.4 22.9 13.4 22.2V19.8H10.6V22.2C10.6 22.9 10 23.5 9.3 23.5C8.6 23.5 8 22.9 8 22.2V19.8H7.1C6.2 19.8 5.5 19.1 5.5 18.2V11.6Z" />
+                    </svg>
+                  </span>
+                  <div class="download-card-meta">
+                    <strong>Download for Android</strong>
+                    <span>APK • 318 KB</span>
+                  </div>
+                </div>
+                <a href="https://zelqorin.itch.io/choco-run-android" class="download-action-btn" id="download-android-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>DOWNLOAD</span>
+                </a>
+              </div>
+            </div>
+
+            <p class="support-note">Supports Windows 10/11 &amp; Android 8.0+</p>
+
+            <div class="release-credit">
+              <p>Choco Run is a free-to-play game, released on December 12, 2026.</p>
+              <p>Developed and published by Zelqorin Interactive.</p>
+            </div>
+          </div>
+
+          <!-- Right Framed Game Artwork with Badge & Platform Strip -->
+          <div class="artwork-frame">
+            <div class="artwork-inner">
+              <img src="assets/choco-run.jpg" alt="Choco Run key artwork" />
+              <span class="artwork-corner-badge">PLAYABLE NOW</span>
+              <div class="artwork-platform-strip">
+                <a href="https://zelqorin.itch.io/choco-run-windows" class="artwork-platform-btn" aria-label="Download Choco Run for Windows">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.4L10.8 4.3V11.4H3V5.4ZM11.7 4.2L21 2.9V11.4H11.7V4.2ZM3 12.3H10.8V19.6L3 18.5V12.3ZM11.7 12.3H21V21L11.7 19.7V12.3Z" />
+                  </svg>
+                </a>
+                <a href="https://zelqorin.itch.io/choco-run-android" class="artwork-platform-btn" aria-label="Download Choco Run for Android">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7.6 5.2L6.2 2.8C6 2.5 6.1 2.1 6.4 1.9C6.7 1.7 7.1 1.8 7.3 2.1L8.8 4.6C9.8 4.2 10.9 4 12 4C13.1 4 14.2 4.2 15.2 4.6L16.7 2.1C16.9 1.8 17.3 1.7 17.6 1.9C17.9 2.1 18 2.5 17.8 2.8L16.4 5.2C18.3 6.3 19.6 8.2 19.8 10.5H4.2C4.4 8.2 5.7 6.3 7.6 5.2ZM9 8.3C9.4 8.3 9.7 8 9.7 7.6C9.7 7.2 9.4 6.9 9 6.9C8.6 6.9 8.3 7.2 8.3 7.6C8.3 8 8.6 8.3 9 8.3ZM15 8.3C15.4 8.3 15.7 8 15.7 7.6C15.7 7.2 15.4 6.9 15 6.9C14.6 6.9 14.3 7.2 14.3 7.6C14.3 8 14.6 8.3 15 8.3ZM5.5 11.6H18.5V18.2C18.5 19.1 17.8 19.8 16.9 19.8H16V22.2C16 22.9 15.4 23.5 14.7 23.5C14 23.5 13.4 22.9 13.4 22.2V19.8H10.6V22.2C10.6 22.9 10 23.5 9.3 23.5C8.6 23.5 8 22.9 8 22.2V19.8H7.1C6.2 19.8 5.5 19.1 5.5 18.2V11.6Z" />
+                  </svg>
+                </a>
+                <a href="https://zelqorin.itch.io/choco-run-browser-pc" class="artwork-platform-btn" aria-label="Play Choco Run in Browser">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="12" r="9" />
+                    <ellipse cx="12" cy="12" rx="4" ry="9" />
+                    <line x1="3.5" y1="9" x2="20.5" y2="9" />
+                    <line x1="3.5" y1="15" x2="20.5" y2="15" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="games.js"></script>
+</body>
+</html>
