@@ -1,0 +1,26 @@
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14161e" />
+      <stop offset="100%" stop-color="#050508" />
+    </linearGradient>
+    <linearGradient id="zChrome" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#c5cad6" />
+      <stop offset="56%" stop-color="#646a78" />
+      <stop offset="82%" stop-color="#eef2f8" />
+      <stop offset="100%" stop-color="#8d93a1" />
+    </linearGradient>
+    <linearGradient id="swoosh" x1="8" y1="42" x2="56" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#dfe4ed" />
+      <stop offset="50%" stop-color="#535966" />
+      <stop offset="100%" stop-color="#f7f9fc" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="62" height="62" rx="13" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1" />
+  <path d="M9 43C5 37 12 28 24 23C38 17 53 16 57 21C60 24 56 29 50 33" stroke="url(#swoosh)" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+  <path d="M18 17H51L47 22.5H29L19.5 39H45L41 44.5H10L14 39L32 22.5H14L18 17Z" fill="url(#zChrome)" />
+  <path d="M18 17H51L47 22.5H29" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7" />
+  <path d="M53 12L54 15L57 16L54 17L53 20L52 17L49 16L52 15L53 12Z" fill="#ffffff" />
+</svg>
