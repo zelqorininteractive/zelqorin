@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Us</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <meta name="description" content="Join Zelqorin Interactive. Apply to create games, art, websites, videos, and stories with the studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="join.css" />
+</head>
+<body data-page="join">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-radial"></div>
+    <svg class="slash-arcs join-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="joinArcTL" x1="-30" y1="360" x2="520" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+          <stop offset="45%" stop-color="#9ca3b2" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="joinArcBR" x1="820" y1="890" x2="1480" y2="560" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+          <stop offset="50%" stop-color="#eef2f9" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#7c8392" stop-opacity="0.25" />
+        </linearGradient>
+      </defs>
+      <path d="M-40 430 C 45 255, 225 115, 515 48" stroke="url(#joinArcTL)" stroke-width="5" opacity="0.7" />
+      <path d="M-40 450 C 55 275, 240 132, 535 60" stroke="url(#joinArcTL)" stroke-width="1.2" opacity="0.55" />
+      <path d="M 760 920 C 1020 820, 1265 705, 1480 545" stroke="url(#joinArcBR)" stroke-width="5.5" opacity="0.78" />
+      <path d="M 720 920 C 985 805, 1245 688, 1480 520" stroke="url(#joinArcBR)" stroke-width="1.1" opacity="0.5" />
+    </svg>
+    <canvas id="mist-canvas"></canvas>
+    <div class="cursor-glow" id="cursor-glow"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Zelqorin Interactive Home">
+        <span class="brand-emblem">
+          <img src="assets/logo.png" alt="Zelqorin logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">ZELQORIN</span>
+          <span class="brand-sub">
+            <span class="sub-line"></span>
+            <span>INTERACTIVE</span>
+            <span class="sub-line"></span>
+          </span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="games.html" class="nav-link">GAMES</a>
+        <a href="join.html" class="nav-link is-active">JOIN US</a>
+        <a href="about.html" class="nav-link">ABOUT</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+      <a href="index.html" class="mobile-nav-link">HOME</a>
+      <a href="games.html" class="mobile-nav-link">GAMES</a>
+      <a href="join.html" class="mobile-nav-link is-active">JOIN US</a>
+      <a href="about.html" class="mobile-nav-link">ABOUT</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="join-section">
+      <div class="container join-grid">
+        <div class="join-copy">
+          <p class="join-kicker">JOIN US</p>
+          <h1 class="join-title">Join the Team</h1>
+          <p class="join-lead">Be Part of Something We're Building.</p>
+
+          <div class="join-paragraphs">
+            <p>
+              At Zelqorin Interactive, we believe great ideas can come from anyone. We're an independent game development studio bringing together creative minds who are passionate about games, technology and digital creation.
+            </p>
+            <p>
+              You don't need years of experience or professional qualifications to join us. Whether you create games using AI, design characters, build websites, edit videos or simply have great ideas, there's a place for you here.
+            </p>
+          </div>
+
+          <h2 class="join-roles-heading">Who We're Looking For</h2>
+          <ul class="join-roles">
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 12h4" />
+                  <path d="M8 10v4" />
+                  <rect x="2.5" y="7" width="8" height="10" rx="2" />
+                  <path d="M15.5 9.5h.01" />
+                  <path d="M18.5 12.5h.01" />
+                  <rect x="13" y="7" width="8.5" height="10" rx="4" />
+                </svg>
+              </span>
+              <p><strong>Game Development</strong> — Creating games, gameplay mechanics and interactive experiences.</p>
+            </li>
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v2" />
+                  <path d="M12 19v2" />
+                  <path d="M3 12h2" />
+                  <path d="M19 12h2" />
+                  <path d="M5.6 5.6l1.5 1.5" />
+                  <path d="M16.9 16.9l1.5 1.5" />
+                  <path d="M18.4 5.6l-1.5 1.5" />
+                  <path d="M7.1 16.9l-1.5 1.5" />
+                </svg>
+              </span>
+              <p><strong>Digital Art &amp; Design</strong> — Designing characters, environments, UI and game assets.</p>
+            </li>
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2" />
+                  <rect x="10" y="10" width="4" height="4" />
+                  <path d="M9 2v4" />
+                  <path d="M15 2v4" />
+                  <path d="M9 18v4" />
+                  <path d="M15 18v4" />
+                  <path d="M2 9h4" />
+                  <path d="M2 15h4" />
+                  <path d="M18 9h4" />
+                  <path d="M18 15h4" />
+                </svg>
+              </span>
+              <p><strong>AI-Assisted Creation</strong> — Using AI tools for coding, content creation and development.</p>
+            </li>
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="13" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                </svg>
+              </span>
+              <p><strong>Web Development</strong> — Building websites and digital experiences.</p>
+            </li>
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="2" />
+                  <path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <p><strong>Video &amp; Content Creation</strong> — Creating trailers, announcements and promotional content.</p>
+            </li>
+            <li>
+              <span class="join-role-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 21h4" />
+                  <path d="M12 3a6.5 6.5 0 0 0-3.7 11.8c.5.4.7 1 .7 1.6h6c0-.6.2-1.2.7-1.6A6.5 6.5 0 0 0 12 3z" />
+                </svg>
+              </span>
+              <p><strong>Game Ideas &amp; Storytelling</strong> — Developing concepts, stories and worlds for future games.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="join-stage">
+          <div class="join-gyro" id="gyro-wrap" aria-hidden="true">
+            <canvas id="gyro-canvas"></canvas>
+          </div>
+
+          <aside class="join-card">
+            <div class="join-card-sheen" aria-hidden="true"></div>
+            <h2>Why Join Us?</h2>
+            <ul class="join-reasons">
+              <li>Work on real creative projects.</li>
+              <li>Collaborate with people who share your interests.</li>
+              <li>Learn new skills and explore AI-powered tools.</li>
+              <li>Contribute your ideas and creativity.</li>
+              <li>Get recognition and credit for your contributions.</li>
+            </ul>
+            <p class="join-note">Experience isn't everything. Creativity, dedication and teamwork matter more.</p>
+            <hr class="join-rule" />
+            <h2>Ready to Join?</h2>
+            <p class="join-ready">
+              We're at the beginning of our journey, and we're looking for people who want to grow alongside us. If you're interested in becoming part of Zelqorin Interactive, we'd love to hear from you.
+            </p>
+            <p class="join-motto">Create with us. <strong>Build with us.</strong> Grow with us.</p>
+            <a
+              class="btn-chrome join-apply magnetic-btn"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeBVCGETx_MuAmzSNwk22MmkvxtvDAMkHWKNaZ2pW-oGU1PdA/viewform?usp=sharing&ouid=117322014897053629600"
+            >
+              <span class="btn-chrome-sheen" aria-hidden="true"></span>
+              <span class="btn-label">Apply to Join the Team</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="join-footer">
+    <p>Zelqorin Interactive © 2026. All rights reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="about.js"></script>
+  <script src="join.js"></script>
+</body>
+</html>
