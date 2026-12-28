@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-radial"></div>
+    <div class="watermark-z">
+      <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="watermarkGrad" x1="120" y1="60" x2="680" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.055" />
+            <stop offset="50%" stop-color="#a8b0be" stop-opacity="0.02" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <path d="M180 110H615L555 190H372L562 435H205L265 355H435L245 190L180 110Z" fill="url(#watermarkGrad)" />
+      </svg>
+    </div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+  </div>
+
+  <!-- =====================================================================
+       TWO-STEP AUTHENTICATION GATE (/admin)
+       ===================================================================== -->
+  <section class="auth-gate" id="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="../assets/logo.png" alt="Zelqorin logo" class="auth-logo" />
+        <div class="auth-brand-text">
+          <span class="brand-name">ZELQORIN</span>
+          <span class="auth-tag">ADMIN CONSOLE // RESTRICTED</span>
+        </div>
+      </div>
+
+      <h1 class="auth-title" id="auth-title">Identity Verification</h1>
+      <p class="auth-subtitle" id="auth-subtitle">Enter your authorized studio email to continue.</p>
+
+      <!-- Step 1: Email Verification -->
+      <form id="email-step-form" class="auth-form" novalidate>
+        <label class="admin-field">
+          <span>ADMINISTRATOR EMAIL</span>
+          <input
+            type="email"
+            id="admin-email-input"
+            placeholder="name@domain.com"
+            autocomplete="email"
+            required
+          />
+        </label>
+        <p class="auth-error" id="email-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-chrome btn-full">
+          <span class="btn-chrome-sheen" aria-hidden="true"></span>
+          <span class="btn-label">VERIFY ID</span>
+        </button>
+      </form>
+
+      <!-- Step 2: Password Verification -->
+      <form id="password-step-form" class="auth-form is-hidden" novalidate>
+        <div class="verified-id-pill">
+          <span class="verified-dot"></span>
+          <span id="verified-email-display">kohproshmir@gmail.com</span>
+          <button type="button" class="change-id-btn" id="change-id-btn">CHANGE</button>
+        </div>
+
+        <label class="admin-field">
+          <span>ACCESS PASSWORD</span>
+          <input
+            type="password"
+            id="admin-password-input"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <p class="auth-error" id="password-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-chrome btn-full">
+          <span class="btn-chrome-sheen" aria-hidden="true"></span>
+          <span class="btn-label">UNLOCK DASHBOARD</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <a href="../index.html" class="back-site-link">← Return to Zelqorin Interactive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ADMIN DASHBOARD SHELL
+       ===================================================================== -->
+  <div class="dashboard-shell is-hidden" id="dashboard-shell">
+    <header class="site-header admin-header">
+      <div class="header-inner admin-header-inner">
+        <a href="../index.html" class="brand-lockup" aria-label="Zelqorin Interactive Home">
+          <span class="brand-emblem">
+            <img src="../assets/logo.png" alt="Zelqorin logo" class="brand-logo-img" />
+          </span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name">ZELQORIN</span>
+            <span class="brand-sub">
+              <span class="sub-line"></span>
+              <span>ADMIN PANEL</span>
+              <span class="sub-line"></span>
+            </span>
+          </span>
+        </a>
+
+        <div class="admin-header-actions">
+          <div class="live-pill" title="Active visitors right now">
+            <span class="live-dot"></span>
+            <span id="header-live-count">14 LIVE</span>
+          </div>
+          <span class="admin-user-chip">kohproshmir@gmail.com</span>
+          <a href="../index.html" class="btn-glass btn-compact">VIEW SITE</a>
+          <button type="button" class="btn-glass btn-compact" id="sign-out-btn">SIGN OUT</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="admin-sidebar" aria-label="Dashboard modules">
+        <p class="sidebar-label">MODULES</p>
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-item is-active" data-module="analytics">
+            <span class="sidebar-num">01</span>
+            <span class="sidebar-name">Website Analytics</span>
+            <span class="sidebar-badge is-ready">LIVE</span>
+          </button>
+          <button type="button" class="sidebar-item" data-module="content">
+            <span class="sidebar-num">02</span>
+            <span class="sidebar-name">Content Management</span>
+            <span class="sidebar-badge is-ready">LIVE</span>
+          </button>
+          <button type="button" class="sidebar-item" data-module="management">
+            <span class="sidebar-num">03</span>
+            <span class="sidebar-name">Website Management</span>
+            <span class="sidebar-badge is-ready">LIVE</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-telemetry-box">
+          <p class="sidebar-label">TELEMETRY SOURCE</p>
+          <p class="telemetry-note">
+            Combines studio baseline metrics with real local page views tracked across your site.
+          </p>
+          <div class="telemetry-source-toggle" role="group" aria-label="Telemetry mode">
+            <button type="button" class="source-btn is-active" data-source-mode="combined">COMBINED</button>
+            <button type="button" class="source-btn" data-source-mode="local">LOCAL HITS</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="admin-main">
+        <!-- ===============================================================
+             MODULE 1: WEBSITE ANALYTICS
+             =============================================================== -->
+        <section class="admin-module" id="module-analytics">
+          <div class="module-header">
+            <div>
+              <p class="section-eyebrow">01 / WEBSITE ANALYTICS</p>
+              <h1 class="module-title">Studio Traffic &amp; Audience</h1>
+            </div>
+            <div class="module-controls">
+              <div class="range-tabs" role="tablist" aria-label="Traffic timeframe">
+                <button type="button" class="range-tab is-active" role="tab" aria-selected="true" data-range="daily">DAILY</button>
+                <button type="button" class="range-tab" role="tab" aria-selected="false" data-range="weekly">WEEKLY</button>
+                <button type="button" class="range-tab" role="tab" aria-selected="false" data-range="monthly">MONTHLY</button>
+              </div>
+              <button type="button" class="btn-glass btn-compact" id="refresh-analytics-btn">REFRESH</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">TOTAL VISITORS</span>
+              <strong class="kpi-value" id="kpi-total-visitors">0</strong>
+              <span class="kpi-delta is-up" id="kpi-total-delta">+12.4% vs prior period</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">UNIQUE VISITORS</span>
+              <strong class="kpi-value" id="kpi-unique-visitors">0</strong>
+              <span class="kpi-delta is-up" id="kpi-unique-delta">+8.9% new players</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label" id="kpi-period-label">DAILY TRAFFIC</span>
+              <strong class="kpi-value" id="kpi-period-traffic">0</strong>
+              <span class="kpi-delta" id="kpi-period-sub">Peak window: 18:00 – 22:00</span>
+            </article>
+
+            <article class="kpi-card kpi-card-live">
+              <span class="kpi-label">LIVE VISITORS</span>
+              <div class="kpi-live-row">
+                <span class="live-dot live-dot-lg"></span>
+                <strong class="kpi-value" id="kpi-live-visitors">0</strong>
+              </div>
+              <span class="kpi-delta" id="kpi-live-sub">Active sessions in last 5m</span>
+            </article>
+          </div>
+
+          <div class="panel-card chart-panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title" id="chart-title">Daily Traffic Overview</h2>
+                <p class="panel-sub" id="chart-subtitle">Hover over points to inspect visitor counts</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="legend-dot-total"></i> Total Visitors</span>
+                <span class="legend-item"><i class="legend-dot-unique"></i> Unique Visitors</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="traffic-chart" width="960" height="300"></canvas>
+              <div class="chart-tooltip is-hidden" id="chart-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="analytics-split-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Visitors by Country</h2>
+                  <p class="panel-sub">Geographic distribution of studio traffic</p>
+                </div>
+              </div>
+              <div class="country-list" id="country-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Most Visited Pages</h2>
+                  <p class="panel-sub">Top routes by total views &amp; share</p>
+                </div>
+              </div>
+              <div class="pages-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>PAGE</th>
+                      <th>VIEWS</th>
+                      <th>SHARE</th>
+                      <th>AVG. TIME</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pages-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             MODULE 2: CONTENT MANAGEMENT
+             =============================================================== -->
+        <section class="admin-module is-hidden" id="module-content">
+          <div class="module-header">
+            <div>
+              <p class="section-eyebrow">02 / CONTENT MANAGEMENT</p>
+              <h1 class="module-title">Games, Media &amp; Site Copy</h1>
+            </div>
+            <div class="subtab-bar" role="tablist" aria-label="Content management tabs">
+              <button type="button" class="subtab-btn is-active" data-cms-tab="games">GAMES &amp; DESCRIPTIONS</button>
+              <button type="button" class="subtab-btn" data-cms-tab="screenshots">SCREENSHOTS</button>
+              <button type="button" class="subtab-btn" data-cms-tab="announcements">ANNOUNCEMENTS</button>
+              <button type="button" class="subtab-btn" data-cms-tab="sections">WEBSITE SECTIONS</button>
+            </div>
+          </div>
+
+          <!-- CMS Sub-tab 1: Games & Edit Descriptions -->
+          <div class="cms-pane" id="cms-pane-games">
+            <div class="cms-two-col">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title" id="game-form-title">Add New Game</h2>
+                    <p class="panel-sub">Create a new title or edit an existing game description</p>
+                  </div>
+                  <button type="button" class="btn-glass btn-compact is-hidden" id="cancel-edit-game-btn">NEW GAME</button>
+                </div>
+
+                <form id="cms-game-form" class="admin-form">
+                  <input type="hidden" id="game-edit-id" value="" />
+                  <div class="form-row-2">
+                    <label class="admin-field">
+                      <span>GAME TITLE</span>
+                      <input type="text" id="game-title-input" placeholder="e.g. Choco Run" required />
+                    </label>
+                    <label class="admin-field">
+                      <span>LABEL / KICKER</span>
+                      <input type="text" id="game-kicker-input" placeholder="ZELQORIN ORIGINAL" value="ZELQORIN ORIGINAL" />
+                    </label>
+                  </div>
+
+                  <div class="form-row-2">
+                    <label class="admin-field">
+                      <span>SHORT TAGLINE</span>
+                      <input type="text" id="game-tagline-input" placeholder="2D sweet adventure platformer." required />
+                    </label>
+                    <label class="admin-field">
+                      <span>STATUS BADGE</span>
+                      <select id="game-status-input">
+                        <option value="AVAILABLE NOW">AVAILABLE NOW</option>
+                        <option value="IN DEVELOPMENT">IN DEVELOPMENT</option>
+                        <option value="COMING SOON">COMING SOON</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label class="admin-field">
+                    <span>GAME DESCRIPTION</span>
+                    <textarea id="game-desc-input" rows="3" placeholder="Describe the world, mechanics, and player goal..." required></textarea>
+                  </label>
+
+                  <div class="form-row-2">
+                    <label class="admin-field">
+                      <span>PLATFORMS</span>
+                      <input type="text" id="game-platforms-input" placeholder="Windows / Android / Browser" value="Windows / Android / Browser" />
+                    </label>
+                    <label class="admin-field">
+                      <span>PLAY / ITCH.IO URL</span>
+                      <input type="url" id="game-play-url-input" placeholder="https://zelqorin.itch.io/..." />
+                    </label>
+                  </div>
+
+                  <div class="form-row-2">
+                    <label class="admin-field">
+                      <span>TRAILER URL</span>
+                      <input type="url" id="game-trailer-url-input" placeholder="https://youtu.be/..." />
+                    </label>
+                    <label class="admin-field">
+                      <span>COVER IMAGE PATH / URL</span>
+                      <input type="text" id="game-cover-input" placeholder="assets/choco-run.jpg" value="assets/choco-run.jpg" />
+                    </label>
+                  </div>
+
+                  <button type="submit" class="btn-chrome">
+                    <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                    <span class="btn-label" id="game-submit-label">SAVE GAME</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Published Games Catalog</h2>
+                    <p class="panel-sub">Click Edit to update any game description or details</p>
+                  </div>
+                </div>
+                <div class="cms-item-list" id="cms-games-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMS Sub-tab 2: Upload Screenshots -->
+          <div class="cms-pane is-hidden" id="cms-pane-screenshots">
+            <div class="cms-two-col">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Upload Screenshot</h2>
+                    <p class="panel-sub">Upload an image file from your device or link a URL</p>
+                  </div>
+                </div>
+                <form id="cms-screenshot-form" class="admin-form">
+                  <label class="admin-field">
+                    <span>SELECT GAME</span>
+                    <select id="screenshot-game-select"></select>
+                  </label>
+                  <label class="admin-field">
+                    <span>CAPTION</span>
+                    <input type="text" id="screenshot-caption-input" placeholder="e.g. Rooftop Chase Stage" required />
+                  </label>
+                  <label class="admin-field">
+                    <span>CHOOSE IMAGE FILE (PNG / JPG / WEBP)</span>
+                    <input type="file" id="screenshot-file-input" accept="image/*" />
+                  </label>
+                  <label class="admin-field">
+                    <span>OR IMAGE URL / PATH</span>
+                    <input type="text" id="screenshot-url-input" placeholder="assets/choco-run.jpg or https://..." />
+                  </label>
+                  <button type="submit" class="btn-chrome">
+                    <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                    <span class="btn-label">UPLOAD SCREENSHOT</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Media Gallery</h2>
+                    <p class="panel-sub">Set any screenshot as a game cover or remove unused assets</p>
+                  </div>
+                </div>
+                <div class="screenshot-grid" id="cms-screenshots-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMS Sub-tab 3: Publish Announcements -->
+          <div class="cms-pane is-hidden" id="cms-pane-announcements">
+            <div class="cms-two-col">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Publish Announcement</h2>
+                    <p class="panel-sub">Post studio news, patch notes, or release alerts</p>
+                  </div>
+                </div>
+                <form id="cms-announcement-form" class="admin-form">
+                  <div class="form-row-2">
+                    <label class="admin-field">
+                      <span>HEADLINE</span>
+                      <input type="text" id="ann-title-input" placeholder="e.g. Choco Run v1.2.4 Live Now!" required />
+                    </label>
+                    <label class="admin-field">
+                      <span>CATEGORY</span>
+                      <select id="ann-tag-input">
+                        <option value="RELEASE">RELEASE</option>
+                        <option value="UPDATE">UPDATE</option>
+                        <option value="DEVLOG">DEVLOG</option>
+                        <option value="EVENT">EVENT</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label class="admin-field">
+                    <span>MESSAGE</span>
+                    <textarea id="ann-body-input" rows="4" placeholder="Write your announcement for players..." required></textarea>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="ann-published-input" checked />
+                    <span>Publish immediately on website</span>
+                  </label>
+                  <button type="submit" class="btn-chrome">
+                    <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                    <span class="btn-label">PUBLISH ANNOUNCEMENT</span>
+                  </button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">Studio Announcements</h2>
+                    <p class="panel-sub">Toggle visibility or delete old posts</p>
+                  </div>
+                </div>
+                <div class="cms-item-list" id="cms-announcements-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CMS Sub-tab 4: Update Website Sections -->
+          <div class="cms-pane is-hidden" id="cms-pane-sections">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Update Website Sections</h2>
+                  <p class="panel-sub">Edit live copy across Home and About pages (syncs automatically)</p>
+                </div>
+                <button type="button" class="btn-glass btn-compact" id="reset-sections-btn">RESET DEFAULTS</button>
+              </div>
+
+              <form id="cms-sections-form" class="admin-form">
+                <div class="form-row-2">
+                  <label class="admin-field">
+                    <span>HERO EYEBROW</span>
+                    <input type="text" id="sec-hero-eyebrow" required />
+                  </label>
+                  <label class="admin-field">
+                    <span>ABOUT US HEADING</span>
+                    <input type="text" id="sec-about-heading" required />
+                  </label>
+                </div>
+
+                <label class="admin-field">
+                  <span>HERO SUBTITLE</span>
+                  <textarea id="sec-hero-subtitle" rows="2" required></textarea>
+                </label>
+
+                <div class="form-row-2">
+                  <label class="admin-field">
+                    <span>ABOUT US LEAD LINE</span>
+                    <input type="text" id="sec-about-lead" required />
+                  </label>
+                  <label class="admin-field">
+                    <span>OUR VISION SIGNATURE</span>
+                    <input type="text" id="sec-vision-sig" required />
+                  </label>
+                </div>
+
+                <label class="admin-field">
+                  <span>OUR PHILOSOPHY SUBCOPY</span>
+                  <textarea id="sec-philosophy-copy" rows="2" required></textarea>
+                </label>
+
+                <button type="submit" class="btn-chrome">
+                  <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                  <span class="btn-label">SAVE WEBSITE SECTIONS</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             MODULE 3: WEBSITE MANAGEMENT
+             =============================================================== -->
+        <section class="admin-module is-hidden" id="module-management">
+          <div class="module-header">
+            <div>
+              <p class="section-eyebrow">03 / WEBSITE MANAGEMENT</p>
+              <h1 class="module-title">Inbox, Recruitment &amp; Settings</h1>
+            </div>
+            <div class="subtab-bar" role="tablist" aria-label="Website management tabs">
+              <button type="button" class="subtab-btn is-active" data-mgmt-tab="messages">CONTACT MESSAGES</button>
+              <button type="button" class="subtab-btn" data-mgmt-tab="recruitment">RECRUITMENT</button>
+              <button type="button" class="subtab-btn" data-mgmt-tab="activity">WEBSITE ACTIVITY</button>
+              <button type="button" class="subtab-btn" data-mgmt-tab="socials">SOCIAL LINKS</button>
+            </div>
+          </div>
+
+          <!-- Mgmt Sub-tab 1: Contact Messages -->
+          <div class="mgmt-pane" id="mgmt-pane-messages">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Contact Messages</h2>
+                  <p class="panel-sub">Review player inquiries, press requests, and feedback</p>
+                </div>
+                <div class="range-tabs">
+                  <button type="button" class="range-tab is-active" data-msg-filter="all">ALL</button>
+                  <button type="button" class="range-tab" data-msg-filter="unread">UNREAD</button>
+                  <button type="button" class="range-tab" data-msg-filter="resolved">RESOLVED</button>
+                </div>
+              </div>
+              <div class="cms-item-list" id="mgmt-messages-list"></div>
+            </div>
+          </div>
+
+          <!-- Mgmt Sub-tab 2: Recruitment Applications -->
+          <div class="mgmt-pane is-hidden" id="mgmt-pane-recruitment">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recruitment Applications</h2>
+                  <p class="panel-sub">Track applicants across engineering, art, and game design</p>
+                </div>
+                <div class="range-tabs">
+                  <button type="button" class="range-tab is-active" data-app-filter="all">ALL</button>
+                  <button type="button" class="range-tab" data-app-filter="NEW">NEW</button>
+                  <button type="button" class="range-tab" data-app-filter="SHORTLISTED">SHORTLISTED</button>
+                </div>
+              </div>
+              <div class="cms-item-list" id="mgmt-recruitment-list"></div>
+            </div>
+          </div>
+
+          <!-- Mgmt Sub-tab 3: Website Activity -->
+          <div class="mgmt-pane is-hidden" id="mgmt-pane-activity">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Website Activity Log</h2>
+                  <p class="panel-sub">Live visitor events combined with CMS and admin changes</p>
+                </div>
+                <button type="button" class="btn-glass btn-compact" id="clear-activity-btn">CLEAR ADMIN LOG</button>
+              </div>
+              <div class="activity-feed" id="mgmt-activity-feed"></div>
+            </div>
+          </div>
+
+          <!-- Mgmt Sub-tab 4: Social Media Links -->
+          <div class="mgmt-pane is-hidden" id="mgmt-pane-socials">
+            <div class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Update Social Media &amp; Contact Links</h2>
+                  <p class="panel-sub">Changes sync directly to the Contact cards on your About page</p>
+                </div>
+              </div>
+
+              <form id="mgmt-socials-form" class="admin-form">
+                <div class="form-row-2">
+                  <label class="admin-field">
+                    <span>STUDIO EMAIL</span>
+                    <input type="email" id="soc-email" required />
+                  </label>
+                  <label class="admin-field">
+                    <span>ITCH.IO URL</span>
+                    <input type="url" id="soc-itch" required />
+                  </label>
+                </div>
+
+                <div class="form-row-2">
+                  <label class="admin-field">
+                    <span>TWITTER / X URL</span>
+                    <input type="url" id="soc-twitter" required />
+                  </label>
+                  <label class="admin-field">
+                    <span>TWITTER HANDLE DISPLAY</span>
+                    <input type="text" id="soc-twitter-handle" required />
+                  </label>
+                </div>
+
+                <label class="admin-field">
+                  <span>YOUTUBE CHANNEL URL</span>
+                  <input type="url" id="soc-youtube" required />
+                </label>
+
+                <button type="submit" class="btn-chrome">
+                  <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                  <span class="btn-label">SAVE SOCIAL LINKS</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../analytics.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
