@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Escape</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <meta name="description" content="School Escape by Zelqorin Interactive — currently in development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .dev-status-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .dev-status-card {
+      max-width: 500px;
+      width: 100%;
+      padding: 44px 36px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(19, 22, 30, 0.9) 0%, rgba(8, 9, 13, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 80px rgba(0, 0, 0, 0.85);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .dev-status-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 1.9rem);
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7YMHK8W6CD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7YMHK8W6CD');
+  </script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-radial"></div>
+    <div class="watermark-z">
+      <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="watermarkGrad" x1="120" y1="60" x2="680" y2="540" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065" />
+            <stop offset="50%" stop-color="#a8b0be" stop-opacity="0.025" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        <path d="M180 110H615L555 190H372L562 435H205L265 355H435L245 190L180 110Z" fill="url(#watermarkGrad)" />
+      </svg>
+    </div>
+  </div>
+
+  <main class="dev-status-wrap">
+    <div class="dev-status-card">
+      <p class="dev-status-text">Game is in development.</p>
+      <a href="index.html" class="btn-glass">
+        <span aria-hidden="true">←</span>
+        <span>BACK</span>
+      </a>
+    </div>
+  </main>
+
+  <script src="analytics.js"></script>
+</body>
+</html>

@@ -843,6 +843,126 @@
 }
 
 /* ==========================================================================
+   GOOGLE FORMS SYNC (RECRUITMENT)
+   ========================================================================== */
+
+.sync-panel {
+  margin-bottom: 20px;
+}
+
+.sync-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sync-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sync-status-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sync-status-text.is-error {
+  color: #f49b9b;
+}
+
+.sync-status-text.is-ok {
+  color: #9ae6b4;
+}
+
+.setup-guide {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setup-guide summary {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-silver);
+  cursor: pointer;
+  user-select: none;
+}
+
+.setup-guide summary:hover {
+  color: #ffffff;
+}
+
+.setup-steps {
+  margin: 12px 0 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.code-box-wrap {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 5, 8, 0.9);
+  overflow: hidden;
+}
+
+.code-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.code-box {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #d7e0ee;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.app-extra-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.app-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-field-key {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.app-field-val {
+  font-size: 0.84rem;
+  color: #c8d0de;
+  word-break: break-word;
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 

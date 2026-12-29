@@ -81,11 +81,25 @@
     }
   }
 
-  // Sync CMS updates (sections, game copy, social links) onto public pages
-  try {
-    const rawCms = localStorage.getItem(CMS_KEY);
-    if (!rawCms || pathLower.includes('/admin')) return;
-    const cms = JSON.parse(rawCms);
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function safeUrl(url, fallback = '') {
+    const val = String(url || '').trim();
+    if (!val) return fallback;
+    if (val.startsWith('data:image/') || val.startsWith('assets/') || /^https?:\/\//i.test(val)) {
+      return val;
+    }
+    return fallback;
+  }
+
+  function applyCMS(cms) {
+    if (!cms || pathLower.includes('/admin')) return;
 
     if (cms.sections) {
       const heroEye = document.querySelector('.hero-eyebrow');
@@ -110,12 +124,82 @@
       const tagline = document.querySelector('.debut-tagline');
       const desc = document.querySelector('.debut-desc');
       const img = document.querySelector('.artwork-inner img');
+      const statusPill = document.querySelector('.tag-pills .tag-pill');
+      const playBtn = document.getElementById('play-now-btn');
+      const trailerBtn = document.getElementById('watch-trailer-btn');
+
       if (kicker && g.kicker) kicker.textContent = g.kicker;
       if (title && g.title) title.textContent = g.title;
       if (tagline && g.tagline) tagline.textContent = g.tagline;
       if (desc && g.description) desc.textContent = g.description;
-      if (img && g.cover && (g.cover.startsWith('data:') || g.cover.startsWith('http') || g.cover.startsWith('assets/'))) {
-        img.src = g.cover;
+      if (statusPill && g.status) statusPill.textContent = g.status;
+      if (playBtn && g.playUrl && /^https?:\/\//i.test(g.playUrl)) {
+        playBtn.href = g.playUrl;
+      }
+      if (trailerBtn && g.trailerUrl && /^https?:\/\//i.test(g.trailerUrl)) {
+        trailerBtn.href = g.trailerUrl;
+      }
+      const coverSrc = safeUrl(g.cover);
+      if (img && coverSrc) img.src = coverSrc;
+
+      // Render any additional games added from /admin below the debut title
+      const sectionContainer = document.querySelector('#our-games .container');
+      if (sectionContainer) {
+        let extraWrap = document.getElementById('extra-games-list');
+        const extras = cms.games.slice(1);
+        if (extras.length > 0) {
+          if (!extraWrap) {
+            extraWrap = document.createElement('div');
+            extraWrap.id = 'extra-games-list';
+            sectionContainer.appendChild(extraWrap);
+          }
+          extraWrap.innerHTML = extras
+            .map((game) => {
+              const safeCover = safeUrl(game.cover, 'assets/choco-run.jpg');
+              const playHref = safeUrl(game.playUrl);
+              const trailerHref = safeUrl(game.trailerUrl);
+              return `
+                <div class="debut-grid" style="margin-top: 84px;">
+                  <div class="debut-info">
+                    <p class="debut-kicker">${escapeHtml(game.kicker || 'ZELQORIN ORIGINAL')}</p>
+                    <h2 class="debut-title">${escapeHtml(game.title)}</h2>
+                    <p class="debut-tagline">${escapeHtml(game.tagline)}</p>
+                    <p class="debut-desc">${escapeHtml(game.description)}</p>
+                    <div class="tag-pills">
+                      <span class="tag-pill">${escapeHtml(game.status || 'AVAILABLE NOW')}</span>
+                      <span class="tag-pill">${escapeHtml(game.platforms || 'Windows / Android / Browser')}</span>
+                    </div>
+                    <div class="debut-actions">
+                      ${
+                        playHref
+                          ? `<a href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer" class="btn-chrome magnetic-btn">
+                               <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                               <span class="btn-label">PLAY NOW</span>
+                             </a>`
+                          : ''
+                      }
+                      ${
+                        trailerHref
+                          ? `<a href="${escapeHtml(trailerHref)}" target="_blank" rel="noopener noreferrer" class="btn-glass magnetic-btn">
+                               <span class="btn-label">WATCH TRAILER</span>
+                               <span class="btn-arrow" aria-hidden="true">→</span>
+                             </a>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                  <div class="artwork-frame">
+                    <div class="artwork-inner">
+                      <img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)} artwork" loading="lazy" />
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        } else if (extraWrap) {
+          extraWrap.remove();
+        }
       }
     }
 
@@ -135,7 +219,46 @@
       }
       if (links[2] && cms.socials.youtube) links[2].href = cms.socials.youtube;
     }
+  }
+
+  // 1) Apply cached CMS immediately for instant render
+  try {
+    const rawCms = localStorage.getItem(CMS_KEY);
+    if (rawCms && !pathLower.includes('/admin')) {
+      applyCMS(JSON.parse(rawCms));
+    }
   } catch {
     /* ignore */
+  }
+
+  // 2) Pull latest central CMS from Supabase so every browser sees live updates
+  if (!pathLower.includes('/admin') && window.zelqorinSupabase?.fetchPublicCMS) {
+    window.zelqorinSupabase
+      .fetchPublicCMS()
+      .then((cloud) => {
+        if (!cloud) return;
+        let cached = {};
+        try {
+          cached = JSON.parse(localStorage.getItem(CMS_KEY) || '{}') || {};
+        } catch {
+          cached = {};
+        }
+        const merged = {
+          ...cached,
+          ...(Array.isArray(cloud.games) && cloud.games.length ? { games: cloud.games } : {}),
+          ...(Array.isArray(cloud.announcements) ? { announcements: cloud.announcements } : {}),
+          ...(cloud.sections ? { sections: cloud.sections } : {}),
+          ...(cloud.socials ? { socials: cloud.socials } : {}),
+        };
+        try {
+          localStorage.setItem(CMS_KEY, JSON.stringify(merged));
+        } catch {
+          /* ignore */
+        }
+        applyCMS(merged);
+      })
+      .catch(() => {
+        /* fallback to cached/static HTML silently */
+      });
   }
 })();

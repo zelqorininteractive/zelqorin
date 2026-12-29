@@ -1,0 +1,506 @@
+/* ==========================================================================
+   ZELQORIN INTERACTIVE — Full Home Page Layout
+   ========================================================================== */
+
+.header-cta {
+  padding: 9px 16px;
+  font-size: 11px;
+  border-radius: 999px;
+}
+
+.pill-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 16, 22, 0.78);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #cfd5e2;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8ab4f8;
+  box-shadow: 0 0 8px rgba(138, 180, 248, 0.85);
+}
+
+/* ==========================================================================
+   SECTION 1: HERO
+   ========================================================================== */
+
+.home-hero {
+  position: relative;
+  padding: 54px 0 64px;
+  overflow: hidden;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.home-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.1vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.home-hero-title .muted-line {
+  display: block;
+  color: #9ba2b0;
+  font-weight: 600;
+}
+
+.home-hero-desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #a4aab6;
+  max-width: 540px;
+  margin-bottom: 22px;
+}
+
+.hero-pillars-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-size: 0.88rem;
+  color: #cfd5e2;
+}
+
+.hero-pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-pillar-chip svg {
+  width: 16px;
+  height: 16px;
+  color: #a4adbe;
+}
+
+.hero-pillar-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.home-hero-art {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #07080c;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+}
+
+.home-hero-art img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.home-hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 90% at 55% 45%, transparent 45%, rgba(5, 5, 7, 0.72) 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SECTION 2: WORLDS WE'RE CREATING (2 Game Cards)
+   ========================================================================== */
+
+.home-section {
+  padding: 58px 0;
+  position: relative;
+}
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.home-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.head-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #c2c8d4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.head-link:hover {
+  color: #ffffff;
+  gap: 10px;
+}
+
+.home-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.home-game-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0c10;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s var(--transition-smooth), border-color 0.3s ease;
+}
+
+.home-game-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.home-game-media {
+  position: relative;
+  aspect-ratio: 16 / 9.2;
+  overflow: hidden;
+}
+
+.home-game-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--transition-smooth);
+}
+
+.home-game-card:hover .home-game-media img {
+  transform: scale(1.04);
+}
+
+.home-game-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 6, 9, 0.08) 35%, rgba(6, 7, 10, 0.92) 100%);
+  pointer-events: none;
+}
+
+.home-game-bar {
+  position: relative;
+  padding: 16px 20px 18px;
+  margin-top: -64px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.home-game-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-game-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(18, 21, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e9edf5;
+  flex-shrink: 0;
+}
+
+.home-game-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.home-game-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.home-game-info span {
+  font-size: 0.82rem;
+  color: #aeb5c2;
+}
+
+/* ==========================================================================
+   SECTION 3: THE OPPORTUNITY
+   ========================================================================== */
+
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.opportunity-art {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #08090d;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+}
+
+.opportunity-art img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.opportunity-copy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #a4aab6;
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+.gain-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e6eaf2;
+  margin-bottom: 12px;
+}
+
+.gain-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-bottom: 20px;
+}
+
+.gain-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.87rem;
+  color: #c7cdd8;
+  line-height: 1.45;
+}
+
+.gain-check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #dce2ee;
+  margin-top: 2px;
+}
+
+.opportunity-disclaimer {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #7d8492;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 22px;
+}
+
+/* ==========================================================================
+   SECTION 4: MORE THAN A GAME STUDIO (VISION)
+   ========================================================================== */
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.vision-copy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #a4aab6;
+  margin-top: 12px;
+  margin-bottom: 18px;
+  max-width: 490px;
+}
+
+.vision-motto {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: #d6dce6;
+}
+
+.vision-art {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #07080c;
+}
+
+.vision-art img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   SECTION 5: NEXT CHAPTER CTA BANNER & FOOTER
+   ========================================================================== */
+
+.cta-banner {
+  padding: 34px 36px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(22, 25, 34, 0.86) 0%, rgba(10, 11, 16, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.cta-banner h2 span {
+  color: #a4abb8;
+}
+
+.cta-banner p {
+  font-size: 0.93rem;
+  color: #9ea5b3;
+}
+
+.home-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 6, 9, 0.92);
+  padding: 26px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.home-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.footer-nav-links a:hover {
+  color: #ffffff;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-social-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #aeb5c2;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.footer-social-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .home-hero-grid,
+  .home-games-grid,
+  .opportunity-grid,
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-cta {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding: 34px 0 44px;
+  }
+
+  .home-section {
+    padding: 40px 0;
+  }
+
+  .gain-list {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 26px 22px;
+  }
+}

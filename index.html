@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Home</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
-  <meta name="description" content="An independent game studio driven by imagination, creativity and the desire to build memorable experiences." />
+  <meta name="description" content="Zelqorin Interactive — We don't just create games. We create opportunities." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7YMHK8W6CD"></script>
   <script>
@@ -20,7 +21,7 @@
   </script>
 </head>
 <body>
-  <!-- Global Ambient Background Layer -->
+  <!-- Global Ambient Background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-radial"></div>
     <div class="watermark-z">
@@ -35,29 +36,6 @@
         <path d="M180 110H615L555 190H372L562 435H205L265 355H435L245 190L180 110Z" fill="url(#watermarkGrad)" />
       </svg>
     </div>
-    <svg class="slash-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="slash1" x1="0" y1="160" x2="540" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-          <stop offset="45%" stop-color="#c2c8d4" stop-opacity="0.5" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="slash2" x1="900" y1="220" x2="1440" y2="520" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="50%" stop-color="#d5dbe6" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="slash3" x1="150" y1="780" x2="1280" y2="90" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="55%" stop-color="#d8dee9" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M-40 245 C 120 155, 290 118, 495 108" stroke="url(#slash1)" stroke-width="2.5" />
-      <path d="M-20 262 C 145 170, 315 130, 520 116" stroke="url(#slash1)" stroke-width="0.9" opacity="0.55" />
-      <path d="M 760 295 C 1020 210, 1280 250, 1490 420" stroke="url(#slash2)" stroke-width="1.4" />
-      <line x1="190" y1="880" x2="1260" y2="95" stroke="url(#slash3)" stroke-width="1" />
-    </svg>
     <canvas id="mist-canvas"></canvas>
     <div class="cursor-glow" id="cursor-glow"></div>
   </div>
@@ -87,6 +65,11 @@
         <a href="about.html" class="nav-link" data-nav="about">ABOUT</a>
       </nav>
 
+      <a href="join.html" class="btn-glass header-cta">
+        <span>JOIN OUR TEAM</span>
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+
       <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span>
         <span></span>
@@ -102,63 +85,272 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-content">
-        <p class="hero-eyebrow">INDEPENDENT GAME STUDIO</p>
+    <!-- 1. HERO / OUR MISSION -->
+    <section class="home-hero" id="hero">
+      <div class="container home-hero-grid">
+        <div>
+          <span class="pill-eyebrow"><span class="pill-dot"></span>OUR MISSION</span>
+          <h1 class="home-hero-title">
+            WE DON&rsquo;T JUST<br />
+            CREATE GAMES.
+            <span class="muted-line">WE CREATE OPPORTUNITIES.</span>
+          </h1>
+          <p class="home-hero-desc">
+            An independent game studio bringing ambitious minds together to create games, develop skills and build experiences worth showcasing.
+          </p>
 
-        <h1 class="hero-title">
-          <span class="title-bright">Creating worlds.</span>
-          <span class="title-muted">Defining</span>
-          <span class="title-silver">play.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-          An independent game studio driven by imagination, creativity and the desire to build memorable experiences.
-        </p>
-
-        <div class="hero-actions">
-          <a href="games.html" class="btn-chrome magnetic-btn" id="explore-games-btn">
-            <span class="btn-chrome-sheen" aria-hidden="true"></span>
-            <span class="btn-label">EXPLORE OUR GAMES</span>
-          </a>
-          <a href="about.html" class="btn-glass magnetic-btn" id="our-studio-btn">
-            <span class="btn-label">OUR STUDIO</span>
-            <span class="btn-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-
-        <!-- Bottom Showcase Container with Interactive Real-time 3D Chrome Rings -->
-        <div class="showcase-frame" id="showcase-frame">
-          <div class="showcase-top-sheen" aria-hidden="true"></div>
-          <canvas id="chrome-canvas" aria-label="Interactive 3D liquid chrome sculpture"></canvas>
-          <div class="showcase-vignette" aria-hidden="true"></div>
-
-          <div class="showcase-hud">
-            <span class="hud-hint" id="hud-hint">
-              <span class="hud-dot"></span>
-              DRAG OR MOVE TO SCULPT LIGHT
+          <div class="hero-pillars-inline">
+            <span class="hero-pillar-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="4" />
+                <path d="M6 12h4M8 10v4M15.5 11h.01M18 13h.01" />
+              </svg>
+              <span>Creative Minds</span>
             </span>
-            <div class="hud-modes" role="group" aria-label="Chrome lighting presets">
-              <button type="button" class="hud-mode-btn is-active" data-chrome-mode="obsidian">OBSIDIAN</button>
-              <button type="button" class="hud-mode-btn" data-chrome-mode="lunar">LUNAR</button>
-              <button type="button" class="hud-mode-btn" data-chrome-mode="eclipse">ECLIPSE</button>
-            </div>
+            <span class="hero-pillar-sep" aria-hidden="true"></span>
+            <span class="hero-pillar-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+              </svg>
+              <span>Real Projects</span>
+            </span>
+            <span class="hero-pillar-sep" aria-hidden="true"></span>
+            <span class="hero-pillar-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Shared Growth</span>
+            </span>
           </div>
 
-          <a href="games.html" class="scroll-down-btn" id="scroll-down-btn" aria-label="Explore our games">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <polyline points="19 12 12 19 5 12"></polyline>
-            </svg>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a href="join.html" class="btn-chrome magnetic-btn">
+              <span class="btn-chrome-sheen" aria-hidden="true"></span>
+              <span class="btn-label">JOIN OUR TEAM</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="games.html" class="btn-glass magnetic-btn">
+              <span class="btn-label">EXPLORE GAMES</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="home-hero-art">
+          <img src="assets/home-hero.jpg" alt="Zelqorin Interactive creators overlooking futuristic skyline" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OUR GAMES / WORLDS WE'RE CREATING -->
+    <section class="home-section" id="worlds">
+      <div class="container">
+        <span class="pill-eyebrow"><span class="pill-dot"></span>OUR GAMES</span>
+        <div class="home-section-head">
+          <h2 class="home-section-title">WORLDS WE&rsquo;RE CREATING.</h2>
+          <a href="games.html" class="head-link">Explore our games <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="home-games-grid">
+          <!-- Card 1: Choco Run -->
+          <article class="home-game-card">
+            <div class="home-game-media">
+              <img src="assets/choco-run.jpg" alt="Choco Run key artwork" loading="lazy" />
+              <div class="home-game-overlay"></div>
+            </div>
+            <div class="home-game-bar">
+              <div class="home-game-info">
+                <span class="home-game-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3" />
+                    <path d="M4 10h16M4 15h16M10 4v16M15 4v16" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>Choco Run</h3>
+                  <span>Released • Platformer</span>
+                </div>
+              </div>
+              <a href="choco-run.html" class="btn-chrome" style="padding: 10px 18px;">
+                <span class="btn-chrome-sheen" aria-hidden="true"></span>
+                <span class="btn-label">PLAY NOW</span>
+                <span aria-hidden="true">▸</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: School Escape -->
+          <article class="home-game-card">
+            <div class="home-game-media">
+              <img src="assets/school-escape.jpg" alt="School Escape key artwork" loading="lazy" />
+              <div class="home-game-overlay"></div>
+            </div>
+            <div class="home-game-bar">
+              <div class="home-game-info">
+                <span class="home-game-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3>School Escape</h3>
+                  <span>Upcoming • Adventure</span>
+                </div>
+              </div>
+              <a href="school-escape.html" class="btn-glass" style="padding: 10px 18px;">
+                <span>LEARN MORE</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE OPPORTUNITY -->
+    <section class="home-section" id="opportunity">
+      <div class="container opportunity-grid">
+        <div class="opportunity-art">
+          <img src="assets/home-opportunity.jpg" alt="Zelqorin developers collaborating in dark studio" loading="lazy" />
+        </div>
+
+        <div>
+          <span class="pill-eyebrow"><span class="pill-dot"></span>THE OPPORTUNITY</span>
+          <h2 class="home-section-title">YOUR TALENT DESERVES A PLACE TO GROW.</h2>
+          <p class="opportunity-copy">
+            We&rsquo;re bringing together aspiring developers, designers, artists and creative minds to work on real game projects.
+          </p>
+
+          <p class="gain-kicker">WHAT YOU GAIN:</p>
+          <ul class="gain-list">
+            <li>
+              <svg class="gain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+              <span>Practical experience working on real projects</span>
+            </li>
+            <li>
+              <svg class="gain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+              <span>Opportunities for future job and college applications</span>
+            </li>
+            <li>
+              <svg class="gain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+              <span>Projects to showcase in your portfolio</span>
+            </li>
+            <li>
+              <svg class="gain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+              <span>Recognition for your contributions</span>
+            </li>
+            <li>
+              <svg class="gain-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+              <span>Teamwork and professional collaboration</span>
+            </li>
+          </ul>
+
+          <p class="opportunity-disclaimer">
+            All positions are voluntary and unpaid. Participation does not guarantee employment, admission or any particular career outcome.
+          </p>
+
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSeBVCGETx_MuAmzSNwk22MmkvxtvDAMkHWKNaZ2pW-oGU1PdA/viewform?usp=sharing&ouid=117322014897053629600"
+            class="btn-chrome magnetic-btn"
+          >
+            <span class="btn-chrome-sheen" aria-hidden="true"></span>
+            <span class="btn-label">BECOME PART OF ZELQORIN</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR VISION -->
+    <section class="home-section" id="vision">
+      <div class="container vision-grid">
+        <div>
+          <span class="pill-eyebrow"><span class="pill-dot"></span>OUR VISION</span>
+          <h2 class="home-section-title">MORE THAN A GAME STUDIO.</h2>
+          <p class="vision-copy">
+            A place where ideas become projects, beginners gain experience, and creative people work together to build something meaningful.
+          </p>
+          <p class="vision-motto">Create. Collaborate. Evolve.</p>
+        </div>
+
+        <div class="vision-art">
+          <img src="assets/home-vision.jpg" alt="Lone creator looking toward orbital ring horizon" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEXT CHAPTER CTA -->
+    <section class="home-section" style="padding-top: 12px; padding-bottom: 72px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>THE NEXT CHAPTER STARTS WITH <span>YOU.</span></h2>
+            <p>Whether you&rsquo;re a developer, artist, designer or someone eager to learn, there&rsquo;s room to contribute.</p>
+          </div>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSeBVCGETx_MuAmzSNwk22MmkvxtvDAMkHWKNaZ2pW-oGU1PdA/viewform?usp=sharing&ouid=117322014897053629600"
+            class="btn-chrome magnetic-btn"
+          >
+            <span class="btn-chrome-sheen" aria-hidden="true"></span>
+            <span class="btn-label">JOIN ZELQORIN INTERACTIVE</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- FOOTER -->
+  <footer class="home-footer">
+    <div class="container home-footer-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Zelqorin Interactive Home">
+        <span class="brand-emblem" style="width: 44px; height: 34px;">
+          <img src="assets/logo.png" alt="Zelqorin logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">ZELQORIN</span>
+          <span class="brand-sub">
+            <span class="sub-line"></span>
+            <span>INTERACTIVE</span>
+            <span class="sub-line"></span>
+          </span>
+        </span>
+      </a>
+
+      <div class="footer-nav-links">
+        <a href="index.html">HOME</a>
+        <a href="games.html">GAMES</a>
+        <a href="join.html">JOIN US</a>
+        <a href="about.html">ABOUT</a>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://youtube.com/@zelqorininteractive?si=UeHGqtXwWJwADtBa" class="footer-social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.92 4.78 12 4.78 12 4.78s-5.92 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.72.46 7.64.46 7.64.46s5.92 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15V9l5.2 3L10 15z"/></svg>
+        </a>
+        <a href="https://zelqorin.itch.io/" class="footer-social-link" aria-label="Itch.io">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9l1.5-4h13L20 9v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1-2-2V9z"/><path d="M5 13v6h14v-6"/></svg>
+        </a>
+        <a href="https://twitter.com/ZELQORIN1" class="footer-social-link" aria-label="Twitter / X">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="about.html#contact" class="footer-social-link" aria-label="Contact Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
   <script src="analytics.js"></script>
   <script src="app.js"></script>
 </body>

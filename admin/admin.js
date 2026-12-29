@@ -6,10 +6,11 @@
   'use strict';
 
   const AUTHORIZED_EMAIL = 'kohproshmir@gmail.com';
-  const AUTHORIZED_PASS_LOWER = 'hohonushkimaster61';
-  const SESSION_AUTH_KEY = 'zelqorin_admin_unlocked';
   const TELEMETRY_KEY = 'zelqorin_analytics_v1';
   const CMS_KEY = 'zelqorin_cms_v1';
+  const sb = window.zelqorinSupabase?.client || null;
+  const sbHelpers = window.zelqorinSupabase || null;
+  let cmsLoadedFromCloud = false;
 
   const authGate = document.getElementById('auth-gate');
   const dashboardShell = document.getElementById('dashboard-shell');
@@ -25,9 +26,6 @@
   const cursorGlow = document.getElementById('cursor-glow');
 
   let toastTimer = null;
-  let currentRange = 'daily';
-  let currentSourceMode = 'combined';
-  let activeChartPoints = [];
   let msgFilter = 'all';
   let appFilter = 'all';
 
@@ -133,6 +131,12 @@
         ts: Date.now() - 86400000 * 2,
       },
     ],
+    recruitmentConfig: {
+      endpointUrl: '',
+      sheetUrl: '',
+      lastSyncedAt: 0,
+      lastError: '',
+    },
     recruitment: [
       {
         id: 'app-1',
@@ -142,6 +146,7 @@
         portfolio: 'https://github.com/hamzadev',
         status: 'NEW',
         ts: Date.now() - 3600000 * 8,
+        isSample: true,
       },
       {
         id: 'app-2',
@@ -151,6 +156,7 @@
         portfolio: 'https://artstation.com/aminanoor',
         status: 'SHORTLISTED',
         ts: Date.now() - 86400000 * 3,
+        isSample: true,
       },
     ],
     activityLog: [
@@ -171,6 +177,7 @@
         ...parsed,
         sections: { ...DEFAULT_CMS.sections, ...(parsed.sections || {}) },
         socials: { ...DEFAULT_CMS.socials, ...(parsed.socials || {}) },
+        recruitmentConfig: { ...DEFAULT_CMS.recruitmentConfig, ...(parsed.recruitmentConfig || {}) },
       };
     } catch {
       return structuredClone(DEFAULT_CMS);
@@ -190,8 +197,48 @@
     }
   }
 
+  async function syncCMSFromSupabase() {
+    if (!sb || !sbHelpers) return false;
+    try {
+      const [gamesRes, annRes, settingsRes] = await Promise.all([
+        sb.from('games').select('*').order('sort_order', { ascending: true }).order('created_at', { ascending: true }),
+        sb.from('announcements').select('*').order('created_at', { ascending: false }),
+        sb.from('site_settings').select('key, value'),
+      ]);
+
+      if (gamesRes.error) throw gamesRes.error;
+      if (annRes.error) throw annRes.error;
+      if (settingsRes.error) throw settingsRes.error;
+
+      const cms = loadCMS();
+      cms.games = Array.isArray(gamesRes.data) ? gamesRes.data.map(sbHelpers.rowToGame) : cms.games;
+      cms.announcements = Array.isArray(annRes.data)
+        ? annRes.data.map(sbHelpers.rowToAnnouncement)
+        : cms.announcements;
+
+      if (Array.isArray(settingsRes.data)) {
+        for (const row of settingsRes.data) {
+          if (row.key === 'sections' && row.value) {
+            cms.sections = { ...DEFAULT_CMS.sections, ...row.value };
+          }
+          if (row.key === 'socials' && row.value) {
+            cms.socials = { ...DEFAULT_CMS.socials, ...row.value };
+          }
+        }
+      }
+
+      saveCMS(cms);
+      cmsLoadedFromCloud = true;
+      return true;
+    } catch (err) {
+      console.error('Supabase CMS sync failed:', err);
+      showToast(`Cloud sync error: ${err.message || 'Check Supabase connection.'}`);
+      return false;
+    }
+  }
+
   /* ------------------------------------------------------------------------
-     2. TWO-STEP AUTHENTICATION GATE
+     2. TWO-STEP AUTHENTICATION GATE (Supabase Auth)
      ------------------------------------------------------------------------ */
 
   function showEmailStep() {
@@ -209,21 +256,24 @@
     passwordForm.classList.remove('is-hidden');
     document.getElementById('verified-email-display').textContent = email;
     authTitle.textContent = 'Security Clearance';
-    authSubtitle.textContent = 'Identity confirmed. Enter your password to unlock.';
+    authSubtitle.textContent = 'Identity confirmed. Enter your Supabase admin password to unlock.';
     emailError.textContent = '';
     setTimeout(() => passwordInput.focus(), 60);
   }
 
-  function unlockDashboard() {
-    sessionStorage.setItem(SESSION_AUTH_KEY, '1');
+  async function unlockDashboard(toastMsg = 'Welcome back to Zelqorin Admin.') {
     authGate.classList.add('is-hidden');
     dashboardShell.classList.remove('is-hidden');
     renderAll();
-    showToast('Welcome back to Zelqorin Admin.');
+    const ok = await syncCMSFromSupabase();
+    if (ok) renderAll();
+    showToast(ok ? toastMsg : 'Signed in (offline cache shown).');
   }
 
-  function lockDashboard() {
-    sessionStorage.removeItem(SESSION_AUTH_KEY);
+  async function lockDashboard() {
+    if (sb) {
+      await sb.auth.signOut().catch(() => {});
+    }
     dashboardShell.classList.add('is-hidden');
     authGate.classList.remove('is-hidden');
     showEmailStep();
@@ -240,18 +290,35 @@
     showPasswordStep(AUTHORIZED_EMAIL);
   });
 
-  passwordForm?.addEventListener('submit', (e) => {
+  passwordForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const enteredPass = (passwordInput.value || '').trim().toLowerCase();
-    if (enteredPass !== AUTHORIZED_PASS_LOWER) {
-      passwordError.textContent = 'Incorrect password. Please try again.';
-      passwordInput.focus();
+    const enteredPass = passwordInput.value || '';
+    if (!sb) {
+      passwordError.textContent = 'Supabase client failed to load. Refresh the page.';
       return;
     }
+    const submitBtn = passwordForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
     passwordError.textContent = '';
-    const cms = loadCMS();
-    saveCMS(cms, 'Admin signed in (kohproshmir@gmail.com)');
-    unlockDashboard();
+
+    try {
+      const { error } = await sb.auth.signInWithPassword({
+        email: AUTHORIZED_EMAIL,
+        password: enteredPass,
+      });
+      if (error) {
+        passwordError.textContent = error.message || 'Incorrect password. Please try again.';
+        passwordInput.focus();
+        return;
+      }
+      const cms = loadCMS();
+      saveCMS(cms, 'Admin signed in via Supabase Auth (kohproshmir@gmail.com)');
+      await unlockDashboard('Signed in — synced with Supabase.');
+    } catch (err) {
+      passwordError.textContent = err.message || 'Sign-in failed. Please try again.';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   document.getElementById('change-id-btn')?.addEventListener('click', showEmailStep);
@@ -263,7 +330,6 @@
 
   const sidebarItems = document.querySelectorAll('[data-module]');
   const modules = {
-    analytics: document.getElementById('module-analytics'),
     content: document.getElementById('module-content'),
     management: document.getElementById('module-management'),
   };
@@ -275,7 +341,6 @@
       Object.entries(modules).forEach(([key, el]) => {
         el?.classList.toggle('is-hidden', key !== target);
       });
-      if (target === 'analytics') renderAnalytics();
       if (target === 'content') renderCMS();
       if (target === 'management') renderManagement();
     });
@@ -302,256 +367,18 @@
     });
   });
 
-  /* ------------------------------------------------------------------------
-     4. STEP 1 — WEBSITE ANALYTICS
-     ------------------------------------------------------------------------ */
-
-  const BASELINE = {
-    totalVisitors: 14820,
-    uniqueVisitors: 9410,
-    liveBase: 14,
-    ranges: {
-      daily: {
-        label: 'DAILY TRAFFIC',
-        chartTitle: 'Daily Traffic Overview (Last 7 Days)',
-        delta: '+12.4% vs previous week',
-        sub: 'Peak window: 18:00 – 22:00 UTC',
-        points: [
-          { label: 'Mon', total: 480, unique: 320 },
-          { label: 'Tue', total: 560, unique: 375 },
-          { label: 'Wed', total: 640, unique: 410 },
-          { label: 'Thu', total: 590, unique: 390 },
-          { label: 'Fri', total: 820, unique: 540 },
-          { label: 'Sat', total: 1090, unique: 710 },
-          { label: 'Sun', total: 960, unique: 635 },
-        ],
-      },
-      weekly: {
-        label: 'WEEKLY TRAFFIC',
-        chartTitle: 'Weekly Traffic Overview (Last 6 Weeks)',
-        delta: '+18.7% vs previous 6 weeks',
-        sub: 'Choco Run launch spike recorded',
-        points: [
-          { label: 'Wk 1', total: 1620, unique: 1080 },
-          { label: 'Wk 2', total: 1940, unique: 1290 },
-          { label: 'Wk 3', total: 2210, unique: 1440 },
-          { label: 'Wk 4', total: 2790, unique: 1810 },
-          { label: 'Wk 5', total: 3120, unique: 2040 },
-          { label: 'Wk 6', total: 3140, unique: 1750 },
-        ],
-      },
-      monthly: {
-        label: 'MONTHLY TRAFFIC',
-        chartTitle: 'Monthly Traffic Overview (Last 6 Months)',
-        delta: '+34.2% quarter over quarter',
-        sub: 'Steady organic & itch.io growth',
-        points: [
-          { label: 'Jul', total: 1120, unique: 740 },
-          { label: 'Aug', total: 1580, unique: 1010 },
-          { label: 'Sep', total: 2140, unique: 1380 },
-          { label: 'Oct', total: 2680, unique: 1710 },
-          { label: 'Nov', total: 3390, unique: 2150 },
-          { label: 'Dec', total: 3910, unique: 2420 },
-        ],
-      },
-    },
-    countries: [
-      { name: 'United States', visits: 4820 },
-      { name: 'Pakistan', visits: 3290 },
-      { name: 'United Kingdom', visits: 2140 },
-      { name: 'Germany', visits: 1680 },
-      { name: 'Canada', visits: 1490 },
-      { name: 'Japan', visits: 1400 },
-    ],
-    pages: [
-      { name: 'Home (/index.html)', views: 6120, avgTime: '1m 48s' },
-      { name: 'Games (/games.html)', views: 4180, avgTime: '2m 15s' },
-      { name: 'Play Now (/choco-run.html)', views: 2790, avgTime: '3m 42s' },
-      { name: 'About (/about.html)', views: 1160, avgTime: '1m 54s' },
-      { name: 'Join Us (/join.html)', views: 570, avgTime: '2m 08s' },
-    ],
-  };
-
   function readLocalTelemetry() {
     try {
       const raw = localStorage.getItem(TELEMETRY_KEY);
-      if (!raw) return { liveHits: 0, uniqueVisitors: [], pageHits: {}, countryHits: {}, recentEvents: [], lastHeartbeat: Date.now() };
+      if (!raw) return { recentEvents: [] };
       return JSON.parse(raw);
     } catch {
-      return { liveHits: 0, uniqueVisitors: [], pageHits: {}, countryHits: {}, recentEvents: [], lastHeartbeat: Date.now() };
+      return { recentEvents: [] };
     }
   }
-
-  function formatNumber(n) {
-    return Number(n || 0).toLocaleString('en-US');
-  }
-
-  function renderAnalytics() {
-    const local = readLocalTelemetry();
-    const isCombined = currentSourceMode === 'combined';
-
-    const localHits = local.liveHits || 0;
-    const localUnique = Array.isArray(local.uniqueVisitors) ? local.uniqueVisitors.length : 0;
-    const isActiveNow = Date.now() - (local.lastHeartbeat || 0) < 5 * 60 * 1000;
-
-    const totalVisitors = isCombined ? BASELINE.totalVisitors + localHits : localHits;
-    const uniqueVisitors = isCombined ? BASELINE.uniqueVisitors + localUnique : localUnique;
-    const liveCount = isCombined ? BASELINE.liveBase + (isActiveNow ? 1 : 0) : isActiveNow ? 1 : 0;
-
-    const rangeCfg = BASELINE.ranges[currentRange];
-    const points = rangeCfg.points.map((p, idx, arr) => {
-      if (!isCombined) {
-        return { label: p.label, total: idx === arr.length - 1 ? localHits : 0, unique: idx === arr.length - 1 ? localUnique : 0 };
-      }
-      if (idx === arr.length - 1) {
-        return { label: p.label, total: p.total + localHits, unique: p.unique + localUnique };
-      }
-      return p;
-    });
-
-    const periodTraffic = points.reduce((sum, p) => sum + p.total, 0);
-
-    document.getElementById('kpi-total-visitors').textContent = formatNumber(totalVisitors);
-    document.getElementById('kpi-unique-visitors').textContent = formatNumber(uniqueVisitors);
-    document.getElementById('kpi-period-label').textContent = rangeCfg.label;
-    document.getElementById('kpi-period-traffic').textContent = formatNumber(periodTraffic);
-    document.getElementById('kpi-period-sub').textContent = isCombined ? rangeCfg.sub : `${localHits} local page views recorded`;
-    document.getElementById('kpi-total-delta').textContent = isCombined ? rangeCfg.delta : 'Real-time local browser storage';
-    document.getElementById('kpi-live-visitors').textContent = formatNumber(liveCount);
-    document.getElementById('header-live-count').textContent = `${liveCount} LIVE`;
-    document.getElementById('chart-title').textContent = rangeCfg.chartTitle;
-
-    const countryMap = new Map();
-    if (isCombined) BASELINE.countries.forEach((c) => countryMap.set(c.name, c.visits));
-    Object.entries(local.countryHits || {}).forEach(([name, count]) => countryMap.set(name, (countryMap.get(name) || 0) + count));
-
-    const countries = [...countryMap.entries()].map(([name, visits]) => ({ name, visits })).sort((a, b) => b.visits - a.visits);
-    const totalCountryVisits = Math.max(1, countries.reduce((s, c) => s + c.visits, 0));
-
-    document.getElementById('country-list').innerHTML = countries.length
-      ? countries
-          .map((c) => {
-            const pct = ((c.visits / totalCountryVisits) * 100).toFixed(1);
-            return `<div class="country-row"><div class="country-meta"><span>${escapeHtml(c.name)}</span><span>${formatNumber(c.visits)} (${pct}%)</span></div><div class="country-bar-track"><div class="country-bar-fill" style="width:${pct}%;"></div></div></div>`;
-          })
-          .join('')
-      : '<p class="panel-sub">No local visits recorded yet.</p>';
-
-    const pageMap = new Map();
-    if (isCombined) BASELINE.pages.forEach((p) => pageMap.set(p.name, { views: p.views, avgTime: p.avgTime }));
-    Object.entries(local.pageHits || {}).forEach(([name, count]) => {
-      const prev = pageMap.get(name) || { views: 0, avgTime: '1m 30s' };
-      pageMap.set(name, { views: prev.views + count, avgTime: prev.avgTime });
-    });
-
-    const pages = [...pageMap.entries()].map(([name, info]) => ({ name, views: info.views, avgTime: info.avgTime })).sort((a, b) => b.views - a.views);
-    const totalPageViews = Math.max(1, pages.reduce((s, p) => s + p.views, 0));
-
-    document.getElementById('pages-table-body').innerHTML = pages.length
-      ? pages
-          .map((p) => {
-            const share = ((p.views / totalPageViews) * 100).toFixed(1);
-            return `<tr><td class="page-name-cell">${escapeHtml(p.name)}</td><td>${formatNumber(p.views)}</td><td>${share}%</td><td>${p.avgTime}</td></tr>`;
-          })
-          .join('')
-      : '<tr><td colspan="4">Visit pages on your site to populate local hits.</td></tr>';
-
-    drawTrafficChart(points);
-  }
-
-  const chartCanvas = document.getElementById('traffic-chart');
-  const chartTooltip = document.getElementById('chart-tooltip');
-
-  function drawTrafficChart(points) {
-    if (!chartCanvas) return;
-    const ctx = chartCanvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = chartCanvas.clientWidth || 860;
-    const h = chartCanvas.clientHeight || 290;
-    chartCanvas.width = w * dpr;
-    chartCanvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-
-    const pad = { top: 24, right: 24, bottom: 36, left: 54 };
-    const plotW = Math.max(100, w - pad.left - pad.right);
-    const plotH = Math.max(80, h - pad.top - pad.bottom);
-    const maxVal = Math.max(10, ...points.map((p) => p.total)) * 1.15;
-
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.lineWidth = 1;
-    ctx.font = '11px Inter, sans-serif';
-    ctx.fillStyle = '#6e7584';
-
-    for (let i = 0; i <= 4; i++) {
-      const y = pad.top + (plotH * i) / 4;
-      ctx.beginPath();
-      ctx.moveTo(pad.left, y);
-      ctx.lineTo(w - pad.right, y);
-      ctx.stroke();
-      ctx.textAlign = 'right';
-      ctx.fillText(formatNumber(Math.round(maxVal * (1 - i / 4))), pad.left - 10, y + 4);
-    }
-
-    const groupW = plotW / Math.max(1, points.length);
-    const barW = Math.min(28, groupW * 0.28);
-    activeChartPoints = [];
-
-    points.forEach((p, idx) => {
-      const cx = pad.left + groupW * idx + groupW / 2;
-      const totalH = (p.total / maxVal) * plotH;
-      const uniqueH = (p.unique / maxVal) * plotH;
-      const totalY = pad.top + plotH - totalH;
-      const uniqueY = pad.top + plotH - uniqueH;
-
-      const gradTotal = ctx.createLinearGradient(0, totalY, 0, pad.top + plotH);
-      gradTotal.addColorStop(0, '#f4f7fc');
-      gradTotal.addColorStop(1, '#6f7787');
-      ctx.fillStyle = gradTotal;
-      ctx.beginPath();
-      ctx.roundRect(cx - barW - 2, totalY, barW, totalH, [4, 4, 0, 0]);
-      ctx.fill();
-
-      ctx.fillStyle = 'rgba(130, 140, 158, 0.45)';
-      ctx.beginPath();
-      ctx.roundRect(cx + 2, uniqueY, barW, uniqueH, [4, 4, 0, 0]);
-      ctx.fill();
-
-      ctx.fillStyle = '#9aa1af';
-      ctx.textAlign = 'center';
-      ctx.fillText(p.label, cx, h - 12);
-
-      activeChartPoints.push({ cx, topY: totalY, label: p.label, total: p.total, unique: p.unique });
-    });
-  }
-
-  chartCanvas?.addEventListener('pointermove', (e) => {
-    if (!activeChartPoints.length || !chartTooltip) return;
-    const rect = chartCanvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    let nearest = activeChartPoints[0];
-    let minDist = Infinity;
-    for (const pt of activeChartPoints) {
-      const d = Math.abs(mx - pt.cx);
-      if (d < minDist) {
-        minDist = d;
-        nearest = pt;
-      }
-    }
-    if (minDist < 70) {
-      chartTooltip.classList.remove('is-hidden');
-      chartTooltip.style.left = `${nearest.cx}px`;
-      chartTooltip.style.top = `${Math.max(46, nearest.topY)}px`;
-      chartTooltip.innerHTML = `<strong>${escapeHtml(nearest.label)}</strong> • Total: ${formatNumber(nearest.total)} | Unique: ${formatNumber(nearest.unique)}`;
-    } else {
-      chartTooltip.classList.add('is-hidden');
-    }
-  });
-
-  chartCanvas?.addEventListener('pointerleave', () => chartTooltip?.classList.add('is-hidden'));
 
   /* ------------------------------------------------------------------------
-     5. STEP 2 — CONTENT MANAGEMENT (Games, Screenshots, Announcements, Sections)
+     4. STEP 2 — CONTENT MANAGEMENT (Games, Screenshots, Announcements, Sections)
      ------------------------------------------------------------------------ */
 
   function renderCMS() {
@@ -606,13 +433,21 @@
       });
 
       gamesList.querySelectorAll('[data-delete-game]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
+          const gameId = btn.dataset.deleteGame;
           const next = loadCMS();
-          const target = next.games.find((x) => x.id === btn.dataset.deleteGame);
-          next.games = next.games.filter((x) => x.id !== btn.dataset.deleteGame);
+          const target = next.games.find((x) => x.id === gameId);
+          if (sb) {
+            const { error } = await sb.from('games').delete().eq('id', gameId);
+            if (error) {
+              showToast(`Delete failed: ${error.message}`);
+              return;
+            }
+          }
+          next.games = next.games.filter((x) => x.id !== gameId);
           saveCMS(next, `Removed game: ${target?.title || 'Untitled'}`);
           renderCMS();
-          showToast('Game removed.');
+          showToast('Game removed from Supabase.');
         });
       });
     }
@@ -646,15 +481,23 @@
         : '<p class="panel-sub">No screenshots uploaded yet.</p>';
 
       ssGrid.querySelectorAll('[data-set-cover]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const next = loadCMS();
           const ss = next.screenshots.find((x) => x.id === btn.dataset.setCover);
           const game = next.games.find((g) => g.id === ss?.gameId);
           if (ss && game) {
-            game.cover = ss.publicSrc || ss.src;
+            const newCover = ss.publicSrc || ss.src;
+            if (sb) {
+              const { error } = await sb.from('games').update({ cover: newCover }).eq('id', game.id);
+              if (error) {
+                showToast(`Cover update failed: ${error.message}`);
+                return;
+              }
+            }
+            game.cover = newCover;
             saveCMS(next, `Updated cover image for ${game.title}`);
             renderCMS();
-            showToast(`Updated cover for ${game.title}.`);
+            showToast(`Updated cover for ${game.title} in Supabase.`);
           }
         });
       });
@@ -694,11 +537,22 @@
         : '<p class="panel-sub">No announcements yet.</p>';
 
       annList.querySelectorAll('[data-toggle-ann]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const next = loadCMS();
           const ann = next.announcements.find((x) => x.id === btn.dataset.toggleAnn);
           if (ann) {
-            ann.published = !ann.published;
+            const nextPublished = !ann.published;
+            if (sb) {
+              const { error } = await sb
+                .from('announcements')
+                .update({ published: nextPublished })
+                .eq('id', ann.id);
+              if (error) {
+                showToast(`Update failed: ${error.message}`);
+                return;
+              }
+            }
+            ann.published = nextPublished;
             saveCMS(next, `${ann.published ? 'Published' : 'Unpublished'} announcement: ${ann.title}`);
             renderCMS();
             showToast(ann.published ? 'Announcement published.' : 'Moved to drafts.');
@@ -707,9 +561,17 @@
       });
 
       annList.querySelectorAll('[data-del-ann]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
+          const annId = btn.dataset.delAnn;
+          if (sb) {
+            const { error } = await sb.from('announcements').delete().eq('id', annId);
+            if (error) {
+              showToast(`Delete failed: ${error.message}`);
+              return;
+            }
+          }
           const next = loadCMS();
-          next.announcements = next.announcements.filter((x) => x.id !== btn.dataset.delAnn);
+          next.announcements = next.announcements.filter((x) => x.id !== annId);
           saveCMS(next, 'Deleted an announcement');
           renderCMS();
           showToast('Announcement deleted.');
@@ -736,10 +598,16 @@
 
   document.getElementById('cancel-edit-game-btn')?.addEventListener('click', resetGameForm);
 
-  document.getElementById('cms-game-form')?.addEventListener('submit', (e) => {
+  document.getElementById('cms-game-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const cms = loadCMS();
     const editId = document.getElementById('game-edit-id').value;
+    const existing = editId ? cms.games.find((g) => g.id === editId) : null;
+    const sortOrder =
+      typeof existing?.sortOrder === 'number'
+        ? existing.sortOrder
+        : cms.games.reduce((max, g) => Math.max(max, g.sortOrder || 0), -1) + 1;
+
     const payload = {
       id: editId || 'game-' + Date.now().toString(36),
       title: document.getElementById('game-title-input').value.trim(),
@@ -751,17 +619,28 @@
       playUrl: document.getElementById('game-play-url-input').value.trim(),
       trailerUrl: document.getElementById('game-trailer-url-input').value.trim(),
       cover: document.getElementById('game-cover-input').value.trim() || 'assets/choco-run.jpg',
+      sortOrder,
     };
+
+    if (sb && sbHelpers) {
+      const { error } = await sb.from('games').upsert(sbHelpers.gameToRow(payload, sortOrder), {
+        onConflict: 'id',
+      });
+      if (error) {
+        showToast(`Save failed: ${error.message}`);
+        return;
+      }
+    }
 
     if (editId) {
       const idx = cms.games.findIndex((g) => g.id === editId);
       if (idx !== -1) cms.games[idx] = payload;
       saveCMS(cms, `Updated game description: ${payload.title}`);
-      showToast(`Updated ${payload.title}.`);
+      showToast(`Updated ${payload.title} in Supabase.`);
     } else {
       cms.games.push(payload);
       saveCMS(cms, `Added new game: ${payload.title}`);
-      showToast(`Added ${payload.title} to catalog.`);
+      showToast(`Added ${payload.title} to Supabase.`);
     }
 
     resetGameForm();
@@ -802,16 +681,25 @@
     }
   });
 
-  document.getElementById('cms-announcement-form')?.addEventListener('submit', (e) => {
+  document.getElementById('cms-announcement-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const cms = loadCMS();
     const title = document.getElementById('ann-title-input').value.trim();
     const tag = document.getElementById('ann-tag-input').value;
     const body = document.getElementById('ann-body-input').value.trim();
     const published = document.getElementById('ann-published-input').checked;
+    const id = 'ann-' + Date.now().toString(36);
+
+    if (sb) {
+      const { error } = await sb.from('announcements').insert({ id, title, tag, body, published });
+      if (error) {
+        showToast(`Save failed: ${error.message}`);
+        return;
+      }
+    }
 
     cms.announcements.unshift({
-      id: 'ann-' + Date.now().toString(36),
+      id,
       title,
       tag,
       body,
@@ -822,13 +710,13 @@
     e.target.reset();
     document.getElementById('ann-published-input').checked = true;
     renderCMS();
-    showToast('Announcement saved.');
+    showToast('Announcement saved to Supabase.');
   });
 
-  document.getElementById('cms-sections-form')?.addEventListener('submit', (e) => {
+  document.getElementById('cms-sections-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const cms = loadCMS();
-    cms.sections = {
+    const nextSections = {
       heroEyebrow: document.getElementById('sec-hero-eyebrow').value.trim(),
       heroSubtitle: document.getElementById('sec-hero-subtitle').value.trim(),
       aboutHeading: document.getElementById('sec-about-heading').value.trim(),
@@ -836,16 +724,36 @@
       philosophyCopy: document.getElementById('sec-philosophy-copy').value.trim(),
       visionSignature: document.getElementById('sec-vision-sig').value.trim(),
     };
+    if (sb) {
+      const { error } = await sb
+        .from('site_settings')
+        .upsert({ key: 'sections', value: nextSections }, { onConflict: 'key' });
+      if (error) {
+        showToast(`Save failed: ${error.message}`);
+        return;
+      }
+    }
+    cms.sections = nextSections;
     saveCMS(cms, 'Updated live website sections copy');
-    showToast('Website sections updated.');
+    showToast('Website sections saved to Supabase.');
   });
 
-  document.getElementById('reset-sections-btn')?.addEventListener('click', () => {
+  document.getElementById('reset-sections-btn')?.addEventListener('click', async () => {
     const cms = loadCMS();
-    cms.sections = { ...DEFAULT_CMS.sections };
+    const nextSections = { ...DEFAULT_CMS.sections };
+    if (sb) {
+      const { error } = await sb
+        .from('site_settings')
+        .upsert({ key: 'sections', value: nextSections }, { onConflict: 'key' });
+      if (error) {
+        showToast(`Reset failed: ${error.message}`);
+        return;
+      }
+    }
+    cms.sections = nextSections;
     saveCMS(cms, 'Reset website sections to defaults');
     renderCMS();
-    showToast('Website sections reset.');
+    showToast('Website sections reset in Supabase.');
   });
 
   /* ------------------------------------------------------------------------
@@ -906,33 +814,96 @@
       });
     }
 
+    // Recruitment Google Forms config
+    const recCfg = cms.recruitmentConfig || {};
+    const endpointInput = document.getElementById('rec-endpoint-input');
+    const sheetInput = document.getElementById('rec-sheet-url-input');
+    const sheetLink = document.getElementById('rec-sheet-link');
+    const syncBadge = document.getElementById('rec-sync-badge');
+    const syncStatus = document.getElementById('rec-sync-status');
+
+    if (endpointInput && document.activeElement !== endpointInput) {
+      endpointInput.value = recCfg.endpointUrl || '';
+    }
+    if (sheetInput && document.activeElement !== sheetInput) {
+      sheetInput.value = recCfg.sheetUrl || '';
+    }
+    if (sheetLink) {
+      if (recCfg.sheetUrl) {
+        sheetLink.href = recCfg.sheetUrl;
+        sheetLink.classList.remove('is-hidden');
+      } else {
+        sheetLink.classList.add('is-hidden');
+      }
+    }
+    if (syncBadge && syncStatus) {
+      syncStatus.classList.remove('is-error', 'is-ok');
+      syncBadge.classList.remove('is-live', 'is-unread');
+      if (recCfg.lastError) {
+        syncBadge.textContent = 'SYNC ERROR';
+        syncBadge.classList.add('is-unread');
+        syncStatus.textContent = recCfg.lastError;
+        syncStatus.classList.add('is-error');
+      } else if (recCfg.endpointUrl && recCfg.lastSyncedAt) {
+        const liveCount = cms.recruitment.filter((a) => !a.isSample).length;
+        syncBadge.textContent = 'CONNECTED';
+        syncBadge.classList.add('is-live');
+        syncStatus.textContent = `Synced ${liveCount} form response${liveCount === 1 ? '' : 's'} • ${new Date(recCfg.lastSyncedAt).toLocaleString()}`;
+        syncStatus.classList.add('is-ok');
+      } else if (recCfg.endpointUrl) {
+        syncBadge.textContent = 'READY';
+        syncStatus.textContent = 'URL saved. Click "Refresh Responses" to sync.';
+      } else {
+        syncBadge.textContent = 'NOT CONNECTED';
+        syncStatus.textContent = 'Showing sample data until connected to Google Forms.';
+      }
+    }
+
     // Recruitment Applications
     const apps = cms.recruitment.filter((a) => appFilter === 'all' || a.status === appFilter);
     const recList = document.getElementById('mgmt-recruitment-list');
     if (recList) {
       recList.innerHTML = apps.length
         ? apps
-            .map(
-              (a) => `
-              <div class="cms-item-card">
-                <div class="cms-item-top">
-                  <div>
-                    <div class="cms-item-title">${escapeHtml(a.name)} — ${escapeHtml(a.role)}</div>
-                    <div class="cms-item-meta">${escapeHtml(a.email)} • <a href="${escapeHtml(a.portfolio)}" target="_blank" rel="noopener" style="text-decoration:underline;">Portfolio</a></div>
+            .map((a) => {
+              const safePortfolio = a.portfolio && /^https?:\/\//i.test(a.portfolio) ? a.portfolio : '';
+              const extrasHtml = Array.isArray(a.extras) && a.extras.length
+                ? `<div class="app-extra-fields">${a.extras
+                    .map(
+                      (f) =>
+                        `<div class="app-field-row"><span class="app-field-key">${escapeHtml(f.label)}</span><span class="app-field-val">${escapeHtml(f.value)}</span></div>`
+                    )
+                    .join('')}</div>`
+                : '';
+              const metaParts = [
+                a.email ? escapeHtml(a.email) : '',
+                a.ts ? escapeHtml(new Date(a.ts).toLocaleString()) : '',
+                safePortfolio
+                  ? `<a href="${escapeHtml(safePortfolio)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Portfolio ↗</a>`
+                  : '',
+              ].filter(Boolean);
+
+              return `
+                <div class="cms-item-card">
+                  <div class="cms-item-top">
+                    <div>
+                      <div class="cms-item-title">${escapeHtml(a.name)}${a.role ? ` — ${escapeHtml(a.role)}` : ''}${a.isSample ? ' <span class="mini-pill">SAMPLE</span>' : ''}</div>
+                      <div class="cms-item-meta">${metaParts.join(' • ')}</div>
+                    </div>
+                    <select class="mini-select" data-app-status="${escapeHtml(a.id)}">
+                      <option value="NEW" ${a.status === 'NEW' ? 'selected' : ''}>NEW</option>
+                      <option value="REVIEWING" ${a.status === 'REVIEWING' ? 'selected' : ''}>REVIEWING</option>
+                      <option value="SHORTLISTED" ${a.status === 'SHORTLISTED' ? 'selected' : ''}>SHORTLISTED</option>
+                      <option value="ARCHIVED" ${a.status === 'ARCHIVED' ? 'selected' : ''}>ARCHIVED</option>
+                    </select>
                   </div>
-                  <select class="mini-select" data-app-status="${escapeHtml(a.id)}">
-                    <option value="NEW" ${a.status === 'NEW' ? 'selected' : ''}>NEW</option>
-                    <option value="REVIEWING" ${a.status === 'REVIEWING' ? 'selected' : ''}>REVIEWING</option>
-                    <option value="SHORTLISTED" ${a.status === 'SHORTLISTED' ? 'selected' : ''}>SHORTLISTED</option>
-                    <option value="ARCHIVED" ${a.status === 'ARCHIVED' ? 'selected' : ''}>ARCHIVED</option>
-                  </select>
+                  ${extrasHtml}
+                  <div class="cms-item-actions">
+                    <button type="button" class="mini-btn mini-btn-danger" data-del-app="${escapeHtml(a.id)}">REMOVE</button>
+                  </div>
                 </div>
-                <div class="cms-item-actions">
-                  <button type="button" class="mini-btn mini-btn-danger" data-del-app="${escapeHtml(a.id)}">REMOVE</button>
-                </div>
-              </div>
-            `
-            )
+              `;
+            })
             .join('')
         : '<p class="panel-sub">No recruitment applications match this filter.</p>';
 
@@ -1004,6 +975,139 @@
     });
   });
 
+  function pickField(row, patterns) {
+    const keys = Object.keys(row).filter((k) => k !== '_row');
+    for (const pattern of patterns) {
+      const match = keys.find((k) => pattern.test(k));
+      if (match && String(row[match] || '').trim()) {
+        return { key: match, value: String(row[match]).trim() };
+      }
+    }
+    return null;
+  }
+
+  function mapFormRowToApplicant(row, idx, existingById) {
+    const tsField = pickField(row, [/^timestamp$/i, /date|submitted/i]);
+    const nameField = pickField(row, [/full\s*name/i, /\bname\b/i, /discord|username/i]);
+    const emailField = pickField(row, [/e-?mail/i]);
+    const roleField = pickField(row, [/role|position|skill|area|specialty|interest|want to do|apply/i]);
+    const portfolioField = pickField(row, [/portfolio|link|url|github|artstation|website|work|sample/i]);
+
+    const usedKeys = new Set(
+      [tsField?.key, nameField?.key, emailField?.key, roleField?.key, portfolioField?.key, '_row'].filter(Boolean)
+    );
+
+    const extras = Object.keys(row)
+      .filter((k) => !usedKeys.has(k) && String(row[k] || '').trim() !== '')
+      .map((k) => ({ label: k, value: String(row[k]).trim() }));
+
+    const rawId = [
+      row._row || idx + 2,
+      tsField?.value || '',
+      emailField?.value || '',
+      nameField?.value || '',
+    ].join('|');
+    const id = 'gf-' + rawId.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 48);
+    const parsedTs = tsField ? Date.parse(tsField.value) : NaN;
+    const prev = existingById.get(id);
+
+    return {
+      id,
+      name: nameField?.value || emailField?.value || `Applicant #${idx + 1}`,
+      email: emailField?.value || '',
+      role: roleField?.value || '',
+      portfolio: portfolioField?.value || '',
+      status: prev?.status || 'NEW',
+      ts: Number.isFinite(parsedTs) ? parsedTs : Date.now(),
+      extras,
+      isSample: false,
+    };
+  }
+
+  async function syncRecruitmentFromGoogleForm() {
+    const cms = loadCMS();
+    const endpoint = (cms.recruitmentConfig?.endpointUrl || '').trim();
+    if (!endpoint) {
+      showToast('Paste your Apps Script Web App URL first.');
+      return;
+    }
+
+    const syncStatus = document.getElementById('rec-sync-status');
+    const refreshBtn = document.getElementById('rec-refresh-btn');
+    if (syncStatus) {
+      syncStatus.classList.remove('is-error', 'is-ok');
+      syncStatus.textContent = 'Syncing responses from Google Forms...';
+    }
+    if (refreshBtn) refreshBtn.disabled = true;
+
+    try {
+      const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const rows = Array.isArray(data) ? data : Array.isArray(data.rows) ? data.rows : null;
+      if (!rows) throw new Error('Invalid JSON response — expected { rows: [...] }.');
+
+      const next = loadCMS();
+      const existingById = new Map(next.recruitment.filter((a) => !a.isSample).map((a) => [a.id, a]));
+      next.recruitment = rows
+        .map((row, idx) => mapFormRowToApplicant(row, idx, existingById))
+        .sort((a, b) => b.ts - a.ts);
+
+      next.recruitmentConfig = {
+        ...next.recruitmentConfig,
+        lastSyncedAt: Date.now(),
+        lastError: '',
+      };
+
+      saveCMS(next, `Synced ${next.recruitment.length} recruitment response(s) from Google Forms`);
+      renderManagement();
+      showToast(`Synced ${next.recruitment.length} response${next.recruitment.length === 1 ? '' : 's'}!`);
+    } catch (err) {
+      const next = loadCMS();
+      next.recruitmentConfig = {
+        ...next.recruitmentConfig,
+        lastError: `Could not sync (${err.message}). Make sure the Apps Script is deployed as "Anyone".`,
+      };
+      saveCMS(next);
+      renderManagement();
+      showToast('Google Forms sync failed.');
+    } finally {
+      if (refreshBtn) refreshBtn.disabled = false;
+    }
+  }
+
+  document.getElementById('rec-sync-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cms = loadCMS();
+    cms.recruitmentConfig = {
+      ...cms.recruitmentConfig,
+      endpointUrl: document.getElementById('rec-endpoint-input').value.trim(),
+      sheetUrl: document.getElementById('rec-sheet-url-input').value.trim(),
+      lastError: '',
+    };
+    saveCMS(cms, 'Updated Google Forms recruitment sync settings');
+    if (cms.recruitmentConfig.endpointUrl) {
+      syncRecruitmentFromGoogleForm();
+    } else {
+      renderManagement();
+      showToast('Settings saved.');
+    }
+  });
+
+  document.getElementById('rec-refresh-btn')?.addEventListener('click', () => {
+    syncRecruitmentFromGoogleForm();
+  });
+
+  document.getElementById('copy-apps-script-btn')?.addEventListener('click', async () => {
+    const snippet = document.getElementById('apps-script-snippet')?.textContent || '';
+    try {
+      await navigator.clipboard.writeText(snippet);
+      showToast('Apps Script copied to clipboard!');
+    } catch {
+      showToast('Select the code box and copy it manually.');
+    }
+  });
+
   document.querySelectorAll('[data-app-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       appFilter = btn.dataset.appFilter;
@@ -1020,62 +1124,48 @@
     showToast('Admin activity log cleared.');
   });
 
-  document.getElementById('mgmt-socials-form')?.addEventListener('submit', (e) => {
+  document.getElementById('mgmt-socials-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const cms = loadCMS();
-    cms.socials = {
+    const nextSocials = {
       email: document.getElementById('soc-email').value.trim(),
       itch: document.getElementById('soc-itch').value.trim(),
       twitter: document.getElementById('soc-twitter').value.trim(),
       twitterHandle: document.getElementById('soc-twitter-handle').value.trim(),
       youtube: document.getElementById('soc-youtube').value.trim(),
     };
+    if (sb) {
+      const { error } = await sb
+        .from('site_settings')
+        .upsert({ key: 'socials', value: nextSocials }, { onConflict: 'key' });
+      if (error) {
+        showToast(`Save failed: ${error.message}`);
+        return;
+      }
+    }
+    cms.socials = nextSocials;
     saveCMS(cms, 'Updated studio social media & contact links');
-    showToast('Social media links saved.');
+    showToast('Social media links saved to Supabase.');
   });
 
   /* ------------------------------------------------------------------------
-     7. ANALYTICS CONTROLS & INITIALIZATION
+     7. INITIALIZATION
      ------------------------------------------------------------------------ */
 
-  document.querySelectorAll('[data-range]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      currentRange = tab.dataset.range;
-      document.querySelectorAll('[data-range]').forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      renderAnalytics();
-    });
-  });
-
-  document.querySelectorAll('[data-source-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      currentSourceMode = btn.dataset.sourceMode;
-      document.querySelectorAll('[data-source-mode]').forEach((b) => b.classList.toggle('is-active', b === btn));
-      renderAnalytics();
-    });
-  });
-
-  document.getElementById('refresh-analytics-btn')?.addEventListener('click', () => {
-    renderAnalytics();
-    showToast('Analytics telemetry refreshed.');
-  });
-
-  window.addEventListener('resize', () => {
-    if (!dashboardShell.classList.contains('is-hidden')) renderAnalytics();
-  });
-
   function renderAll() {
-    renderAnalytics();
     renderCMS();
     renderManagement();
   }
 
-  if (sessionStorage.getItem(SESSION_AUTH_KEY) === '1') {
-    unlockDashboard();
-  } else {
+  (async () => {
+    if (sb) {
+      const { data } = await sb.auth.getSession();
+      const sessionEmail = (data?.session?.user?.email || '').toLowerCase();
+      if (sessionEmail === AUTHORIZED_EMAIL) {
+        await unlockDashboard('Welcome back to Zelqorin Admin.');
+        return;
+      }
+    }
     emailInput?.focus();
-  }
+  })();
 })();
