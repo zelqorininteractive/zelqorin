@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /zelqorin/admin/
+
+Sitemap: https://zelqorininteractive.github.io/zelqorin/sitemap.xml
