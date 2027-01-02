@@ -255,212 +255,42 @@
      ------------------------------------------------------------------------ */
 
   const browserGameModal = document.getElementById('browser-game-modal');
-  const gameCanvas = document.getElementById('choco-game-canvas');
-  const coinsLabel = document.getElementById('game-coins-label');
-  const scoreLabel = document.getElementById('game-score-label');
-  let gameRaf = null;
+  const gameFrame = document.getElementById('choco-game-frame');
+  const fullscreenBtn = document.getElementById('game-fullscreen-btn');
   let gameRunning = false;
-
-  // Interactive 2D Platformer Mini-Game
-  let gameState = null;
-
-  function resetChocoGame() {
-    gameState = {
-      playerY: 360,
-      vy: 0,
-      jumpsLeft: 2,
-      score: 0,
-      coins: 0,
-      speed: 5.4,
-      over: false,
-      obstacles: [
-        { x: 640, w: 36, h: 48 },
-        { x: 1020, w: 42, h: 64 },
-      ],
-      coinItems: [
-        { x: 500, y: 310, collected: false },
-        { x: 760, y: 260, collected: false },
-        { x: 920, y: 315, collected: false },
-      ],
-    };
-    if (coinsLabel) coinsLabel.textContent = 'COINS: 0';
-    if (scoreLabel) scoreLabel.textContent = 'SCORE: 0';
-  }
-
-  function jumpChoco() {
-    if (!gameState) return;
-    if (gameState.over) {
-      resetChocoGame();
-      return;
-    }
-    if (gameState.jumpsLeft > 0) {
-      gameState.vy = -13.2;
-      gameState.jumpsLeft -= 1;
-    }
-  }
-
-  function runChocoLoop() {
-    if (!gameRunning || !gameCanvas || !gameState) return;
-    const ctx = gameCanvas.getContext('2d');
-    const W = gameCanvas.width;
-    const H = gameCanvas.height;
-    const groundY = 420;
-
-    if (!gameState.over) {
-      gameState.vy += 0.65;
-      gameState.playerY += gameState.vy;
-      if (gameState.playerY >= groundY - 48) {
-        gameState.playerY = groundY - 48;
-        gameState.vy = 0;
-        gameState.jumpsLeft = 2;
-      }
-
-      gameState.score += 1;
-      gameState.speed = Math.min(9.5, 5.4 + gameState.score * 0.0018);
-      if (scoreLabel) scoreLabel.textContent = `SCORE: ${Math.floor(gameState.score / 5)}`;
-
-      for (const ob of gameState.obstacles) {
-        ob.x -= gameState.speed;
-        if (ob.x + ob.w < 0) {
-          ob.x = W + 160 + Math.random() * 240;
-          ob.h = 42 + Math.floor(Math.random() * 34);
-        }
-        // Collision
-        const px = 160;
-        const py = gameState.playerY;
-        if (px + 26 > ob.x && px - 26 < ob.x + ob.w && py + 46 > groundY - ob.h) {
-          gameState.over = true;
-        }
-      }
-
-      for (const c of gameState.coinItems) {
-        c.x -= gameState.speed;
-        if (c.x < -30) {
-          c.x = W + 100 + Math.random() * 260;
-          c.y = 240 + Math.random() * 120;
-          c.collected = false;
-        }
-        if (!c.collected && Math.hypot(160 - c.x, (gameState.playerY + 20) - c.y) < 38) {
-          c.collected = true;
-          gameState.coins += 1;
-          gameState.score += 50;
-          if (coinsLabel) coinsLabel.textContent = `COINS: ${gameState.coins}`;
-        }
-      }
-    }
-
-    // Draw Background
-    const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#f3a8b8');
-    sky.addColorStop(0.7, '#fbd5b9');
-    sky.addColorStop(1, '#e89d8b');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
-
-    // Distant Choco Factory
-    ctx.fillStyle = '#8b5a4e';
-    ctx.fillRect(680, 175, 160, 245);
-    ctx.fillRect(710, 115, 28, 60);
-    ctx.fillRect(780, 125, 28, 50);
-
-    // Rooftop ground
-    ctx.fillStyle = '#532d21';
-    ctx.fillRect(0, groundY, W, H - groundY);
-    ctx.fillStyle = '#be7e56';
-    ctx.fillRect(0, groundY, W, 14);
-
-    // Coins
-    for (const c of gameState.coinItems) {
-      if (c.collected) continue;
-      ctx.fillStyle = '#ffd24c';
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, 15, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#b97814';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-    }
-
-    // Obstacles
-    for (const ob of gameState.obstacles) {
-      ctx.fillStyle = '#2d1814';
-      ctx.beginPath();
-      ctx.roundRect(ob.x, groundY - ob.h, ob.w, ob.h, 6);
-      ctx.fill();
-      ctx.strokeStyle = '#ea5b8b';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-    }
-
-    // Player Choco + Skateboard
-    const px = 160;
-    const py = gameState.playerY;
-    ctx.fillStyle = '#ea5b8b';
-    ctx.beginPath();
-    ctx.roundRect(px - 34, py + 36, 68, 10, 5);
-    ctx.fill();
-    ctx.fillStyle = '#d39a68';
-    ctx.beginPath();
-    ctx.arc(px, py + 16, 23, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#6c3b23';
-    ctx.beginPath();
-    ctx.arc(px, py - 10, 18, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (gameState.over) {
-      ctx.fillStyle = 'rgba(8, 9, 13, 0.76)';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.font = '700 34px Space Grotesk, sans-serif';
-      ctx.fillText('RUN COMPLETE!', W / 2, H / 2 - 20);
-      ctx.font = '500 18px Inter, sans-serif';
-      ctx.fillStyle = '#d5dbe6';
-      ctx.fillText(
-        `Coins Collected: ${gameState.coins}  •  Score: ${Math.floor(gameState.score / 5)}`,
-        W / 2,
-        H / 2 + 18
-      );
-      ctx.fillText('Press SPACE or Click to Play Again', W / 2, H / 2 + 54);
-      ctx.textAlign = 'left';
-    }
-
-    gameRaf = requestAnimationFrame(runChocoLoop);
-  }
 
   function openBrowserGameModal() {
     if (!browserGameModal) return;
-    resetChocoGame();
+    if (gameFrame && gameFrame.getAttribute('src') !== 'downloads/ChocoRun.html') {
+      gameFrame.setAttribute('src', 'downloads/ChocoRun.html');
+    }
     gameRunning = true;
     browserGameModal.classList.add('is-open');
     browserGameModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    gameRaf = requestAnimationFrame(runChocoLoop);
   }
 
   function closeBrowserGameModal() {
     if (!browserGameModal) return;
     gameRunning = false;
+    if (gameFrame) gameFrame.setAttribute('src', 'about:blank');
     browserGameModal.classList.remove('is-open');
     browserGameModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
-    if (gameRaf) cancelAnimationFrame(gameRaf);
   }
 
   document.getElementById('launch-browser-game-btn')?.addEventListener('click', openBrowserGameModal);
   document.getElementById('browser-game-close')?.addEventListener('click', closeBrowserGameModal);
-  document.getElementById('game-restart-btn')?.addEventListener('click', resetChocoGame);
-  gameCanvas?.addEventListener('pointerdown', jumpChoco);
+  fullscreenBtn?.addEventListener('click', () => {
+    if (gameFrame?.requestFullscreen) {
+      gameFrame.requestFullscreen().catch(() => {});
+    }
+  });
   browserGameModal?.addEventListener('click', (e) => {
     if (e.target === browserGameModal) closeBrowserGameModal();
   });
 
   document.addEventListener('keydown', (e) => {
-    if (gameRunning && (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW')) {
-      e.preventDefault();
-      jumpChoco();
-    }
     if (e.key === 'Escape') {
       closeTrailerModal();
       closeBrowserGameModal();
@@ -469,58 +299,62 @@
     }
   });
 
-  // Download Modals (Windows & Android)
+  // Thank You Modal for Downloads (Windows EXE, Android APK)
   const downloadModal = document.getElementById('download-modal');
-  let downloadTimer = null;
+  const DOWNLOAD_META = {
+    windows: {
+      kicker: 'WINDOWS BUILD • EXE',
+      title: 'Thank You for Downloading Choco Run!',
+      desc: 'Your download for Windows (ChocoRun.exe) has started. Thanks for playing a Zelqorin Interactive original!',
+      hint: 'Double-click ChocoRun.exe once the download finishes to launch the game on Windows 10/11.',
+      href: 'downloads/ChocoRun.exe',
+      file: 'ChocoRun.exe',
+      label: 'Windows (.exe)',
+    },
+    android: {
+      kicker: 'ANDROID BUILD • APK',
+      title: 'Thank You for Downloading Choco Run!',
+      desc: 'Your download for Android (ChocoRun.apk) has started. Thanks for playing a Zelqorin Interactive original!',
+      hint: 'Open ChocoRun.apk on your Android device to install. Allow installs from your browser if prompted.',
+      href: 'downloads/ChocoRun.apk',
+      file: 'ChocoRun.apk',
+      label: 'Android (.apk)',
+    },
+  };
 
   function openDownloadModal(platform) {
-    if (!downloadModal) return;
-    const isWin = platform === 'windows';
-    document.getElementById('download-modal-kicker').textContent = isWin ? 'WINDOWS PACKAGE' : 'ANDROID PACKAGE';
-    document.getElementById('download-modal-title').textContent = isWin
-      ? 'Choco Run — Windows (v1.2.4)'
-      : 'Choco Run — Android APK';
-    document.getElementById('download-modal-desc').textContent = isWin
-      ? 'Installer package (13 MB) for Windows 10/11 (64-bit). Standalone build with controller support.'
-      : 'Signed APK package (318 KB) for Android 8.0+. Enable install from trusted browser source if prompted.';
+    const info = DOWNLOAD_META[platform];
+    if (!downloadModal || !info) return;
 
-    const bar = document.getElementById('download-bar-fill');
-    const pct = document.getElementById('download-pct-text');
-    const status = document.getElementById('download-status-text');
-    let progress = 0;
-    bar.style.width = '0%';
-    pct.textContent = '0%';
-    status.textContent = 'INITIALIZING DOWNLOAD...';
+    document.getElementById('download-modal-kicker').textContent = info.kicker;
+    document.getElementById('download-modal-title').textContent = info.title;
+    document.getElementById('download-modal-desc').textContent = info.desc;
+    document.getElementById('download-modal-hint').textContent = info.hint;
+
+    const retryLink = document.getElementById('download-retry-link');
+    if (retryLink) {
+      retryLink.setAttribute('href', info.href);
+      retryLink.setAttribute('download', info.file);
+    }
 
     downloadModal.classList.add('is-open');
     downloadModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-
-    clearInterval(downloadTimer);
-    downloadTimer = setInterval(() => {
-      progress = Math.min(100, progress + 20);
-      bar.style.width = `${progress}%`;
-      pct.textContent = `${progress}%`;
-      if (progress >= 100) {
-        clearInterval(downloadTimer);
-        status.textContent = isWin
-          ? 'READY — ChocoRun-Setup-1.2.4.exe (Local Build Placeholder)'
-          : 'READY — ChocoRun-v1.2.4.apk (Local Build Placeholder)';
-        showToast(`${isWin ? 'Windows' : 'Android'} package prepared.`);
-      }
-    }, 180);
+    showToast(`Thank you! Downloading ${info.label}...`);
   }
 
   function closeDownloadModal() {
     if (!downloadModal) return;
-    clearInterval(downloadTimer);
     downloadModal.classList.remove('is-open');
     downloadModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
   }
 
   document.querySelectorAll('[data-download]').forEach((btn) => {
-    btn.addEventListener('click', () => openDownloadModal(btn.dataset.download));
+    btn.addEventListener('click', () => {
+      if (gameRunning) closeBrowserGameModal();
+      openDownloadModal(btn.dataset.download);
+    });
   });
 
   document.getElementById('download-modal-close')?.addEventListener('click', closeDownloadModal);
@@ -533,19 +367,11 @@
     openBrowserGameModal();
   });
 
-  // Artwork platform icons highlight corresponding option
   document.querySelectorAll('[data-highlight-platform]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = btn.dataset.highlightPlatform;
-      if (target === 'browser') {
+      if (btn.dataset.highlightPlatform === 'browser') {
         openBrowserGameModal();
-        return;
       }
-      const card = document.getElementById(target === 'windows' ? 'card-windows' : 'card-android');
-      document.querySelectorAll('.download-card').forEach((c) => c.classList.remove('is-highlighted'));
-      card?.classList.add('is-highlighted');
-      card?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showToast(`Selected ${target === 'windows' ? 'Windows' : 'Android'} download option.`);
     });
   });
 })();

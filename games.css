@@ -513,12 +513,49 @@
   background: #141016;
 }
 
-#choco-game-canvas {
+#choco-game-canvas,
+#choco-game-frame {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  cursor: pointer;
+  border: 0;
+  background: #140a06;
+}
+
+.thankyou-body {
+  text-align: center;
+  padding: 36px 28px 30px;
+}
+
+.thankyou-badge {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  box-shadow: 0 0 28px rgba(220, 228, 244, 0.16);
+}
+
+.thankyou-badge svg {
+  width: 26px;
+  height: 26px;
+}
+
+.thankyou-hint {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #9da3b0;
+  margin: 12px 0 24px;
+}
+
+.thankyou-actions {
+  justify-content: center;
 }
 
 .game-controls-bar {

@@ -1,0 +1,3556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Choco Run</title>
+<meta name="theme-color" content="#140a06">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAALVElEQVR4AdSYe4xdVRXGv3VRowgVrCCDpUGhxEBatba8WsVELJZAaUUMYBEiRqgxxigPUR6NIRQhChGDqFQIROw/FsGgIQExQNJQkCg0JvKwCEJLKxSmCQLtPdvft/a5M3c600lf//TmfHevs/ba3/rW2vvcOW2n/Puhsjujo0banUEBhQJ2X1BAuwPUMLQTu8guTVHpQuZdZtjV/IKTAvgmkXYCFlkaVCZHb2x5SzsOzbuoRiVje3M7PnZcRYK8OcKVnfJojOMvFmdYjMeCMDpeGNUKDvuxs0j7DeLTz5z925u3P74jyLYXpUtVrIt2FAKF8ET6a5ftd6wR+HOeONv2yb6EC6+cwz66l3Pjj30F+FnoBW/dzq2nc7Joj62g2tFGKY4u571jQM8O/JwdyeuMdq0s1Pceh7B1DRmfcRIFONCweI/GaDuF03EL7HUyiUpXQqQ7mmi6qjvTlbqAOeEr2ObImM3dttCuCnN5ZCnGc7Ydp1ag78ezO3LlCYTniHiufr8Jo+ezoIxj2zMJE9y7u5Fz9m9mOSLpeCCwUGSgJJrNCGeXOMRVeJF5004ONMBRfUWQtMDPfL0faXfgVQULGiYTw7a7Eq1QF9KLtV8kK0CINFKoRaZwF1I7HMSU7mbycE8xhd2wz8j1dD/IYbswCgSCC/5evjpa37A2x1GAHVuHiV15JUNUK04eQT0mdJwiAlicKKKAQKw7b1vYohARI+ZcrNJmp1BXcq5hRxrVI9pgS4ViNA4owFWNjVxMJ5LAYiEKnoNCsgDFAkjued+L+wZxA8efowOBxzMvvlb2B3OODwoJ1phHcAS8Ljqwha0uWjzS0yyEnITDgb8ZDQogMoNGjqXny20sCt9DnL/xjJmcpIEwgVLYBcRNOuFcsgxfDzy2SgfOOVcDYPFNv5E4PobjRbzFp3Bzksv8Q7ntI28hjxjHQofnSVuiEOwHKRewA753ksCfPggLqDbnmq4HRRjD0kdbv1x+H7mIR3iwvu5IU5vDfVgw+YRt/tKERM5o4Cpjo+OAsVA4Kl5YILB4b22BOFJoo/C+lk3KOSbX/PcVDcw9jyzjX455ad161R1ocr3t2vmGn2DOUAMHhQSFOo3QYD0etwQFEOwFfeh136SCyIuqTVCpcPdcUMkkXU0/6xKItu2acfYP6Ho3obYhojmCu5DPOxE0sHCk0kcBVRP8pK9FVZsC2BsC1CJFsdgLAl/CpCSwXeO6ku9JGAgQRaz5w3Uwjr4syOifmbT3O7itR8mNEPyCS3AKOzUwcoAosiSEFvs99qOz5fl3dRbfH+ROFBIUSNWOPkLZfcS7gGdfeEknTjtQc6cOIG74WvvyMzLsmTb5A1qz9ml966ILoKEJrE0emhCID/jr2CBaKjSyIDw1emxgKSPRSaHeqgwodSF2b2FPdBBj8pKJYPIIyEKmzTr94roDEaFzPvPRxNTJ++nZZ1dr4IApmvy+d+nelSvSvuiyq/Xa64OsYxdajuLGpM3fGuh9Hy6oWDAvh2jyM5l6sXs/sRTgAGAnKCCDWOzRosM+2uCOm7SQyLa8XSS+4Me/hmD4WvfqoIzBwUHNnjUnJwY3+0CkmV8bNg4qWCt2QeQK2/AKpO3u4xe5vRM+FaW1nRY5pC9+maNEJuwsdFlJIKVo7PQnkeNCBZ8TmFBsvc/wNd9eyK+SRn2OmDwxj4yPzbGHTNRxH5+R96tXP6EPD0yUmwAjQtz1RpWz7bbZ0FPzSSU1ooFLPbtRfwHMcJnEwQnu1RPv0V2i9JxDvOcsoINvxa3fd8pROHfOcfr56adpxvv316H7v1e+/8a8E6wIwSTIhjC2/CXHWgS0xHGxG3l8PDcknjXYzk0EeanG3XZ1Gdzee1dclP157kq0iSEwIbji2ht16ZKb9MTqdRCNvhpi+r0vrtugK665kbwkoQCLDsRkGC7bzldHKfWQLkee/V5h1ttxYMKrIbOzBhQWgiJ53tOBGX4VwOeinNhzmzbxpsnclP3eo6dffBVr5PX4hvW6+cHH9LdVz+vvz6zR9IMmaNNmXj0aeRMVJvcSirDDO2x+pR6S5Vwb7FjHGdgUwCxz/cLlSXzMy2Q5h6+eIA4NnFV8FQCD7vvnq5r3sQFdevbxWvXcertGYMqhB2juzA/pu3MOydichKc2Cx7yWXQPmZd5dz3zMl91sLLP7lSxRCKwF9A7Nr0tdCF1jpVc6ecoOfmyO5amoKsXnaz9phyhPd7xTl11/kk68/NHJY7/yJ4yTjl8Hx0xsDfZpe989mBNmzRBXpv54UpONFi4BVfh7LmT46/5ezqHRwqAE1EWo3zqmeQaYUNgwigdVSKIWbNs2S/0k/ufS0Gw7NC1/M7b5FyiCCP8Auf8BnldkHfFTXVhSj+pyG+bAvAQWDshhSfa+2gfmOpTii+El0xGMbgmvHsPvqV1Tz05Avc/+IiMJ9e+oR7++I9XMrb/6+233+SYwmXh5E6R5PVo4bwnyuKjkBhdVUu1rbnjKhIszgXMucuON0zgeduVtEOR7AC75V+Xr806qF/PNtpOMjLU3IUiguaEp9FTgHP39KTfcz0w33EV/ehtmRdFEkr8W4XX3FBAngXhX3bnz3TLihdHqtjmuxgRuex3N0hwKvlRZxtxauG8Pg3W1q/Vdl8BcLJFXuQtEy33L012wX9n4U3xTmJiwvfgvYdhp647Hl+n5ze8JTfL/KXlt2gLDOdFl7VYWwVOfLYpgPwW1DoCO9GlS5xFVx50pHCfxeAbfP013fevNzTpg/uyeOxr6gF7akucePjEEcHm2H+fvfTUhq5+//D9PMxqC2lzN530+SG3hkCbi7LwisKrRKGahOSuG3lLQYHBBYljlOSFYs647mr1Pv4V6tk7M972lwcU/MqVbiujYfQfMqc20GNtwq4jBteoHXBl3rZabaiOYgwJ8cY9l/A/DaqfgX0nVGMHvo88ZFqu8vFYfiFNafmdw3kj70VugFhR1OgdcGVjwJ33Q1PoQvFCdwYI0gKWfv1y3Xz+Zbrre1fm3wK1nyf+M9hao4f+Oe/ceZ+bp6XnXaql5y+mOWKnhdjgB0PqPYcWXMbQZ7/RtwOSLLRFDI0QtrZ4wPxMiALE+Yyuz2hHK5f8VL/96+v61cMv5F/Y9RvfksX2Y/3GN3POMbc+8ooeveoGRHZUzJN8Qf7gHh10O8glXrEKudNm1BjouIqtIdoFJhFbMiTeDzS7URjDySnk7gt/qG+e9KXcjdtXrtH/NjUp2K8Mtm9fuTbn/vzYA7p3xT1avPyOFBxwmEeMgivgVZs3G5Y2FW1lFzpibnxEbqtM7FgIA4hkRmlHUcQXFi/So08+mLj+rrt1xvW3JWz3/PQ3r8W3/Ch5vT7gKHDWYxPyr464H18XNOjpbK37I/x0X95SivB5LCQMJzDoXICCvXHJw9LNq7YJg0se4ghFFmHBYU4E2XYu843QsNUdOOtT0jaiEBcLP61YOFtlIevOnK0AMk6frb0uP1FTb7wmMfjlaSqLjkn86eBu+jxXFh2Lb5YmXHFyri2sNVdpOZ3DeuIr8JPP9njonDLjE9pWzJ85XfMczzh/5ie14KiZmg8WHH2kTj3maJ167DE6bO+XddiEl/XVuXN02qxZiaVXXpw+z32RGMd6jdcvOGqGFsA1H85TZkxXHbddEz8jnKXtuCLCz7PEdvv32zd5wvjyy12C7W44A82Qj3+0t3aX0esYWFqA8qSI15WI0PZ+trsAJ4ggEbAItMrPhcV67KFhoqJRjry9Ds2x0DYhciMi4DPxDmCHCujliQhFhPgSmhIW1bMtcsjOHUNvO3pNRF2rnfjsVAH9eSMCTRUYTIWGRrV2f4x2zWeXFbBr5Gw/y25fwP8BAAD//4LYpiwAAAAGSURBVAMAewivBV26SeIAAAAASUVORK5CYII=">
+<style>
+  html, body { margin: 0; height: 100%; background: #140a06; overflow: hidden; overscroll-behavior: none;
+               -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+               -webkit-tap-highlight-color: transparent; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; background: #140a06; touch-action: none; }
+  #bye { display: none; position: fixed; inset: 0; align-items: center; justify-content: center;
+         flex-direction: column; gap: 12px; color: #ffe9c4; font: bold 28px "Trebuchet MS", Arial, sans-serif; }
+  #bye small { font-size: 18px; opacity: .8; }
+  #rotate { display: none; position: fixed; inset: 0; z-index: 10; background: #140a06; color: #ffe9c4;
+            align-items: center; justify-content: center; flex-direction: column; gap: 18px; text-align: center;
+            font: bold 24px "Trebuchet MS", Arial, sans-serif; padding: 24px; }
+  #rotate .ph { width: 54px; height: 90px; border: 5px solid #ffcb40; border-radius: 12px;
+                animation: turn 2.2s ease-in-out infinite; }
+  @keyframes turn { 0%, 20% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="bye">Thanks for playing CHOCO RUN!<small>Refresh the page (F5) to play again.</small></div>
+<div id="rotate"><div class="ph"></div>Rotate your phone sideways to play CHOCO RUN</div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   CHOCO RUN (web port) - core: constants, helpers, pygame-like drawing layer
+   ========================================================================== */
+const W = 1280, H = 720, FPS = 60;
+const GROUND_Y = 600;
+const TILE = 64;
+const LEVEL_W = 304 * TILE;            // 19456
+const GRAVITY = 2300.0;
+const JUMP_V = -900.0;
+const RUN_SPEED = 340.0;
+const BOOST_SPEED = 520.0;
+const PIT_Y = GROUND_Y + 90;           // player bottom below this = fell in the river
+
+const DIFF_NAMES = ["EASY", "NORMAL", "HARD"];
+const ENEMY_SPEED = [0.75, 1.0, 1.3];
+const BAR_WARN = [1.4, 1.0, 0.75];
+const CRUMBLE_TIME = [1.0, 0.75, 0.5];
+const INVULN_TIME = [2.0, 1.5, 1.0];
+const HAZ_SCALE = [0.8, 1.0, 1.0];
+const BLADE_SPEED = [0.8, 1.0, 1.25];
+
+const SECTIONS = [[0, "SECTION 1: CHOCOLATE MEADOW"],
+                  [5056, "SECTION 2: COOKIE CANYON"],
+                  [9800, "SECTION 3: CARAMEL FACTORY"],
+                  [13504, "SECTION 4: CHOCOLATE FORTRESS"]];
+
+// palette
+const DARK = [52, 29, 20];
+const DARK2 = [78, 44, 28];
+const MILK = [121, 72, 42];
+const MILK2 = [158, 98, 56];
+const CARAMEL = [215, 150, 62];
+const CREAM = [255, 240, 214];
+const WHITE_CHOC = [255, 248, 235];
+const PINK = [255, 118, 160];
+const PINK_D = [214, 70, 120];
+const GOLD = [255, 203, 64];
+const GOLD_D = [205, 145, 25];
+const MINT = [150, 225, 200];
+const BLUE = [120, 190, 255];
+const RED = [230, 60, 70];
+const BLACK = [0, 0, 0];
+const CONFETTI = [PINK, GOLD, MINT, BLUE, CREAM, CARAMEL, [190, 140, 255]];
+
+// ---------------------------------------------------------------------------
+// small helpers
+// ---------------------------------------------------------------------------
+const PI = Math.PI;
+function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function mod(a, b) { return ((a % b) + b) % b; }          // python-style modulo
+function lerp_col(c1, c2, t) {
+  t = clamp(t, 0, 1);
+  return [Math.trunc(c1[0] + (c2[0] - c1[0]) * t),
+          Math.trunc(c1[1] + (c2[1] - c1[1]) * t),
+          Math.trunc(c1[2] + (c2[2] - c1[2]) * t)];
+}
+
+class RNG {
+  constructor(seed) { this.s = (seed >>> 0) || 1; }
+  next() {
+    this.s = (this.s + 0x6D2B79F5) | 0;
+    let t = this.s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  random() { return this.next(); }
+  uniform(a, b) { return a + (b - a) * this.next(); }
+  randint(a, b) { return a + Math.floor(this.next() * (b - a + 1)); }
+  choice(arr) { return arr[Math.floor(this.next() * arr.length)]; }
+  shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(this.next() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+}
+const RND = new RNG((Date.now() ^ (Math.random() * 4294967296)) >>> 0);
+
+// ---------------------------------------------------------------------------
+// Rect (pygame.Rect lookalike)
+// ---------------------------------------------------------------------------
+class Rect {
+  constructor(x = 0, y = 0, w = 0, h = 0) { this.x = x; this.y = y; this.w = w; this.h = h; }
+  get left() { return this.x; }
+  get right() { return this.x + this.w; }
+  get top() { return this.y; }
+  get bottom() { return this.y + this.h; }
+  get centerx() { return this.x + this.w / 2; }
+  get centery() { return this.y + this.h / 2; }
+  clone() { return new Rect(this.x, this.y, this.w, this.h); }
+  anchor(name, x, y) {
+    switch (name) {
+      case "center": this.x = x - this.w / 2; this.y = y - this.h / 2; break;
+      case "midleft": this.x = x; this.y = y - this.h / 2; break;
+      case "midright": this.x = x - this.w; this.y = y - this.h / 2; break;
+      case "midtop": this.x = x - this.w / 2; this.y = y; break;
+      case "midbottom": this.x = x - this.w / 2; this.y = y - this.h; break;
+      case "topleft": this.x = x; this.y = y; break;
+      case "topright": this.x = x - this.w; this.y = y; break;
+      case "bottomleft": this.x = x; this.y = y - this.h; break;
+      case "bottomright": this.x = x - this.w; this.y = y - this.h; break;
+    }
+    return this;
+  }
+  inflate(dx, dy) { return new Rect(this.x - dx / 2, this.y - dy / 2, this.w + dx, this.h + dy); }
+  inflateIp(dx, dy) { this.x -= dx / 2; this.y -= dy / 2; this.w += dx; this.h += dy; return this; }
+  move(dx, dy) { return new Rect(this.x + dx, this.y + dy, this.w, this.h); }
+  colliderect(o) {
+    return this.x < o.x + o.w && o.x < this.x + this.w && this.y < o.y + o.h && o.y < this.y + this.h;
+  }
+  collidepoint(px, py) { return px >= this.x && px < this.x + this.w && py >= this.y && py < this.y + this.h; }
+  clip(o) {
+    const x1 = Math.max(this.x, o.x), y1 = Math.max(this.y, o.y);
+    const x2 = Math.min(this.right, o.right), y2 = Math.min(this.bottom, o.bottom);
+    return new Rect(x1, y1, Math.max(0, x2 - x1), Math.max(0, y2 - y1));
+  }
+}
+function R(r) { return r instanceof Rect ? r : new Rect(r[0], r[1], r[2], r[3]); }
+function rectC(cx, cy, w, h) { return new Rect(cx - w / 2, cy - h / 2, w, h); }
+
+// ---------------------------------------------------------------------------
+// Surface (offscreen canvas wrapper)
+// ---------------------------------------------------------------------------
+class Surf {
+  constructor(w, h, canvas) {
+    this.canvas = canvas || document.createElement("canvas");
+    if (!canvas) {
+      this.canvas.width = Math.max(1, Math.ceil(w));
+      this.canvas.height = Math.max(1, Math.ceil(h));
+    }
+    this.ctx = this.canvas.getContext("2d");
+    this.w = this.canvas.width;
+    this.h = this.canvas.height;
+  }
+  fill(col) { this.ctx.fillStyle = cs(col); this.ctx.fillRect(0, 0, this.w, this.h); }
+}
+
+function cs(c) {
+  return c.length > 3 ? `rgba(${c[0]},${c[1]},${c[2]},${c[3] / 255})` : `rgb(${c[0]},${c[1]},${c[2]})`;
+}
+
+function vgradient(w, h, top, bottom) {
+  const s = new Surf(w, h);
+  const g = s.ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, cs(top));
+  g.addColorStop(1, cs(bottom));
+  s.ctx.fillStyle = g;
+  s.ctx.fillRect(0, 0, w, h);
+  return s;
+}
+
+function blit(dst, src, x, y, alpha = 1) {
+  const c = dst.ctx;
+  if (alpha < 1) c.globalAlpha = Math.max(0, alpha);
+  c.drawImage(src.canvas, Math.round(x), Math.round(y));
+  if (alpha < 1) c.globalAlpha = 1;
+}
+function blitScaled(dst, src, x, y, w, h, alpha = 1) {
+  const c = dst.ctx;
+  if (alpha < 1) c.globalAlpha = Math.max(0, alpha);
+  c.drawImage(src.canvas, Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  if (alpha < 1) c.globalAlpha = 1;
+}
+function withClip(s, r, fn) {
+  const c = s.ctx;
+  c.save();
+  c.beginPath();
+  c.rect(r.x, r.y, r.w, r.h);
+  c.clip();
+  fn();
+  c.restore();
+}
+
+// ---------------------------------------------------------------------------
+// drawing primitives (pygame.draw lookalikes)
+// ---------------------------------------------------------------------------
+function rrPath(ctx, x, y, w, h, r) {
+  const m = Math.min(w, h) / 2;
+  const tl = clamp(r[0], 0, m), tr = clamp(r[1], 0, m), br = clamp(r[2], 0, m), bl = clamp(r[3], 0, m);
+  ctx.beginPath();
+  ctx.moveTo(x + tl, y);
+  ctx.lineTo(x + w - tr, y);
+  if (tr) ctx.arcTo(x + w, y, x + w, y + tr, tr);
+  ctx.lineTo(x + w, y + h - br);
+  if (br) ctx.arcTo(x + w, y + h, x + w - br, y + h, br);
+  ctx.lineTo(x + bl, y + h);
+  if (bl) ctx.arcTo(x, y + h, x, y + h - bl, bl);
+  ctx.lineTo(x, y + tl);
+  if (tl) ctx.arcTo(x, y, x + tl, y, tl);
+  ctx.closePath();
+}
+
+// cor = {tl,tr,bl,br} optional per-corner radii
+function drawRect(s, col, r, width = 0, radius = 0, cor = null) {
+  r = R(r);
+  if (r.w <= 0 || r.h <= 0) return;
+  const ctx = s.ctx;
+  const rad = [radius, radius, radius, radius];
+  if (cor) {
+    if (cor.tl != null) rad[0] = cor.tl;
+    if (cor.tr != null) rad[1] = cor.tr;
+    if (cor.br != null) rad[2] = cor.br;
+    if (cor.bl != null) rad[3] = cor.bl;
+  }
+  const round = rad[0] > 0 || rad[1] > 0 || rad[2] > 0 || rad[3] > 0;
+  if (width <= 0) {
+    ctx.fillStyle = cs(col);
+    if (round) { rrPath(ctx, r.x, r.y, r.w, r.h, rad); ctx.fill(); }
+    else ctx.fillRect(r.x, r.y, r.w, r.h);
+  } else {
+    const hw = width / 2;
+    ctx.strokeStyle = cs(col);
+    ctx.lineWidth = width;
+    if (round) {
+      rrPath(ctx, r.x + hw, r.y + hw, r.w - width, r.h - width, rad.map(v => Math.max(0, v - hw)));
+      ctx.stroke();
+    } else ctx.strokeRect(r.x + hw, r.y + hw, r.w - width, r.h - width);
+  }
+}
+
+function drawCircle(s, col, cx, cy, r, width = 0) {
+  if (r < 1) return;
+  const ctx = s.ctx;
+  ctx.beginPath();
+  if (width > 0 && width < r) {
+    ctx.arc(cx, cy, r - width / 2, 0, PI * 2);
+    ctx.strokeStyle = cs(col);
+    ctx.lineWidth = width;
+    ctx.stroke();
+  } else {
+    ctx.arc(cx, cy, r, 0, PI * 2);
+    ctx.fillStyle = cs(col);
+    ctx.fill();
+  }
+}
+
+function drawEllipse(s, col, r, width = 0) {
+  r = R(r);
+  if (r.w < 1 || r.h < 1) return;
+  const ctx = s.ctx;
+  ctx.beginPath();
+  if (width > 0 && width * 2 < Math.min(r.w, r.h)) {
+    ctx.ellipse(r.centerx, r.centery, r.w / 2 - width / 2, r.h / 2 - width / 2, 0, 0, PI * 2);
+    ctx.strokeStyle = cs(col);
+    ctx.lineWidth = width;
+    ctx.stroke();
+  } else {
+    ctx.ellipse(r.centerx, r.centery, r.w / 2, r.h / 2, 0, 0, PI * 2);
+    ctx.fillStyle = cs(col);
+    ctx.fill();
+  }
+}
+
+function drawLine(s, col, a, b, width = 1) {
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.lineTo(b[0], b[1]);
+  ctx.strokeStyle = cs(col);
+  ctx.lineWidth = Math.max(1, width);
+  ctx.lineCap = "butt";
+  ctx.stroke();
+}
+
+function drawLines(s, col, closed, pts, width = 1) {
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  if (closed) ctx.closePath();
+  ctx.strokeStyle = cs(col);
+  ctx.lineWidth = Math.max(1, width);
+  ctx.lineJoin = "round";
+  ctx.stroke();
+  ctx.lineJoin = "miter";
+}
+
+function drawPolygon(s, col, pts, width = 0) {
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.closePath();
+  if (width > 0) {
+    ctx.strokeStyle = cs(col);
+    ctx.lineWidth = width;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    ctx.lineJoin = "miter";
+  } else {
+    ctx.fillStyle = cs(col);
+    ctx.fill();
+  }
+}
+
+// pygame arc: angles in radians, counter-clockwise as seen on screen
+function drawArc(s, col, r, start, stop, width = 1) {
+  r = R(r);
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.ellipse(r.centerx, r.centery, Math.max(0.5, r.w / 2 - width / 2), Math.max(0.5, r.h / 2 - width / 2), 0, -stop, -start, false);
+  ctx.strokeStyle = cs(col);
+  ctx.lineWidth = Math.max(1, width);
+  ctx.stroke();
+}
+
+// ---------------------------------------------------------------------------
+// text
+// ---------------------------------------------------------------------------
+const FONT_STACK = '"Arial Rounded MT Bold","Trebuchet MS","Comic Sans MS","Segoe UI",Verdana,Arial,sans-serif';
+const _mctx = document.createElement("canvas").getContext("2d");
+function fontStr(size) { return `bold ${size}px ${FONT_STACK}`; }
+function textWidth(text, size) {
+  _mctx.font = fontStr(size);
+  return _mctx.measureText(text).width;
+}
+function makeText(text, size, color, tw, th) {
+  const s = new Surf(tw, th);
+  s.ctx.font = fontStr(size);
+  s.ctx.textBaseline = "middle";
+  s.ctx.fillStyle = cs(color);
+  s.ctx.fillText(text, 0, th / 2 + size * 0.04);
+  return s;
+}
+
+const _textCache = new Map();
+function render_text(text, size, color = CREAM, outline = 0, ocolor = DARK, shadow = 0) {
+  const key = text + "|" + size + "|" + color.join(",") + "|" + outline + "|" + ocolor.join(",") + "|" + shadow;
+  let img = _textCache.get(key);
+  if (img) return img;
+  const tw = Math.max(1, Math.ceil(textWidth(text, size)));
+  const th = Math.ceil(size * 1.25);
+  const base = makeText(text, size, color, tw, th);
+  if (!outline && !shadow) img = base;
+  else {
+    const pad = outline;
+    img = new Surf(tw + 2 * pad + shadow, th + 2 * pad + shadow);
+    if (shadow) blit(img, makeText(text, size, [0, 0, 0], tw, th), pad + shadow, pad + shadow, 110 / 255);
+    if (outline) {
+      const oc = makeText(text, size, ocolor, tw, th);
+      for (let dx = -outline; dx <= outline; dx++)
+        for (let dy = -outline; dy <= outline; dy++)
+          if (dx * dx + dy * dy <= outline * outline + 1) blit(img, oc, pad + dx, pad + dy);
+    }
+    blit(img, base, pad, pad);
+  }
+  if (_textCache.size > 700) _textCache.clear();
+  _textCache.set(key, img);
+  return img;
+}
+
+function draw_text(surf, text, size, color, pos, anchor = "center", outline = 0, ocolor = DARK, shadow = 0) {
+  const img = render_text(text, size, color, outline, ocolor, shadow);
+  const r = new Rect(0, 0, img.w, img.h).anchor(anchor, Math.trunc(pos[0]), Math.trunc(pos[1]));
+  blit(surf, img, r.x, r.y);
+  return r;
+}
+
+// ---------------------------------------------------------------------------
+// shared UI drawing helpers
+// ---------------------------------------------------------------------------
+function panel(surf, rect, fill = DARK2, border = GOLD, radius = 16, bw = 3, alpha = null) {
+  rect = R(rect);
+  if (alpha === null) {
+    drawRect(surf, fill, rect, 0, radius);
+    if (bw) drawRect(surf, border, rect, bw, radius);
+  } else {
+    const s = new Surf(rect.w, rect.h);
+    drawRect(s, [...fill, alpha], new Rect(0, 0, rect.w, rect.h), 0, radius);
+    if (bw) {
+      // border replaces (not blends with) the fill, like pygame on an SRCALPHA surface
+      const c = s.ctx;
+      c.save();
+      c.globalCompositeOperation = "destination-out";
+      drawRect(s, [0, 0, 0], new Rect(0, 0, rect.w, rect.h), bw, radius);
+      c.restore();
+      drawRect(s, [...border, Math.min(255, alpha + 60)], new Rect(0, 0, rect.w, rect.h), bw, radius);
+    }
+    blit(surf, s, rect.x, rect.y);
+  }
+}
+
+const _glowCache = new Map();
+function glow_surf(r, color) {
+  r = Math.round(r);
+  const key = r + "|" + color.join(",");
+  let s = _glowCache.get(key);
+  if (!s) {
+    s = new Surf(r * 2, r * 2);
+    const g = s.ctx.createRadialGradient(r, r, 0, r, r, r);
+    const n = 16;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      const a = 200 * Math.pow(1 - t, 2);
+      g.addColorStop(t, `rgba(${color[0]},${color[1]},${color[2]},${a / 255})`);
+    }
+    s.ctx.fillStyle = g;
+    s.ctx.fillRect(0, 0, r * 2, r * 2);
+    _glowCache.set(key, s);
+  }
+  return s;
+}
+function draw_glow(surf, x, y, r, color) {
+  r = Math.round(r);
+  blit(surf, glow_surf(r, color), x - r, y - r);
+}
+
+const _rglowCache = new Map();
+function rect_glow(surf, rect, color) {
+  const key = rect.w + "|" + rect.h + "|" + color.join(",");
+  let s = _rglowCache.get(key);
+  if (!s) {
+    const pad = 36;
+    s = new Surf(rect.w + pad * 2, rect.h + pad * 2);
+    const c = s.ctx;
+    for (let i = pad; i > 0; i -= 3) {
+      const a = Math.trunc(120 * Math.pow(1 - i / pad, 1.5));
+      const rr = new Rect(pad - i, pad - i, rect.w + 2 * i, rect.h + 2 * i);
+      c.save();
+      c.globalCompositeOperation = "destination-out";   // overwrite, don't accumulate
+      drawRect(s, [0, 0, 0], rr, 0, 18 + i);
+      c.restore();
+      drawRect(s, [...color, a], rr, 0, 18 + i);
+    }
+    _rglowCache.set(key, s);
+  }
+  blit(surf, s, rect.x - 36, rect.y - 36);
+}
+
+function draw_star(surf, cx, cy, r, color) {
+  const pts = [];
+  for (let i = 0; i < 8; i++) {
+    const a = i * PI / 4;
+    const rr = i % 2 === 0 ? r : r * 0.35;
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  drawPolygon(surf, color, pts);
+}
+
+function draw_heart(surf, cx, cy, size, fill, outline = DARK) {
+  const shape = (col, grow) => {
+    const r = Math.trunc(size * 0.28) + grow;
+    const hr = Math.floor(r / 2), tr = Math.floor(r / 3);
+    drawCircle(surf, col, cx - r, cy - hr, r);
+    drawCircle(surf, col, cx + r, cy - hr, r);
+    drawPolygon(surf, col, [[cx - 2 * r + 1, cy - hr + tr], [cx + 2 * r - 1, cy - hr + tr],
+                            [cx, cy + Math.trunc(size * 0.5) + grow]]);
+  };
+  if (outline) shape(outline, 3);
+  shape(fill, 0);
+}
+
+function draw_choco_bar(surf, cx, cy, w, h) {
+  const r = rectC(cx, cy, w, h);
+  drawRect(surf, DARK, r.inflate(4, 4), 0, 4);
+  drawRect(surf, MILK, r, 0, 3);
+  const cols = 3, rows = 2, cw = w / cols, rh = h / rows;
+  for (let i = 0; i < cols; i++)
+    for (let j = 0; j < rows; j++)
+      drawRect(surf, MILK2, new Rect(r.x + i * cw + 1, r.y + j * rh + 1, cw - 2, rh - 2), 0, 2);
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   AUDIO - procedurally synthesised with WebAudio (same note tables as the
+   original). Browsers need a user gesture before sound can start; the first
+   key press / click resumes the audio context automatically.
+   ========================================================================== */
+class Settings {
+  constructor() {
+    this.music = true;
+    this.sfx = true;
+    this.shake = true;
+    this.difficulty = 1;
+    this.fullscreen = false;
+    this.buttons = true;      // on-screen control buttons (touch + mouse)
+  }
+}
+
+class GameAudio {
+  constructor(settings) {
+    this.RATE = 22050;
+    this.settings = settings;
+    this.ok = false;
+    this.sounds = {};
+    this.musicBuf = null;
+    this.musicSrc = null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.connect(this.ctx.destination);
+      this.ok = true;
+      this._loadAll();
+    } catch (e) {
+      this.ok = false;
+    }
+  }
+
+  resume() {
+    if (this.ok && this.ctx.state !== "running") this.ctx.resume().catch(() => {});
+  }
+
+  // -- synthesis ----------------------------------------------------------
+  static _wave(kind, ph) {
+    const f = ph - Math.floor(ph);
+    if (kind === "square") return f < 0.5 ? 1.0 : -1.0;
+    if (kind === "triangle") return 4.0 * Math.abs(f - 0.5) - 1.0;
+    if (kind === "saw") return 2.0 * f - 1.0;
+    return Math.random() * 2 - 1;
+  }
+
+  // notes: [freq, dur, kind, freq_end, volume]
+  _render(notes, vol = 0.4) {
+    const out = [];
+    for (const n of notes) {
+      const freq = n[0], dur = n[1], kind = n[2];
+      const fend = (n.length > 3 && n[3]) ? n[3] : freq;
+      const nv = n.length > 4 ? n[4] : 1.0;
+      const cnt = Math.trunc(dur * this.RATE);
+      let ph = 0.0;
+      for (let i = 0; i < cnt; i++) {
+        if (freq <= 0) { out.push(0.0); continue; }
+        const fr = freq + (fend - freq) * (i / Math.max(1, cnt));
+        ph += fr / this.RATE;
+        const env = Math.min(1.0, i / 60.0) * (1.0 - i / cnt);
+        out.push(GameAudio._wave(kind, ph) * env * vol * nv);
+      }
+    }
+    return out;
+  }
+
+  _toBuffer(samples) {
+    const buf = this.ctx.createBuffer(1, Math.max(1, samples.length), this.RATE);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) d[i] = Math.max(-1, Math.min(1, samples[i]));
+    return buf;
+  }
+
+  _loadAll() {
+    const defs = {
+      select: [[660, 0.05, "square"]],
+      click: [[520, 0.04, "square"], [780, 0.08, "square"]],
+      coin: [[988, 0.06, "square"], [1319, 0.18, "square"]],
+      jump: [[280, 0.16, "square", 620]],
+      hurt: [[420, 0.28, "saw", 110], [0, 0.02, "square"], [0, 0.1, "noise", 0, 0.5]],
+      powerup: [[523, 0.07, "square"], [659, 0.07, "square"], [784, 0.07, "square"],
+                [1047, 0.07, "square"], [1319, 0.16, "square"]],
+      checkpoint: [[523, 0.1, "triangle"], [659, 0.1, "triangle"], [784, 0.1, "triangle"],
+                   [1047, 0.3, "triangle"]],
+      win: [[523, 0.12, "square"], [523, 0.12, "square"], [523, 0.12, "square"],
+            [698, 0.3, "square"], [587, 0.12, "square"], [659, 0.12, "square"],
+            [784, 0.5, "square"]],
+      gameover: [[392, 0.22, "triangle"], [349, 0.22, "triangle"], [294, 0.22, "triangle"],
+                 [196, 0.6, "triangle", 150]],
+      land: [[0, 0.05, "noise", 0, 0.35]],
+      stomp: [[240, 0.12, "square", 70]],
+      crumble: [[0, 0.25, "noise", 0, 0.4]],
+      warn: [[880, 0.08, "square"], [0, 0.05, "square"], [880, 0.08, "square"]],
+      thud: [[90, 0.25, "triangle", 40], [0, 0.15, "noise", 0, 0.5]],
+    };
+    for (const name in defs) this.sounds[name] = this._toBuffer(this._render(defs[name], 0.35));
+    this._makeMusic();
+  }
+
+  _makeMusic() {
+    const step = 0.19;
+    const arps = [[523, 659, 784, 659, 1046, 784, 659, 523],
+                  [440, 523, 659, 523, 880, 659, 523, 440],
+                  [349, 440, 523, 440, 698, 523, 440, 349],
+                  [392, 494, 587, 494, 784, 587, 494, 392]];
+    const bass = [130.8, 110.0, 87.3, 98.0];
+    const total = Math.trunc(32 * step * this.RATE);
+    const mix = new Float32Array(total);
+    for (let ci = 0; ci < 4; ci++) {
+      for (let si = 0; si < 8; si++) {
+        const off = Math.trunc((ci * 8 + si) * step * this.RATE);
+        const mel = this._render([[arps[ci][si], 0.17, "square"]], 0.10);
+        for (let i = 0; i < mel.length; i++) if (off + i < total) mix[off + i] += mel[i];
+        if (si % 2 === 0) {
+          const b = this._render([[bass[ci], 0.17, "triangle"]], 0.30);
+          for (let i = 0; i < b.length; i++) if (off + i < total) mix[off + i] += b[i];
+        } else {
+          const h = this._render([[0, 0.03, "noise", 0, 1.0]], 0.05);
+          for (let i = 0; i < h.length; i++) if (off + i < total) mix[off + i] += h[i];
+        }
+      }
+    }
+    this.musicBuf = this._toBuffer(mix);
+  }
+
+  // -- playback -----------------------------------------------------------
+  play(name) {
+    if (!this.ok || !this.settings.sfx) return;
+    const b = this.sounds[name];
+    if (!b) return;
+    try {
+      const src = this.ctx.createBufferSource();
+      const g = this.ctx.createGain();
+      g.gain.value = 0.55;
+      src.buffer = b;
+      src.connect(g);
+      g.connect(this.master);
+      src.start();
+    } catch (e) { /* ignore */ }
+  }
+
+  update_music() {
+    if (!this.ok || !this.musicBuf) return;
+    try {
+      const playing = this.musicSrc !== null;
+      if (this.settings.music && !playing) {
+        const src = this.ctx.createBufferSource();
+        const g = this.ctx.createGain();
+        g.gain.value = 0.35;
+        src.buffer = this.musicBuf;
+        src.loop = true;
+        src.connect(g);
+        g.connect(this.master);
+        src.start();
+        this.musicSrc = src;
+      } else if (!this.settings.music && playing) {
+        this.musicSrc.stop();
+        this.musicSrc = null;
+      }
+    } catch (e) { /* ignore */ }
+  }
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   PARTICLES, TEXTURES, HERO / ENEMY DRAWING, PARALLAX BACKGROUND
+   ========================================================================== */
+
+// ---------------------------------------------------------------------------
+// particles
+// ---------------------------------------------------------------------------
+class Particle {
+  constructor(x, y, vx, vy, life, color, size, grav, kind) {
+    this.x = x; this.y = y; this.vx = vx; this.vy = vy;
+    this.life = this.max = life;
+    this.color = color; this.size = size; this.grav = grav; this.kind = kind;
+  }
+}
+
+class Particles {
+  constructor() { this.items = []; }
+  clear() { this.items = []; }
+
+  burst(x, y, n, colors, speed = 200, life = 0.6, size = 5, grav = 500, kind = "circle", up = 0.0, spread = 6.283) {
+    if (this.items.length > 650) return;
+    for (let i = 0; i < n; i++) {
+      const a = RND.uniform(0, spread) - (spread < 6 ? spread / 2 : 0) - (spread < 6 ? PI / 2 : 0);
+      const sp = RND.uniform(0.3, 1.0) * speed;
+      this.items.push(new Particle(x, y, Math.cos(a) * sp, Math.sin(a) * sp - up,
+        RND.uniform(0.6, 1.0) * life, RND.choice(colors), RND.uniform(0.6, 1.2) * size, grav, kind));
+    }
+  }
+
+  add(x, y, vx, vy, life, color, size, grav = 0, kind = "circle") {
+    if (this.items.length < 650) this.items.push(new Particle(x, y, vx, vy, life, color, size, grav, kind));
+  }
+
+  update(dt) {
+    const keep = [];
+    for (const p of this.items) {
+      p.life -= dt;
+      if (p.life <= 0) continue;
+      p.vy += p.grav * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.kind === "confetti") p.vx = Math.sin(p.life * 6 + p.size) * 60;
+      keep.push(p);
+    }
+    this.items = keep;
+  }
+
+  draw(surf, camx) {
+    for (const p of this.items) {
+      const sx = p.x - camx;
+      if (sx < -30 || sx > W + 30) continue;
+      const k = p.life / p.max;
+      const s = Math.max(1.0, p.size * (0.4 + 0.6 * k));
+      if (p.kind === "circle") drawCircle(surf, p.color, Math.trunc(sx), Math.trunc(p.y), Math.trunc(s));
+      else if (p.kind === "star") draw_star(surf, sx, p.y, s * 1.6, p.color);
+      else if (p.kind === "confetti") drawRect(surf, p.color, [Math.trunc(sx), Math.trunc(p.y), Math.trunc(s * 1.6), Math.trunc(s)]);
+      else drawRect(surf, p.color, [Math.trunc(sx - s / 2), Math.trunc(p.y - s / 2), Math.trunc(s), Math.trunc(s)]);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// textures (cached procedural sprites)
+// ---------------------------------------------------------------------------
+const _tex = {};
+
+function ground_tile() {
+  if (_tex.ground) return _tex.ground;
+  const s = new Surf(TILE, 170);
+  s.fill(DARK);
+  drawRect(s, WHITE_CHOC, [0, 0, TILE, 14]);
+  for (const [cx, ln] of [[14, 26], [47, 18]]) drawRect(s, WHITE_CHOC, [cx - 8, 6, 16, ln], 0, 8);
+  drawLine(s, [235, 215, 190], [0, 13], [TILE, 13], 2);
+  for (const y of [32, 88, 144]) {
+    drawRect(s, DARK2, [2, y, 60, 54], 0, 8);
+    drawRect(s, MILK2, [5, y + 3, 54, 48], 0, 7);
+    drawRect(s, MILK, [9, y + 8, 46, 38], 0, 6);
+    drawLine(s, [190, 125, 75], [11, y + 7], [50, y + 7], 2);
+  }
+  _tex.ground = s;
+  return s;
+}
+
+function cookie_tex(w, h, crumble) {
+  const key = "cookie|" + w + "|" + h + "|" + crumble;
+  if (_tex[key]) return _tex[key];
+  const s = new Surf(w, h);
+  const base = crumble ? [205, 150, 88] : [224, 170, 96];
+  const edge = [140, 90, 44];
+  drawRect(s, edge, [0, 0, w, h], 0, Math.floor(h / 2));
+  drawRect(s, base, [3, 3, w - 6, h - 6], 0, Math.floor(h / 2) - 2);
+  drawRect(s, lerp_col(base, WHITE_CHOC, 0.35), [10, 5, w - 20, 5], 0, 3);
+  const rng = new RNG(w * 7 + h);
+  for (let i = 0; i < Math.max(3, Math.floor(w / 28)); i++) {
+    const cx = rng.randint(14, Math.max(15, w - 14));
+    const cy = rng.randint(8, Math.max(9, h - 8));
+    drawCircle(s, DARK, cx, cy, rng.randint(3, 5));
+  }
+  if (crumble) {
+    for (let i = 0; i < 3; i++) {
+      const x = Math.floor(w * (i + 1) / 4);
+      drawLine(s, edge, [x, 4], [x + 6, Math.floor(h / 2)], 2);
+      drawLine(s, edge, [x + 6, Math.floor(h / 2)], [x - 2, h - 4], 2);
+    }
+  }
+  _tex[key] = s;
+  return s;
+}
+
+function pipe_tex(w, h, hazard) {
+  const key = "pipe|" + w + "|" + h + "|" + hazard;
+  if (_tex[key]) return _tex[key];
+  const s = new Surf(w + 16, h);
+  const capc = hazard ? PINK_D : MILK2;
+  for (let x = 0; x < w; x++) {
+    const k = Math.abs(x / w - 0.35) * 1.4;
+    drawRect(s, lerp_col([190, 120, 70], DARK2, k), [8 + x, 28, 1, h - 28]);
+  }
+  drawRect(s, DARK, [8, 28, w, h - 28], 3);
+  const cap = new Rect(0, 0, w + 16, 32);
+  drawRect(s, DARK, cap, 0, 8);
+  drawRect(s, capc, cap.inflate(-6, -6), 0, 7);
+  drawRect(s, lerp_col(capc, WHITE_CHOC, 0.5), [10, 6, w - 4, 6], 0, 3);
+  if (hazard) {
+    for (let i = 0; i < w + 16; i += 20) drawLine(s, WHITE_CHOC, [i + 6, 4], [i - 6, 28], 4);
+  }
+  for (let i = 0; i < Math.floor(w / 28); i++) drawCircle(s, [230, 170, 110], 24 + i * 28, 50, 4);
+  _tex[key] = s;
+  return s;
+}
+
+function bar_tex(w, h) {
+  const key = "bar|" + w + "|" + h;
+  if (_tex[key]) return _tex[key];
+  const s = new Surf(w, h);
+  drawRect(s, DARK, [0, 0, w, h], 0, 10);
+  drawRect(s, MILK, [3, 3, w - 6, h - 6], 0, 8);
+  const cols = 2, rows = 4, cw = (w - 6) / cols, rh = (h - 6) / rows;
+  for (let i = 0; i < cols; i++) {
+    for (let j = 0; j < rows; j++) {
+      const c = new Rect(3 + i * cw + 3, 3 + j * rh + 3, cw - 6, rh - 6);
+      drawRect(s, MILK2, c, 0, 6);
+      drawRect(s, MILK, c.inflate(-12, -12), 0, 4);
+      drawLine(s, [200, 135, 85], [c.x + 4, c.y + 3], [c.right - 4, c.y + 3], 2);
+    }
+  }
+  drawRect(s, GOLD, [0, h - 22, w, 22], 0, 0, { bl: 10, br: 10 });
+  drawRect(s, GOLD_D, [0, h - 22, w, 22], 2, 0, { bl: 10, br: 10 });
+  _tex[key] = s;
+  return s;
+}
+
+// ---------------------------------------------------------------------------
+// hero + enemy drawing
+// ---------------------------------------------------------------------------
+const SKIN = [98, 62, 42];
+const SKIN_D = [72, 44, 30];
+const HAIR = [24, 16, 16];
+const HOOD = [166, 96, 52];
+const HOOD_D = [120, 68, 38];
+const PANTS = [44, 34, 52];
+
+// x = centre, y = feet, k = scale. Fully procedural cartoon hero.
+function draw_hero(surf, x, y, facing = 1, anim = "idle", t = 0.0, k = 1.0, flash = false, boost = false) {
+  const f = facing >= 0 ? 1 : -1;
+  const hood = flash ? [235, 120, 110] : HOOD;
+  const hood_d = flash ? [190, 80, 80] : HOOD_D;
+  const ph = t * 13.0;
+  let bob = 0.0;
+  if (anim === "idle") bob = Math.sin(t * 3.0) * 2.5;
+  else if (anim === "run") bob = -Math.abs(Math.sin(ph)) * 5;
+  else if (anim === "victory") bob = -Math.abs(Math.sin(t * 8)) * 6;
+
+  const P = (dx, dy, b = 0.0) => [Math.trunc(x + f * dx * k), Math.trunc(y + (dy + b) * k)];
+  const line = (col, a, b, wd) => {
+    drawLine(surf, col, a, b, Math.max(1, Math.trunc(wd * k)));
+    drawCircle(surf, col, a[0], a[1], Math.max(1, Math.trunc(wd * k / 2)));
+    drawCircle(surf, col, b[0], b[1], Math.max(1, Math.trunc(wd * k / 2)));
+  };
+
+  if (boost) draw_glow(surf, x, y - 50 * k, Math.trunc(90 * k), [255, 170, 70]);
+
+  // legs
+  for (let side = 0; side < 2; side++) {
+    const hx = side === 0 ? -12 : 12;
+    let fx, fy;
+    if (anim === "run") {
+      const sw = Math.sin(ph + side * PI);
+      fx = hx + sw * 18;
+      fy = -9 - Math.max(0.0, Math.cos(ph + side * PI)) * 11;
+    } else if (anim === "jump") { fx = hx + (side ? 8 : -8); fy = -24; }
+    else if (anim === "fall") { fx = hx + (side ? 12 : -12); fy = -14; }
+    else if (anim === "victory") { fx = hx + (side ? 6 : -6); fy = -9 - Math.abs(Math.sin(t * 8)) * 6; }
+    else { fx = hx; fy = -9; }
+    line(PANTS, P(hx * 0.8, -30, bob), P(fx, fy + 3), 17);
+    const c = P(fx + 5, fy);
+    const sh = rectC(c[0], c[1], Math.trunc(32 * k), Math.trunc(15 * k));
+    drawEllipse(surf, CREAM, sh);
+    drawEllipse(surf, DARK, sh, 2);
+    drawLine(surf, PINK, [sh.left + 3, sh.bottom - 3], [sh.right - 3, sh.bottom - 3], Math.max(1, Math.trunc(3 * k)));
+  }
+
+  const hand_pos = (side) => {
+    const s = side ? 1 : -1;
+    if (anim === "run") {
+      const sw = Math.sin(ph + (side ? 0 : PI));
+      return [s * 34 + sw * 10, -42 + sw * 10];
+    }
+    if (anim === "jump") return [s * 40, -92];
+    if (anim === "fall") return [s * 52, -68];
+    if (anim === "hit") return [s * 46, -76 + Math.sin(t * 30) * 4];
+    if (anim === "victory") return [s * 42, -104 + Math.sin(t * 8 + side) * 10];
+    return [s * 40, -34 + Math.sin(t * 3 + side) * 2];
+  };
+
+  const arm = (side) => {
+    const s = side ? 1 : -1;
+    const [hx, hy] = hand_pos(side);
+    line(hood, P(s * 30, -62, bob), P(hx, hy), 17);
+    const hp = P(hx, hy);
+    drawCircle(surf, SKIN, hp[0], hp[1], Math.trunc(8.5 * k));
+    drawCircle(surf, SKIN_D, hp[0], hp[1], Math.trunc(8.5 * k), 2);
+  };
+
+  arm(0); // back arm
+
+  // hood behind head
+  let c = P(0, -74, bob);
+  drawEllipse(surf, hood_d, rectC(c[0], c[1], Math.trunc(64 * k), Math.trunc(30 * k)));
+
+  // body
+  c = P(0, -46, bob);
+  const body = rectC(c[0], c[1], Math.trunc(72 * k), Math.trunc(62 * k));
+  drawEllipse(surf, DARK, body.inflate(Math.trunc(6 * k), Math.trunc(6 * k)));
+  drawEllipse(surf, hood, body);
+  c = P(-14, -64, bob);
+  drawEllipse(surf, lerp_col(hood, WHITE_CHOC, 0.25), rectC(c[0], c[1], Math.trunc(28 * k), Math.trunc(14 * k)));
+  c = P(0, -28, bob);
+  drawArc(surf, hood_d, rectC(c[0], c[1], Math.trunc(40 * k), Math.trunc(18 * k)), PI, 2 * PI, Math.max(1, Math.trunc(3 * k)));
+  // chocolate-bar emblem
+  c = P(3, -50, bob);
+  const er = rectC(c[0], c[1], Math.trunc(26 * k), Math.trunc(20 * k));
+  drawRect(surf, DARK, er.inflate(4, 4), 0, 3);
+  drawRect(surf, MILK, er, 0, 3);
+  drawLine(surf, MILK2, [er.centerx, er.top + 2], [er.centerx, er.bottom - 2], 2);
+  drawLine(surf, MILK2, [er.left + 2, er.centery], [er.right - 2, er.centery], 2);
+  drawRect(surf, GOLD, [er.left, er.bottom - 5, er.w, 5], 0, 2);
+
+  arm(1); // front arm
+
+  // head
+  const hc = P(2, -94, bob);
+  const ear = P(-22, -92, bob);
+  drawCircle(surf, SKIN_D, ear[0], ear[1], Math.trunc(8 * k));
+  drawCircle(surf, DARK, hc[0], hc[1], Math.trunc(28 * k));
+  drawCircle(surf, SKIN, hc[0], hc[1], Math.trunc(26 * k));
+  c = P(-6, -102, bob);
+  drawCircle(surf, [120, 80, 56], c[0], c[1], Math.trunc(8 * k));        // forehead shine
+  // hair
+  c = P(0, -112, bob);
+  drawEllipse(surf, HAIR, rectC(c[0], c[1], Math.trunc(52 * k), Math.trunc(24 * k)));
+  c = P(-6, -120, bob); drawCircle(surf, HAIR, c[0], c[1], Math.trunc(13 * k));
+  c = P(9, -118, bob); drawCircle(surf, HAIR, c[0], c[1], Math.trunc(10 * k));
+  // eyes
+  const blink = (t % 3.3) < 0.12;
+  for (const ex_ of [5, 21]) {
+    const ep = P(ex_, -95, bob);
+    if (anim === "hit") {
+      drawLine(surf, HAIR, [ep[0] - 5, ep[1] - 5], [ep[0] + 5, ep[1] + 5], 3);
+      drawLine(surf, HAIR, [ep[0] - 5, ep[1] + 5], [ep[0] + 5, ep[1] - 5], 3);
+    } else if (blink) {
+      drawLine(surf, HAIR, [ep[0] - 6, ep[1]], [ep[0] + 6, ep[1]], 3);
+    } else {
+      const er_ = rectC(ep[0], ep[1], Math.trunc(15 * k), Math.trunc(20 * k));
+      drawEllipse(surf, WHITE_CHOC, er_);
+      drawEllipse(surf, DARK, er_, 2);
+      const pp = [ep[0] + Math.trunc(f * 2 * k), ep[1] + Math.trunc(1 * k)];
+      drawCircle(surf, HAIR, pp[0], pp[1], Math.trunc(5.5 * k));
+      drawCircle(surf, WHITE_CHOC, pp[0] + 1, pp[1] - 2, Math.max(1, Math.trunc(2 * k)));
+    }
+  }
+  // brows
+  if (anim !== "hit") {
+    for (const bx of [5, 21]) {
+      const bp = P(bx, -108, bob);
+      drawLine(surf, HAIR, [bp[0] - 6, bp[1] + (bx === 5 ? 2 : 0)], [bp[0] + 6, bp[1] + (bx === 5 ? 0 : 2)], Math.max(1, Math.trunc(3 * k)));
+    }
+  }
+  // cheeks + mouth
+  c = P(10, -82, bob);
+  drawCircle(surf, [150, 80, 64], c[0], c[1], Math.trunc(5 * k));
+  const mc = P(15, -80, bob);
+  if (anim === "victory" || anim === "jump") {
+    const m = rectC(mc[0], mc[1], Math.trunc(18 * k), Math.trunc(13 * k));
+    drawEllipse(surf, [60, 15, 15], m);
+    drawEllipse(surf, PINK, m.inflate(-8, -6).move(0, Math.trunc(3 * k)));
+  } else if (anim === "hit") {
+    drawCircle(surf, [60, 15, 15], mc[0], mc[1], Math.trunc(5 * k));
+  } else {
+    const m = rectC(mc[0], mc[1], Math.trunc(20 * k), Math.trunc(12 * k));
+    drawArc(surf, [50, 18, 12], m, PI + 0.3, 2 * PI - 0.3, Math.max(2, Math.trunc(3 * k)));
+  }
+}
+
+function draw_blob(surf, cx, bottom, t, yoff, facing) {
+  const sq = yoff < 6 ? 1.0 - Math.min(1.0, yoff / 50.0) * 0.18 : 1.12;
+  const w = Math.trunc(56 * (2 - sq)), h = Math.trunc(48 * sq);
+  const r = new Rect(0, 0, w, h).anchor("midbottom", cx, bottom);
+  drawEllipse(surf, DARK, r.inflate(6, 6));
+  drawEllipse(surf, MILK, r);
+  drawEllipse(surf, MILK2, new Rect(r.x + 8, r.y + 5, Math.floor(w / 2), Math.floor(h / 3)));
+  for (const dx of [-14, 4, 18]) drawCircle(surf, MILK, r.centerx + dx, r.bottom - 1, 5);
+  for (const dx of [-10, 10]) {
+    const e = [r.centerx + dx + facing * 3, r.centery - 3];
+    drawCircle(surf, WHITE_CHOC, e[0], e[1], 7);
+    drawCircle(surf, HAIR, e[0] + facing * 2, e[1] + 1, 3);
+    drawLine(surf, HAIR, [e[0] - 7, e[1] - 9 + (dx < 0 ? 4 : 0)], [e[0] + 7, e[1] - 9 + (dx < 0 ? 0 : 4)], 3);
+  }
+  drawLine(surf, CREAM, [r.centerx - 8, r.centery + 11], [r.centerx + 8, r.centery + 11], 3);
+}
+
+function draw_cookie_monster(surf, cx, bottom, t, walking, dirn, dying = 0.0) {
+  const r = 30;
+  const cy = bottom - r - 6;
+  const step = walking ? Math.sin(t * 12) * 5 : 0;
+  for (const s of [-1, 1]) drawEllipse(surf, DARK, [cx + s * 12 - 10 + s * step, bottom - 12, 20, 12]);
+  drawCircle(surf, [140, 92, 46], cx, cy, r + 3);
+  drawCircle(surf, [226, 176, 100], cx, cy, r);
+  drawCircle(surf, [240, 198, 128], cx - 8, cy - 10, 10);
+  for (const [dx, dy] of [[-14, 6], [12, 12], [14, -10], [-4, 18], [-20, -6], [4, -22]])
+    drawCircle(surf, DARK, cx + dx, cy + dy, 4);
+  for (const dx of [-10, 10]) {
+    drawCircle(surf, WHITE_CHOC, cx + dx, cy - 4, 8);
+    drawCircle(surf, HAIR, cx + dx + dirn * 3 + Math.sin(t * 5) * 1.5, cy - 3, 3);
+  }
+  drawArc(surf, DARK, [cx - 12, cy + 2, 24, 16], PI, 2 * PI, 3);
+  drawLine(surf, WHITE_CHOC, [cx - 5, cy + 12], [cx - 5, cy + 15], 3);
+  drawLine(surf, WHITE_CHOC, [cx + 5, cy + 12], [cx + 5, cy + 15], 3);
+}
+
+function draw_bug(surf, cx, cy, t, dirn) {
+  const flap = Math.sin(t * 30);
+  for (const s of [-1, 1]) {
+    const wing = rectC(cx + s * 12, cy - 16, 26, Math.trunc(16 + flap * 6));
+    drawEllipse(surf, [255, 244, 214], wing);
+    drawEllipse(surf, CARAMEL, wing, 2);
+  }
+  const body = rectC(cx, cy, 48, 34);
+  drawEllipse(surf, DARK, body.inflate(5, 5));
+  drawEllipse(surf, [236, 160, 52], body);
+  for (const dx of [-8, 4]) drawLine(surf, [170, 100, 30], [cx + dx, cy - 14], [cx + dx + 3, cy + 14], 5);
+  drawCircle(surf, WHITE_CHOC, cx + dirn * 14, cy - 3, 6);
+  drawCircle(surf, HAIR, cx + dirn * 15, cy - 3, 3);
+  drawLine(surf, DARK, [cx + dirn * 18, cy - 12], [cx + dirn * 24, cy - 24], 2);
+  drawCircle(surf, PINK, cx + dirn * 24, cy - 24, 3);
+  drawPolygon(surf, DARK, [[cx - dirn * 24, cy + 2], [cx - dirn * 34, cy + 6], [cx - dirn * 24, cy + 10]]);
+}
+
+function draw_coin(surf, x, y, t, phase, r = 17) {
+  const f = Math.abs(Math.cos(t * 4 + phase));
+  const w = Math.max(4, Math.trunc(2 * r * Math.max(f, 0.14)));
+  const rect = rectC(Math.trunc(x), Math.trunc(y), w, 2 * r);
+  drawEllipse(surf, GOLD_D, rect.inflate(4, 4));
+  drawEllipse(surf, [104, 60, 34], rect);
+  if (w > 12) {
+    const inner = rect.inflate(-Math.max(2, Math.floor(w / 4)), -8);
+    drawEllipse(surf, MILK2, inner);
+    const bw = Math.max(4, Math.floor(inner.w / 2));
+    const br = rectC(rect.centerx, rect.centery, bw, 12);
+    drawRect(surf, DARK, br, 0, 2);
+    drawLine(surf, GOLD, [br.left + 1, br.centery], [br.right - 2, br.centery], 1);
+    drawLine(surf, GOLD, [br.centerx, br.top + 1], [br.centerx, br.bottom - 2], 1);
+  }
+  drawEllipse(surf, GOLD, rect, 3);
+  if (f > 0.7) drawCircle(surf, WHITE_CHOC, rect.centerx - Math.floor(w / 4), rect.top + 6, 2);
+}
+
+// ---------------------------------------------------------------------------
+// parallax background
+// ---------------------------------------------------------------------------
+class Background {
+  constructor() {
+    this.skies = Background.SKIES.map(([a, b]) => vgradient(W, H, a, b));
+    const rng = new RNG(11);
+    this.layers = [];
+    const spec = [
+      [0.06, 3600, ["cloud", "cloud", "cloud", "cloud", "cloud", "cloud"], [GROUND_Y - 380, GROUND_Y - 230], [70, 130]],
+      [0.16, 3000, ["mountain", "mountain", "factory", "bigbar", "mountain"], [GROUND_Y + 10, GROUND_Y + 10], [130, 260]],
+      [0.34, 2600, ["bigbar", "lolli", "tree", "wafer", "factory", "gumdrop"], [GROUND_Y + 8, GROUND_Y + 8], [80, 170]],
+      [0.62, 2200, ["lolli", "tree", "gumdrop", "lolli", "cane"], [GROUND_Y + 6, GROUND_Y + 6], [50, 110]],
+    ];
+    for (const [factor, span, kinds, ys, sizes] of spec) {
+      const items = [];
+      const n = Math.max(5, Math.floor(span / 360));
+      for (let i = 0; i < n; i++) {
+        items.push([rng.choice(kinds), (i + rng.uniform(0.1, 0.9)) * span / n,
+                    rng.uniform(ys[0], ys[1]), rng.uniform(sizes[0], sizes[1]), rng.randint(0, 5)]);
+      }
+      this.layers.push([factor, span, items]);
+    }
+  }
+
+  draw(surf, cam, t, progress) {
+    const p = clamp(progress, 0.0, 1.0) * 3.0;
+    const i = Math.floor(Math.min(2, p));
+    const frac = p - i;
+    blit(surf, this.skies[i], 0, 0);
+    if (frac > 0.01 && i < 3) blit(surf, this.skies[i + 1], 0, 0, frac);
+    const dark = clamp(p / 3.0, 0, 1);
+    for (let li = 0; li < this.layers.length; li++) {
+      const [factor, span, items] = this.layers[li];
+      const off = cam * factor;
+      for (const [kind, x, y, s, ci] of items) {
+        const sx = mod(x - off, span) - 300;
+        if (sx < -s * 1.6 || sx > W + s * 1.6) continue;
+        this._item(surf, kind, sx, y, s, ci, t, li, dark);
+      }
+    }
+  }
+
+  _col(base, li, dark) {
+    const fog = dark < 0.7 ? [255, 200, 190] : [110, 70, 80];
+    return lerp_col(base, fog, 0.55 - li * 0.17);
+  }
+
+  _item(surf, kind, x, y, s, ci, t, li, dark) {
+    x = Math.trunc(x);
+    y = Math.trunc(y);
+    const c = (col) => this._col(col, li, dark);
+    if (kind === "cloud") {
+      let col = lerp_col([255, 220, 235], [255, 255, 255], (ci % 3) / 3);
+      if (dark > 0.7) col = [140, 100, 120];
+      for (const [dx, dy, rr] of [[-0.5, 0.0, 0.34], [0, -0.12, 0.42], [0.5, 0.0, 0.34], [0.2, 0.1, 0.3], [-0.2, 0.1, 0.3]])
+        drawEllipse(surf, col, [x + dx * s - rr * s, y + dy * s - rr * s * 0.5, rr * s * 2, rr * s]);
+    } else if (kind === "mountain") {
+      drawPolygon(surf, c(MILK), [[x - s, y], [x, y - s * 1.05], [x + s, y]]);
+      drawPolygon(surf, c(DARK2), [[x, y - s * 1.05], [x + s, y], [x + s * 0.2, y]]);
+      drawPolygon(surf, c(WHITE_CHOC), [[x, y - s * 1.05], [x - s * 0.34, y - s * 0.66], [x - s * 0.2, y - s * 0.7],
+        [x - s * 0.1, y - s * 0.5], [x + s * 0.05, y - s * 0.68], [x + s * 0.2, y - s * 0.55], [x + s * 0.34, y - s * 0.66]]);
+    } else if (kind === "factory") {
+      const w = Math.trunc(s * 1.5), h = Math.trunc(s * 0.7);
+      drawRect(surf, c(DARK2), [x - Math.floor(w / 2), y - h, w, h]);
+      drawRect(surf, c(MILK), [x - Math.floor(w / 2), y - h, w, h], 3);
+      for (let k = 0; k < 3; k++) {
+        const cx = x - Math.floor(w / 2) + 16 + k * Math.floor(w / 3);
+        drawRect(surf, c(DARK), [cx, y - h - s * 0.4, 18, s * 0.4]);
+        for (let j = 0; j < 3; j++) {
+          const sy = y - h - s * 0.4 - 14 - j * 22 - mod(t * 22 + k * 9, 22);
+          drawCircle(surf, c([250, 235, 225]), Math.trunc(cx + 9 + Math.sin(t + j + k) * 8), Math.trunc(sy), 8 + j * 3);
+        }
+      }
+      for (let k = 0; k < 5; k++) drawRect(surf, c(GOLD), [x - Math.floor(w / 2) + 12 + k * Math.floor(w / 5), y - h + 14, 12, 14]);
+    } else if (kind === "bigbar") {
+      const w = Math.trunc(s * 0.55), h = Math.trunc(s * 1.25);
+      drawRect(surf, c(DARK2), [x - Math.floor(w / 2), y - h, w, h], 0, 8);
+      for (let i = 0; i < 2; i++)
+        for (let j = 0; j < 4; j++)
+          drawRect(surf, c(MILK), [x - Math.floor(w / 2) + 6 + i * (Math.floor(w / 2) - 3), y - h + 6 + j * Math.floor(h / 4),
+            Math.floor(w / 2) - 9, Math.floor(h / 4) - 8], 0, 5);
+      drawRect(surf, c(GOLD), [x - Math.floor(w / 2), y - h * 0.18, w, h * 0.18]);
+    } else if (kind === "lolli") {
+      const r = Math.trunc(s * 0.34);
+      drawRect(surf, c(WHITE_CHOC), [x - 3, y - s * 0.7, 6, s * 0.7]);
+      const cy = Math.trunc(y - s * 0.7 - r + 4);
+      const cols = [PINK, WHITE_CHOC, PINK_D, CREAM];
+      for (let k = 0; k < 4; k++) drawCircle(surf, c(cols[(k + ci) % 4]), x, cy, r - k * Math.floor(r / 4));
+    } else if (kind === "tree") {
+      drawRect(surf, c(MILK), [x - 6, y - s * 0.5, 12, s * 0.5]);
+      const cc = [PINK, MINT, CREAM];
+      for (let k = 0; k < 3; k++) {
+        drawPolygon(surf, c(cc[(k + ci) % 3]), [[x - s * 0.34 + k * 6, y - s * 0.4 - k * s * 0.24],
+          [x + s * 0.34 - k * 6, y - s * 0.4 - k * s * 0.24], [x, y - s * 0.78 - k * s * 0.24]]);
+      }
+    } else if (kind === "wafer") {
+      const w = Math.trunc(s * 0.9), h = Math.trunc(s * 0.5);
+      drawRect(surf, c([226, 176, 100]), [x - Math.floor(w / 2), y - h, w, h], 0, 6);
+      for (let i = 1; i < 5; i++) drawLine(surf, c([170, 120, 60]), [x - Math.floor(w / 2) + Math.floor(i * w / 5), y - h], [x - Math.floor(w / 2) + Math.floor(i * w / 5), y], 2);
+      for (let j = 1; j < 3; j++) drawLine(surf, c([170, 120, 60]), [x - Math.floor(w / 2), y - h + Math.floor(j * h / 3)], [x + Math.floor(w / 2), y - h + Math.floor(j * h / 3)], 2);
+    } else if (kind === "gumdrop") {
+      const col = [PINK, MINT, GOLD, BLUE][ci % 4];
+      const r = Math.trunc(s * 0.38);
+      drawCircle(surf, c(col), x, y, r);
+      drawRect(surf, c(col), [x - r, y, r * 2, 10]);
+      drawRect(surf, c(col), [x - r, y - 1, r * 2, 2]);
+      for (let k = 0; k < 5; k++) drawCircle(surf, c(WHITE_CHOC), x - r + 8 + k * Math.floor(r / 2), y - Math.floor(r / 2) - (k % 2) * 8, 2);
+    } else if (kind === "cane") {
+      drawLine(surf, c(WHITE_CHOC), [x, y], [x, y - s * 0.7], 9);
+      drawCircle(surf, c(WHITE_CHOC), x + 18, y - s * 0.7, 18, 9);
+      for (let k = 0; k < 5; k++) {
+        const yy = y - k * s * 0.13;
+        drawLine(surf, c(RED), [x - 5, yy], [x + 5, yy - 8], 4);
+      }
+    }
+  }
+}
+Background.SKIES = [[[255, 226, 196], [255, 170, 190]],     // meadow
+                    [[248, 206, 150], [236, 140, 110]],     // canyon
+                    [[236, 170, 120], [170, 88, 84]],       // caramel factory
+                    [[120, 70, 80], [60, 32, 44]]];         // fortress
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   LEVEL OBJECTS, LEVEL LAYOUT, PLAYER
+   ========================================================================== */
+class Platform {
+  constructor(x, y, w, h, kind) {
+    this.rect = new Rect(x, y, w, h);
+    this.kind = kind;
+    this.oneway = kind === "cookie" || kind === "crumble";
+    this.state = "idle";
+    this.timer = 0.0;
+    this.fall_y = 0.0;
+    this.vy = 0.0;
+    this.shake = 0.0;
+    this.hazard_pipe = false;
+  }
+  get active() { return this.kind !== "crumble" || this.state === "idle" || this.state === "shaking"; }
+
+  trigger(crumble_time, game) {
+    if (this.kind === "crumble" && this.state === "idle") {
+      this.state = "shaking";
+      this.timer = crumble_time;
+      game.audio.play("crumble");
+    }
+  }
+
+  update(dt, game) {
+    if (this.kind !== "crumble") return;
+    if (this.state === "shaking") {
+      this.timer -= dt;
+      this.shake = Math.sin(this.timer * 60) * 2;
+      if (this.timer <= 0) {
+        this.state = "falling";
+        this.vy = 0;
+        game.particles.burst(this.rect.centerx, this.rect.centery, 10, [[226, 176, 100], [150, 98, 50]],
+          120, 0.6, 4, 700, "square");
+      }
+    } else if (this.state === "falling") {
+      this.vy += 1800 * dt;
+      this.fall_y += this.vy * dt;
+      if (this.fall_y > 260) {
+        this.state = "gone";
+        this.timer = 3.5;
+      }
+    } else if (this.state === "gone") {
+      this.timer -= dt;
+      if (this.timer <= 0) {
+        this.state = "idle";
+        this.fall_y = 0;
+      }
+    }
+  }
+
+  draw(surf, camx, t) {
+    const r = this.rect;
+    const sx = r.x - camx;
+    if (sx > W + 40 || sx + r.w < -40) return;
+    if (this.kind === "ground") return;
+    if (this.kind === "cookie" || this.kind === "crumble") {
+      if (this.state === "gone") return;
+      const img = cookie_tex(r.w, r.h, this.kind === "crumble");
+      const dy = this.fall_y;
+      const dx = this.state === "shaking" ? this.shake : 0;
+      blit(surf, img, sx + dx, r.y + dy);
+    } else if (this.kind === "pipe") {
+      blit(surf, pipe_tex(r.w, r.h, this.hazard_pipe), sx - 8, r.y);
+    }
+  }
+}
+
+class Puddle {
+  constructor(x, w) {
+    this.layer = 1;
+    this.x = x; this.w = w;
+    this.left = x; this.right = x + w;
+    this.kind = "puddle";
+  }
+  update(dt, game) {}
+  hits(r, sc) { return new Rect(this.x + 10, GROUND_Y - 14, this.w - 20, 14).colliderect(r); }
+  draw(surf, camx, t) {
+    const sx = this.x - camx;
+    const pts = [[sx, GROUND_Y + 2]];
+    for (let i = 0; i <= this.w; i += 10) pts.push([sx + i, GROUND_Y - 13 + Math.sin(t * 3 + i * 0.1) * 3]);
+    pts.push([sx + this.w, GROUND_Y + 2]);
+    drawPolygon(surf, [70, 36, 22], pts);
+    drawLines(surf, [150, 92, 54], false, pts.slice(1, -1), 3);
+    for (let i = 0; i < 3; i++) {
+      const bx = sx + 24 + i * (this.w - 48) / 2;
+      const ph = (t * 0.8 + i * 0.37) % 1;
+      drawCircle(surf, [120, 70, 42], Math.trunc(bx), Math.trunc(GROUND_Y - 10 - ph * 14), Math.trunc(3 + (1 - ph) * 4), 2);
+    }
+    drawLine(surf, [190, 130, 90], [sx + 12, GROUND_Y - 9], [sx + 40, GROUND_Y - 9], 2);
+  }
+}
+
+class Spikes {
+  constructor(x, w) {
+    this.layer = 1;
+    this.x = x; this.w = w;
+    this.left = x; this.right = x + w;
+    this.kind = "spikes";
+  }
+  update(dt, game) {}
+  hits(r, sc) { return new Rect(this.x + 6, GROUND_Y - 28, this.w - 12, 28).colliderect(r); }
+  draw(surf, camx, t) {
+    const sx = this.x - camx;
+    const n = Math.max(1, Math.floor(this.w / 28));
+    const tw = this.w / n;
+    const cols = [PINK, WHITE_CHOC, GOLD, MINT];
+    for (let i = 0; i < n; i++) {
+      const x0 = sx + i * tw;
+      const pts = [[x0, GROUND_Y], [x0 + tw / 2, GROUND_Y - 38], [x0 + tw, GROUND_Y]];
+      drawPolygon(surf, cols[i % 4], pts);
+      drawPolygon(surf, DARK, pts, 2);
+      drawLine(surf, DARK, [x0 + tw * 0.3, GROUND_Y - 15], [x0 + tw * 0.7, GROUND_Y - 15], 2);
+      drawCircle(surf, WHITE_CHOC, Math.trunc(x0 + tw / 2), GROUND_Y - 38, 4);
+    }
+  }
+}
+
+class Blade {
+  constructor(cx, cy, r, ax = 0, ay = 0, speed = 1.5, phase = 0.0, diff = 1) {
+    this.layer = 2;
+    this.bx = cx; this.by = cy; this.r = r;
+    this.ax = ax; this.ay = ay;
+    this.speed = speed * BLADE_SPEED[diff];
+    this.phase = phase;
+    this.cx = cx; this.cy = cy;
+    this.left = cx - ax - r - 10;
+    this.right = cx + ax + r + 10;
+    this.t = 0.0;
+    this.kind = "blade";
+  }
+  update(dt, game) {
+    this.t += dt;
+    const s = Math.sin(this.t * this.speed + this.phase);
+    this.cx = this.bx + this.ax * s;
+    this.cy = this.by + this.ay * s;
+  }
+  hits(r, sc) {
+    const rr = this.r * 0.82 * sc;
+    const nx = clamp(this.cx, r.left, r.right);
+    const ny = clamp(this.cy, r.top, r.bottom);
+    return (nx - this.cx) ** 2 + (ny - this.cy) ** 2 < rr * rr;
+  }
+  draw(surf, camx, t) {
+    const x = Math.trunc(this.cx - camx);
+    const y = Math.trunc(this.cy);
+    const r = this.r;
+    draw_glow(surf, x, y, Math.trunc(r * 1.6), [255, 120, 160]);
+    const n = 10;
+    const ang0 = this.t * 7;
+    for (let i = 0; i < n; i++) {
+      const a1 = ang0 + i * 2 * PI / n;
+      const a2 = a1 + 2 * PI / n;
+      const col = i % 2 === 0 ? PINK : WHITE_CHOC;
+      drawPolygon(surf, col, [[x, y], [x + Math.cos(a1) * r, y + Math.sin(a1) * r], [x + Math.cos(a2) * r, y + Math.sin(a2) * r]]);
+    }
+    // candy teeth
+    for (let i = 0; i < n; i++) {
+      const a = ang0 + i * 2 * PI / n;
+      const a2 = a + PI / n;
+      const tip = [x + Math.cos(a2) * (r + 11), y + Math.sin(a2) * (r + 11)];
+      const b1 = [x + Math.cos(a) * r, y + Math.sin(a) * r];
+      const b2 = [x + Math.cos(a + 2 * PI / n) * r, y + Math.sin(a + 2 * PI / n) * r];
+      drawPolygon(surf, GOLD, [b1, tip, b2]);
+    }
+    drawCircle(surf, DARK, x, y, r, 4);
+    drawCircle(surf, PINK_D, x, y, Math.floor(r / 3));
+    drawCircle(surf, DARK, x, y, Math.floor(r / 3), 3);
+  }
+}
+
+// A pipe with a snapping choco-plant that pops in and out.
+class PipePopper {
+  constructor(x, top, w, phase = 0.0) {
+    this.layer = 0;
+    this.x = x; this.top = top; this.w = w;
+    this.left = x - 8; this.right = x + w + 8;
+    this.t = phase;
+    this.kind = "popper";
+    this.height = 0.0;
+  }
+  update(dt, game) {
+    this.t += dt;
+    const c = this.t % 3.2;
+    if (c < 1.2) this.height = 0;
+    else if (c < 1.6) this.height = (c - 1.2) / 0.4;
+    else if (c < 2.6) this.height = 1;
+    else if (c < 3.0) this.height = 1 - (c - 2.6) / 0.4;
+    else this.height = 0;
+  }
+  hits(r, sc) {
+    if (this.height < 0.15) return false;
+    const h = Math.trunc(70 * this.height);
+    return new Rect(this.x + Math.floor(this.w / 2) - 24, this.top - h, 48, h).colliderect(r);
+  }
+  draw(surf, camx, t) {
+    const c = this.t % 3.2;
+    const wob = (c > 0.8 && c < 1.2) ? Math.sin(t * 40) * 2 : 0;
+    const sx = this.x - camx + this.w / 2 + wob;
+    const h = 70 * this.height;
+    if (h < 2) return;
+    const cy = this.top - h + 28;
+    drawLine(surf, MINT, [sx, this.top], [sx, cy], 8);
+    const mouth = Math.abs(Math.sin(t * 9)) * 12;
+    drawCircle(surf, DARK, Math.trunc(sx), Math.trunc(cy), 34);
+    drawCircle(surf, PINK_D, Math.trunc(sx), Math.trunc(cy), 31);
+    drawPolygon(surf, [90, 20, 40], [[sx - 24, cy - mouth], [sx + 24, cy - mouth], [sx + 18, cy + mouth], [sx - 18, cy + mouth]]);
+    for (let i = -2; i < 3; i++)
+      drawPolygon(surf, WHITE_CHOC, [[sx + i * 10 - 5, cy - mouth], [sx + i * 10 + 5, cy - mouth], [sx + i * 10, cy - mouth + 10]]);
+    drawCircle(surf, WHITE_CHOC, Math.trunc(sx - 14), Math.trunc(cy - 24), 5);
+  }
+}
+
+class FallingBar {
+  constructor(x, diff) {
+    this.layer = 2;
+    this.BW = 90; this.BH = 170;
+    this.x = x;
+    this.diff = diff;
+    this.warn = BAR_WARN[diff];
+    this.trig = 340 * (this.warn + 0.2);
+    this.state = "idle";
+    this.timer = 0.0;
+    this.y = -300.0;
+    this.vy = 0.0;
+    this.left = x - 200; this.right = x + 200;
+    this.kind = "bar";
+  }
+  update(dt, game) {
+    const p = game.player;
+    if (this.state === "idle") {
+      if (this.x - this.trig < p.cx && p.cx < this.x + 80 && !p.dead) {
+        this.state = "warn";
+        this.timer = this.warn;
+        game.audio.play("warn");
+      }
+    } else if (this.state === "warn") {
+      this.timer -= dt;
+      if (this.timer <= 0) {
+        this.state = "fall";
+        this.y = -this.BH - 20;
+        this.vy = 0;
+      }
+    } else if (this.state === "fall") {
+      this.vy += 3600 * dt;
+      this.y += this.vy * dt;
+      if (this.y + this.BH >= GROUND_Y) {
+        this.y = GROUND_Y - this.BH;
+        this.state = "landed";
+        this.timer = 0.9;
+        game.shake_it(14);
+        game.audio.play("thud");
+        game.particles.burst(this.x, GROUND_Y - 6, 18, [MILK, MILK2, GOLD, DARK2], 260, 0.7, 5, 700, "square", 150);
+      }
+    } else if (this.state === "landed") {
+      this.timer -= dt;
+      if (this.timer <= 0) this.state = "gone";
+    }
+  }
+  hits(r, sc) {
+    if (this.state !== "fall") return false;
+    return new Rect(this.x - Math.floor(this.BW / 2) + 8, this.y + 6, this.BW - 16, this.BH - 6).colliderect(r);
+  }
+  draw(surf, camx, t) {
+    const sx = Math.trunc(this.x - camx);
+    if (this.state === "warn") {
+      const k = 1 - this.timer / this.warn;
+      const ww = Math.trunc(40 + 60 * k);
+      const sh = new Surf(ww * 2, 18);
+      drawEllipse(sh, [30, 10, 8, Math.trunc(90 + 110 * k)], new Rect(0, 0, ww * 2, 18));
+      blit(surf, sh, sx - ww, GROUND_Y - 10);
+      if (Math.trunc(t * 10) % 2 === 0) {
+        const tri = [[sx, 70], [sx - 30, 124], [sx + 30, 124]];
+        drawPolygon(surf, GOLD, tri);
+        drawPolygon(surf, DARK, tri, 4);
+        draw_text(surf, "!", 40, DARK, [sx, 106]);
+      }
+      // peek of the bar at the very top
+      blit(surf, bar_tex(this.BW, this.BH), sx - Math.floor(this.BW / 2) + Math.sin(t * 50) * 2, -this.BH + 22 + 14 * k);
+    } else if (this.state === "fall" || this.state === "landed") {
+      const img = bar_tex(this.BW, this.BH);
+      const alpha = this.state === "landed" ? clamp(this.timer / 0.9, 0, 1) : 1;
+      blit(surf, img, sx - Math.floor(this.BW / 2), Math.trunc(this.y), alpha);
+      if (this.state === "fall") {
+        for (let i = 0; i < 3; i++)
+          drawLine(surf, [255, 220, 200], [sx - 30 + i * 30, this.y - 40], [sx - 30 + i * 30, this.y - 6], 3);
+      }
+    }
+  }
+}
+
+class Coin {
+  constructor(x, y, cid) {
+    this.x = x; this.y = y; this.id = cid;
+    this.taken = false;
+    this.phase = (cid * 0.7) % 6.28;
+  }
+  rect() { return new Rect(this.x - 17, this.y - 17, 34, 34); }
+}
+
+class Special {
+  constructor(x, y) { this.x = x; this.y = y; this.taken = false; }
+  rect() { return new Rect(this.x - 24, this.y - 24, 48, 48); }
+  draw(surf, camx, t) {
+    const x = this.x - camx;
+    const y = this.y + Math.sin(t * 3 + this.x) * 6;
+    draw_glow(surf, x, y, 46, [255, 200, 80]);
+    draw_star(surf, x, y, 26, DARK);
+    draw_star(surf, x, y, 22, GOLD);
+    drawCircle(surf, MILK, Math.trunc(x), Math.trunc(y), 10);
+    drawCircle(surf, MILK2, Math.trunc(x - 3), Math.trunc(y - 3), 4);
+    const a = t * 3;
+    drawCircle(surf, WHITE_CHOC, Math.trunc(x + Math.cos(a) * 30), Math.trunc(y + Math.sin(a) * 30), 3);
+  }
+}
+
+class PowerUp {
+  constructor(x, y) { this.x = x; this.y = y; this.taken = false; }
+  rect() { return new Rect(this.x - 28, this.y - 24, 56, 48); }
+  draw(surf, camx, t) {
+    const x = Math.trunc(this.x - camx);
+    const y = Math.trunc(this.y + Math.sin(t * 3.4) * 7);
+    draw_glow(surf, x, y, 58, [255, 140, 190]);
+    const body = rectC(x, y, 44, 28);
+    for (const s of [-1, 1]) {
+      const tri = [[x + s * 22, y], [x + s * 36, y - 12], [x + s * 36, y + 12]];
+      drawPolygon(surf, GOLD, tri);
+      drawPolygon(surf, DARK, tri, 2);
+    }
+    drawRect(surf, DARK, body.inflate(4, 4), 0, 6);
+    drawRect(surf, PINK, body, 0, 5);
+    drawLine(surf, WHITE_CHOC, [body.left + 5, body.top + 6], [body.right - 5, body.top + 6], 3);
+    draw_choco_bar(surf, x, y + 2, 20, 14);
+    draw_text(surf, "BOOST", 16, WHITE_CHOC, [x, y - 34], "center", 2);
+  }
+}
+
+class Enemy {
+  constructor(kind, cx, base, lo, hi, diff, rng_phase = 0.0) {
+    this.kind = kind;
+    this.cx = cx; this.base = base;
+    this.lo = lo; this.hi = hi;
+    this.dir = 1;
+    this.t = rng_phase;
+    this.alive = true;
+    this.dying = 0.0;
+    this.passed = false;
+    this.yoff = 0.0;
+    this.diff = diff;
+    this.walking = false;
+    this.sx = cx;
+    this.sy = base;
+    if (kind === "blob") { this.w = 50; this.h = 42; }
+    else if (kind === "cookie") { this.w = 52; this.h = 54; }
+    else { this.w = 44; this.h = 32; }
+  }
+  rect() {
+    if (this.kind === "bug")
+      return new Rect(0, 0, this.w, this.h).move(Math.trunc(this.sx - this.w / 2), Math.trunc(this.sy - this.h / 2));
+    return new Rect(Math.trunc(this.cx - this.w / 2), Math.trunc(this.base - this.yoff - this.h), this.w, this.h);
+  }
+  update(dt, game) {
+    const mult = ENEMY_SPEED[game.settings.difficulty];
+    this.t += dt;
+    if (this.dying > 0) {
+      this.dying -= dt;
+      if (this.dying <= 0) this.alive = false;
+      return;
+    }
+    if (this.kind === "blob") {
+      this.cx += this.dir * 85 * mult * dt;
+      if (this.cx < this.lo) { this.cx = this.lo; this.dir = 1; }
+      if (this.cx > this.hi) { this.cx = this.hi; this.dir = -1; }
+      this.yoff = Math.abs(Math.sin(this.t * 3.4 * mult)) * 66;
+    } else if (this.kind === "cookie") {
+      const p = game.player;
+      const dx = p.cx - this.cx;
+      this.walking = false;
+      if (Math.abs(dx) < 650 && !p.dead) {
+        this.dir = dx > 0 ? 1 : -1;
+        this.cx += this.dir * 58 * mult * dt;
+        this.walking = true;
+      }
+      this.cx = clamp(this.cx, this.lo, this.hi);
+    } else {
+      const m = mult;
+      this.sx = this.cx + 70 * Math.sin(this.t * 0.9 * m);
+      this.sy = this.base + 72 * Math.sin(this.t * 2.7 * m);
+      this.dir = Math.cos(this.t * 0.9 * m) > 0 ? 1 : -1;
+    }
+  }
+  draw(surf, camx, t) {
+    if (!this.alive) return;
+    const sx = Math.trunc((this.kind === "bug" ? this.sx : this.cx) - camx);
+    if (sx < -80 || sx > W + 80) return;
+    if (this.dying > 0) {
+      const k = this.dying / 0.35;
+      const tmp = new Surf(120, 120);
+      if (this.kind === "blob") draw_blob(tmp, 60, 100, t, 0, this.dir);
+      else if (this.kind === "cookie") draw_cookie_monster(tmp, 60, 100, t, false, this.dir);
+      else draw_bug(tmp, 60, 60, t, this.dir);
+      const hh = Math.max(8, Math.trunc(120 * k));
+      const base = this.kind !== "bug" ? this.base : this.sy + 40;
+      blitScaled(surf, tmp, sx - 60, base - hh + 20, 120, hh, clamp(k, 0, 1));
+      return;
+    }
+    if (this.kind === "blob") draw_blob(surf, sx, Math.trunc(this.base - this.yoff), t, this.yoff, this.dir);
+    else if (this.kind === "cookie") draw_cookie_monster(surf, sx, Math.trunc(this.base), this.t, this.walking, this.dir);
+    else draw_bug(surf, sx, Math.trunc(this.sy), this.t, this.dir);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// LEVEL
+// ---------------------------------------------------------------------------
+class Level {
+  constructor(diff) {
+    this.diff = diff;
+    this.platforms = [];
+    this.hazards = [];
+    this.enemies = [];
+    this.coins = [];
+    this.specials = [];
+    this.powerups = [];
+    this.ground = [];
+    this.checkpoint_x = 9500;
+    this.cp_reached = false;
+    this.gate = new Rect(18688, GROUND_Y - 210, 150, 210);
+    this.factory_x = 18400;
+    this._build();
+    this.total_coins = this.coins.length;
+  }
+
+  // helpers
+  coin(x, y) { this.coins.push(new Coin(x, y, this.coins.length)); }
+  coin_line(x, y, n, step = 46) { for (let i = 0; i < n; i++) this.coin(x + i * step, y); }
+  coin_arc(cx, base, n, h, w) {
+    for (let i = 0; i < n; i++) {
+      const t = i / Math.max(1, n - 1);
+      this.coin(cx - w / 2 + t * w, base - h * 4 * t * (1 - t));
+    }
+  }
+  plat(x, y, w, kind, h = 24) {
+    const p = new Platform(x, y, w, h, kind);
+    this.platforms.push(p);
+    return p;
+  }
+  pipe(x, h, w = 110, hazard = false, phase = 0.0) {
+    const p = new Platform(x, GROUND_Y - h, w, h, "pipe");
+    p.hazard_pipe = hazard;
+    this.platforms.push(p);
+    if (hazard) this.hazards.push(new PipePopper(x, GROUND_Y - h, w, phase));
+    return p;
+  }
+  seg_bounds(x) {
+    for (const [a, b] of this.ground) if (a <= x && x <= b) return [a, b];
+    return [x - 100, x + 100];
+  }
+  blob(x, lo, hi) { this.enemies.push(new Enemy("blob", x, GROUND_Y, lo, hi, this.diff, RND.random() * 3)); }
+  monster(x) {
+    const [a, b] = this.seg_bounds(x);
+    this.enemies.push(new Enemy("cookie", x, GROUND_Y, a + 40, b - 40, this.diff));
+  }
+  bug(x, y) { this.enemies.push(new Enemy("bug", x, y, 0, 0, this.diff, RND.random() * 3)); }
+  bar(x) { this.hazards.push(new FallingBar(x, this.diff)); }
+  blade(x, y, r = 40, ax = 0, ay = 0, sp = 1.6, ph = 0.0) { this.hazards.push(new Blade(x, y, r, ax, ay, sp, ph, this.diff)); }
+
+  _build() {
+    const g = GROUND_Y;
+    const d = this.diff;
+    const hard = d === 2;
+    // --- ground ---
+    const starts = [-TILE * 8, ...Level.GAPS.map(gp => gp[1])];
+    const ends = [...Level.GAPS.map(gp => gp[0]), LEVEL_W + TILE * 8];
+    for (let i = 0; i < starts.length; i++) {
+      this.platforms.push(new Platform(starts[i], g, ends[i] - starts[i], 300, "ground"));
+      this.ground.push([starts[i], ends[i]]);
+    }
+    // --- SECTION 1: CHOCOLATE MEADOW ----------------------------------- //
+    this.coin_line(520, g - 55, 4);
+    this.hazards.push(new Puddle(900, 140));
+    this.coin_arc(970, g - 45, 4, 150, 230);
+    this.plat(1400, g - 130, 200, "cookie");
+    this.coin_line(1430, g - 175, 3);
+    this.plat(1700, g - 250, 140, "cookie");
+    this.coin_line(1720, g - 295, 3);
+    this.plat(1960, g - 340, 170, "cookie");
+    this.specials.push(new Special(2045, g - 410));
+    this.blob(1900, 1750, 2250);
+    this.hazards.push(new Puddle(2550, 160));
+    this.pipe(2950, 120);
+    this.coin_line(2965, g - 175, 2);
+    this.hazards.push(new Puddle(3350, 200));
+    this.plat(3330, g - 170, 240, "cookie");
+    this.coin_line(3370, g - 215, 4, 50);
+    this.blob(3850, 3700, 4050);
+    if (hard) {
+      this.blob(4150, 4000, 4300);
+      this.hazards.push(new Puddle(3100, 120));
+    }
+    this.hazards.push(new Spikes(4400, 120));
+    this.coin_arc(4460, g - 45, 3, 140, 200);
+    this.powerups.push(new PowerUp(4780, g - 90));
+    // --- SECTION 2: COOKIE CANYON -------------------------------------- //
+    this.plat(5102, g - 30, 100, "crumble");
+    this.coin_arc(5152, g - 70, 3, 120, 200);
+    this.pipe(5450, 100);
+    this.pipe(5800, 140, 110, true);
+    this.blade(6200, g - 42, 40);
+    this.coin_arc(6200, g - 80, 4, 170, 280);
+    this.plat(6400, g - 120, 130, "crumble");
+    this.plat(6620, g - 190, 130, "crumble");
+    this.plat(6840, g - 120, 130, "crumble");
+    this.coin_line(6650, g - 235, 2);
+    this.monster(6700);
+    this.plat(7086, g - 30, 100, "crumble");
+    this.hazards.push(new Spikes(7400, 120));
+    this.blade(7850, g - 42, 38, 130, 0, 1.8);
+    if (hard) this.blade(8100, g - 42, 38, 100, 0, 2.2, 1.5);
+    this.plat(8430, g - 30, 100, "crumble");
+    this.pipe(8700, 110);
+    this.plat(8900, g - 170, 220, "cookie");
+    this.coin_line(8930, g - 215, 3);
+    this.specials.push(new Special(9010, g - 270));
+    this.blob(9150, 9000, 9350);
+    // --- SECTION 3: CARAMEL FACTORY ------------------------------------ //
+    this.bug(9780, g - 135);
+    this.coin_arc(9850, g - 60, 4, 130, 200);
+    this.bar(10050);
+    this.plat(10286, g - 30, 100, "crumble");
+    this.bar(10800);
+    this.plat(10900, g - 160, 200, "cookie");
+    this.coin_line(10930, g - 205, 3);
+    this.bug(11080, g - 130);
+    this.pipe(11350, 120, 110, true, 1.2);
+    this.bar(11600);
+    this.monster(11760);
+    this.plat(12078, g - 30, 100, "crumble");
+    this.bar(12450);
+    this.bug(12600, g - 130);
+    this.coin_arc(12650, g - 60, 4, 140, 220);
+    this.blob(12850, 12750, 13100);
+    this.hazards.push(new Spikes(13050, 100));
+    this.plat(13358, g - 30, 100, "crumble");
+    if (hard) {
+      this.bar(11050);
+      this.bug(10000, g - 130);
+    }
+    // --- SECTION 4: CHOCOLATE FORTRESS --------------------------------- //
+    this.hazards.push(new Spikes(13750, 140));
+    this.blade(14100, g - 42, 40, 130, 0, 1.7);
+    this.plat(14300, g - 150, 180, "cookie");
+    this.coin_line(14320, g - 195, 3);
+    this.monster(14700);
+    this.bar(14950);
+    this.bug(15100, g - 125);
+    this.blob(15250, 15100, 15400);
+    this.plat(15534, g - 30, 100, "crumble");
+    this.blade(15950, g - 42, 40);
+    this.hazards.push(new Puddle(16200, 180));
+    this.coin_arc(16290, g - 50, 4, 150, 240);
+    this.bar(16500);
+    this.pipe(16580, 130, 110, true, 0.6);
+    this.monster(16800);
+    this.powerups.push(new PowerUp(16890, g - 90));
+    this.plat(17084, g - 30, 90, "crumble");
+    this.plat(17234, g - 30, 90, "crumble");
+    this.coin_arc(17216, g - 60, 4, 110, 300);
+    this.coin_line(17600, g - 55, 2);
+    this.bug(17950, g - 130);
+    this.hazards.push(new Spikes(18150, 100));
+    this.blob(18300, 18250, 18480);
+    if (hard) {
+      this.blade(15600, g - 42, 38, 60, 0, 2.0);
+      this.hazards.push(new Spikes(14500, 100));
+      this.bug(14600, g - 140);
+      this.bar(17700);
+    }
+  }
+
+  update(dt, game) {
+    for (const p of this.platforms) p.update(dt, game);
+    for (const h of this.hazards) h.update(dt, game);
+    for (const e of this.enemies) if (e.alive) e.update(dt, game);
+  }
+}
+Level.GAPS = [[5056, 5248], [7040, 7232], [8384, 8576], [10240, 10432],
+              [12032, 12224], [13312, 13504], [15488, 15680], [17024, 17408]];
+
+// ---------------------------------------------------------------------------
+// PLAYER
+// ---------------------------------------------------------------------------
+const PLAYER_W = 46, PLAYER_H = 88;
+
+class Player {
+  constructor(x, y) {
+    this.x = x; this.y = y;
+    this.vx = 0.0; this.vy = 0.0;
+    this.on_ground = false;
+    this.facing = 1;
+    this.hearts = 3;
+    this.invuln = 0.0;
+    this.hit_t = 0.0;
+    this.stun = 0.0;
+    this.coyote = 0.0;
+    this.jump_buf = 0.0;
+    this.jumping = false;
+    this.boost = 0.0;
+    this.dead = false;
+    this.victory = false;
+    this.ground_plat = null;
+    this.prev_bottom = y + PLAYER_H;
+    this.t = 0.0;
+    this.anim = "idle";
+    this.safe = [];     // [time, x, y] while grounded
+    this.clock = 0.0;
+    this.boost_fx = 0.0;
+  }
+  get rect() { return new Rect(Math.round(this.x), Math.round(this.y), PLAYER_W, PLAYER_H); }
+  get cx() { return this.x + PLAYER_W / 2; }
+  get bottom() { return this.y + PLAYER_H; }
+
+  update(dt, keys, level, game) {
+    this.t += dt;
+    this.clock += dt;
+    this.invuln = Math.max(0.0, this.invuln - dt);
+    this.hit_t = Math.max(0.0, this.hit_t - dt);
+    this.stun = Math.max(0.0, this.stun - dt);
+    this.boost = Math.max(0.0, this.boost - dt);
+    this.jump_buf = Math.max(0.0, this.jump_buf - dt);
+    const controllable = !(this.dead || this.victory || this.stun > 0);
+    const left = keys.has(K.a) || keys.has(K.left);
+    const right = keys.has(K.d) || keys.has(K.right);
+    const jump_held = keys.has(K.space) || keys.has(K.w) || keys.has(K.up);
+    const speed = this.boost > 0 ? BOOST_SPEED : RUN_SPEED;
+    if (controllable) {
+      const target = (Number(!!right) - Number(!!left)) * speed;
+      const acc = this.on_ground ? 4200 : 2800;
+      if (this.vx < target) this.vx = Math.min(target, this.vx + acc * dt);
+      else if (this.vx > target) this.vx = Math.max(target, this.vx - acc * dt);
+      if (target !== 0) this.facing = target > 0 ? 1 : -1;
+    } else if (this.dead || this.victory) {
+      this.vx = lerp(this.vx, 0, Math.min(1, dt * 8));
+    } else {
+      this.vx = lerp(this.vx, 0, Math.min(1, dt * 3));
+    }
+
+    // coyote + jump buffer
+    if (this.on_ground) this.coyote = 0.1;
+    else this.coyote = Math.max(0.0, this.coyote - dt);
+    if (controllable && this.jump_buf > 0 && this.coyote > 0) {
+      this.vy = JUMP_V;
+      this.coyote = 0;
+      this.jump_buf = 0;
+      this.jumping = true;
+      this.on_ground = false;
+      game.audio.play("jump");
+      game.particles.burst(this.cx, this.bottom - 2, 7, [[226, 176, 100], CREAM, MILK2], 110, 0.45, 4, 300, "square", 40);
+    }
+    if (this.victory && this.on_ground && !this.dead) this.vy = -520;
+
+    // variable jump height
+    if (this.jumping && this.vy < 0 && !jump_held && controllable) this.vy += GRAVITY * 1.6 * dt;
+
+    // horizontal move
+    const plats = level.platforms.filter(p => Math.abs(p.rect.centerx - this.cx) < p.rect.w / 2 + 300);
+    this.x += this.vx * dt;
+    let r = this.rect;
+    for (const p of plats) {
+      if (p.oneway || !p.active) continue;
+      if (r.colliderect(p.rect)) {
+        if (r.centerx < p.rect.centerx) this.x = p.rect.left - PLAYER_W;
+        else this.x = p.rect.right;
+        this.vx = 0;
+        r = this.rect;
+      }
+    }
+    this.x = clamp(this.x, !this.victory ? Math.max(0, game.cam_x + 8) : 0, LEVEL_W - PLAYER_W);
+
+    // vertical move
+    const was_ground = this.on_ground;
+    this.prev_bottom = this.bottom;
+    const prev_top = this.y;
+    this.vy = Math.min(this.vy + GRAVITY * dt, 1300);
+    this.y += this.vy * dt;
+    this.on_ground = false;
+    this.ground_plat = null;
+    r = this.rect;
+    for (const p of plats) {
+      if (!p.active || !r.colliderect(p.rect)) continue;
+      const pr = p.rect;
+      if (this.vy >= 0) {
+        if (this.prev_bottom <= pr.top + 8) {
+          if (this.vy > 260 && !was_ground) {
+            game.audio.play("land");
+            game.particles.burst(this.cx, pr.top - 2, 6, [MILK, MILK2, [226, 176, 100]], 120, 0.4, 4, 400, "circle", 60);
+          }
+          this.y = pr.top - PLAYER_H;
+          this.vy = 0;
+          this.on_ground = true;
+          this.ground_plat = p;
+          this.jumping = false;
+          r = this.rect;
+        }
+      } else if (!p.oneway && prev_top >= pr.bottom - 8) {
+        this.y = pr.bottom;
+        this.vy = 0;
+        r = this.rect;
+      }
+    }
+
+    // safe positions for respawn
+    if (this.on_ground && this.ground_plat !== null && (this.ground_plat.kind === "ground" || this.ground_plat.kind === "pipe")
+        && (this.safe.length === 0 || this.clock - this.safe[this.safe.length - 1][0] > 0.25)) {
+      this.safe.push([this.clock, this.x, this.y]);
+      if (this.safe.length > 40) this.safe.shift();
+    }
+
+    // animation state
+    if (this.dead || this.hit_t > 0.1) this.anim = "hit";
+    else if (this.victory) this.anim = "victory";
+    else if (!this.on_ground) this.anim = this.vy < 0 ? "jump" : "fall";
+    else if (Math.abs(this.vx) > 40) this.anim = "run";
+    else this.anim = "idle";
+  }
+
+  draw(surf, camx) {
+    if (this.invuln > 0 && !this.dead && Math.trunc(this.clock * 14) % 2 === 0 && !this.victory) return;
+    const flash = this.hit_t > 0 && Math.trunc(this.clock * 30) % 2 === 0;
+    draw_hero(surf, this.cx - camx, this.bottom, this.facing, this.anim, this.t, 1.0, flash, this.boost > 0);
+    if (this.hit_t > 0.05) {
+      for (let i = 0; i < 3; i++) {
+        const a = this.clock * 9 + i * 2.1;
+        draw_star(surf, this.cx - camx + Math.cos(a) * 30, this.y - 24 + Math.sin(a) * 8, 7, GOLD);
+      }
+    }
+  }
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   CREDITS TEXT  (~3000 words of nonsense about King Choco)
+   ========================================================================== */
+function build_credits() {
+  const rng = new RNG(1234);
+  const SUBJ = ["King Choco", "The mighty King Choco", "Choco the Magnificent", "His Royal Meltiness King Choco",
+    "Choco, Lord of the Fudge", "Choco the Unmeltable", "Sir Choco of the Nine Sprinkles",
+    "Choco, Protector of Biscuits"];
+  const VP = ["wrestled a gigantic wafer to the ground", "negotiated a peace treaty with an extremely angry biscuit",
+    "built a castle entirely out of fudge and pure confidence", "taught a flock of gummy bears how to fly",
+    "ate seventeen chocolate bars without blinking", "challenged the moon to a staring contest and won",
+    "made a stern speech to a confused marshmallow", "invented a brand new color called Deep Delicious Brown",
+    "rode a caramel waterfall like it was a slide", "won a staring contest against a very serious cookie",
+    "turned a boring Tuesday into a national chocolate holiday", "danced the cocoa tango with a dozen jelly beans",
+    "carved his own statue from a single block of milk chocolate", "defeated a gang of angry cookies using only a spoon",
+    "borrowed a rainbow and forgot to return it", "melted a glacier of vanilla ice cream with one heroic sneeze",
+    "stopped a runaway wagon of lollipops with his bare hands", "hired a squad of ducks to guard the sprinkle vault",
+    "sang a lullaby so sweet that the sugar cubes cried", "mailed himself to the Candy Mountains in a giant wrapper",
+    "painted a mural of himself using only toffee", "befriended a nervous gumdrop named Gerald",
+    "outran a stampede of hungry chocolate chips", "wrote a very long poem about nougat",
+    "organized a parade for absolutely no reason", "discovered a secret tunnel made of licorice",
+    "traded one single marshmallow for an entire island", "gave a heroic speech to a jar of peanut butter",
+    "balanced a tower of waffles on his majestic nose", "bravely tasted the mysterious green jelly",
+    "cracked the code of the legendary Sugar Safe", "sneezed and accidentally created a brand new flavor",
+    "hosted a royal banquet for eleven thousand cookies", "fixed the leaky chocolate fountain with a spoon and a prayer",
+    "yelled MORE FUDGE so loudly that three mountains melted", "befriended a tiny dragon who breathes hot cocoa",
+    "escaped from a pit of quicksand made of pudding", "won the Great Chocolate Bake-Off using zero ingredients",
+    "lifted a giant truffle over his head like a trophy", "played hide-and-seek with a very patient candy cane"];
+  const WHEN = ["before breakfast", "during a thunderstorm of sprinkles", "on a perfectly ordinary Wednesday",
+    "while wearing a very fancy cape", "at exactly midnight", "just to impress a pigeon",
+    "without spilling a single drop", "to the sound of distant trumpets", "on a dare from a talking pancake",
+    "in front of thousands of cheering gumdrops", "using only one hand", "while humming the royal anthem",
+    "right after a nap", "with the confidence of a thousand wafers", "in the middle of a sugar storm",
+    "and then politely asked for seconds", "for reasons nobody remembers", "twice, just to be sure",
+    "before the cookies even woke up", "wearing slippers made of marshmallow",
+    "in the golden light of the fudge sunrise", "while the whole kingdom watched in silence"];
+  const TEMPL = ["{S} {VP} {W}.",
+    "Historians agree that {s} {VP}, although the cookies insist it never happened.",
+    "Legend says that {s} {VP} {W}, and the entire kingdom applauded with sticky hands.",
+    "It is a little-known fact that {s} {VP} {W}.",
+    "The scholars of the Cocoa Academy still argue about the day {s} {VP}.",
+    "Nobody asked, but {s} {VP} {W} anyway.",
+    "According to a very reliable talking biscuit, {s} {VP} {W}.",
+    "And so {s} {VP} {W}, which is why we have rules now."];
+  const seen = new Set();
+
+  function sentence() {
+    let txt = "";
+    for (let i = 0; i < 200; i++) {
+      const S = rng.choice(SUBJ);
+      const s = (S.startsWith("The ") || S.startsWith("His ")) ? S[0].toLowerCase() + S.slice(1) : S;
+      const vp = rng.choice(VP);
+      const wh = rng.choice(WHEN);
+      txt = rng.choice(TEMPL).split("{S}").join(S).split("{s}").join(s).split("{VP}").join(vp).split("{W}").join(wh);
+      if (!seen.has(txt)) { seen.add(txt); return txt; }
+    }
+    return txt;
+  }
+
+  const JOKES = ["Why did the cookie go to the hospital? Because it felt crumbly, and King Choco sent flowers made of fudge.",
+    "What does King Choco say when he is late? Sorry, I was stuck in a very long chocolate bar.",
+    "Why is King Choco never lonely? Because he always has plenty of chips on his shoulder.",
+    "How does King Choco answer the phone? Cocoa-hello, this is the Chocolate Throne speaking.",
+    "What did the wafer say to the king? Nothing, it was too busy being crispy.",
+    "Why did the marshmallow refuse to fight? Because it was soft on crime.",
+    "What is King Choco's favorite kind of music? Anything with a lot of bass and a little bit of fudge.",
+    "Why did Choco bring a ladder to the candy store? Because he heard the prices were sky high.",
+    "What do you call a sleepy chocolate bar? A chocolate snooze bar.",
+    "Why was the gumdrop so calm? It had a very sweet personality.",
+    "What did the caramel say to the chocolate? You really complete me, you sticky genius.",
+    "How does King Choco stay cool? He stands in front of a very large fan of wafers."];
+  const FACTS = ["King Choco owns exactly four hundred spoons, and he has named every single one.",
+    "The royal crown weighs the same as one medium sized cookie and two very serious thoughts.",
+    "King Choco can hold his breath for eleven minutes, but only near fudge.",
+    "His favorite number is seven, because it looks like a little chocolate slide.",
+    "Choco once sneezed so hard that a sprinkle traveled to the moon.",
+    "The royal throne has a built in snack compartment that nobody is allowed to open.",
+    "King Choco has never lost a game of tag, mostly because everyone melts first.",
+    "His shadow is slightly sweeter than the shadows of ordinary kings.",
+    "Choco sleeps on a mattress stuffed with pure marshmallow clouds.",
+    "The word Choco appears in the royal dictionary two hundred and forty times.",
+    "King Choco's handshake is firm, warm, and a little bit sticky.",
+    "He can tell the difference between milk and dark chocolate with his eyes closed and his ears plugged."];
+  const PROPH = ["When the cookies rise and the sprinkles fall, a runner shall race through the factory halls.",
+    "He shall leap over puddles and dodge the blades, and collect the coins in the caramel glades.",
+    "Seven coins for the throne, seven coins for the crown, and one extra coin for the king to sit down.",
+    "And lo, the chocolate gate shall open wide, and King Choco shall greet you with arms spread wide.",
+    "Beware the crumbling cookie and the falling bar, for the Prophecy never said it would be easy by far."];
+  const POWERS = ["Super Melting: King Choco can melt any problem, including himself, and then pull himself back together.",
+    "Mega Crunch: his laugh is so crunchy that nearby wafers feel jealous.",
+    "Infinite Snacking: no one has ever seen the bottom of the royal snack pile.",
+    "Cocoa Vision: he can see a hidden chocolate bar through three walls and a very thick curtain.",
+    "Sprinkle Summoning: just by saying the word sprinkle, he fills the room with sprinkles.",
+    "Sweet Speed: when he runs, the air smells like warm brownies for a mile behind him."];
+
+  const chapters = [
+    ["THE LEGEND OF KING CHOCO", "Long before there were cookies, before there was cocoa, before there was even a spoon, there was Choco. Nobody knows where he came from. Some say a melted rainbow. Others say a very dramatic sneeze.", null, 5],
+    ["THE CHOCOLATE KINGDOM", "The Chocolate Kingdom stretches from the Fudge Mountains in the north to the Sprinkle Desert in the south, and every single inch of it is edible, although the royal guards politely ask you not to try.", null, 5],
+    ["CHOCO'S LEGENDARY POWERS", "It is said that King Choco possesses powers beyond understanding, and also beyond a regular lunch break. Here are the most famous ones.", POWERS, 3],
+    ["CHOCO EATS CHOCOLATE", "Every morning at sunrise, King Choco eats chocolate. Every afternoon, he eats more chocolate. At night he dreams about chocolate, and then he wakes up and has a snack.", null, 5],
+    ["THE GREAT COOKIE WAR", "The Great Cookie War lasted three days, two lunches, and one very awkward intermission. The cookies marched in neat rows, but King Choco brought glitter.", null, 5],
+    ["THE CHOCOLATE THRONE", "The Chocolate Throne is carved from a single enormous block of dark chocolate and cushioned with the finest whipped cream money cannot buy.", null, 5],
+    ["THE CHOCO EMPIRE", "The Choco Empire now covers seven kingdoms, four bakeries, and one very confused vending machine.", null, 5],
+    ["CHOCO'S CHOCOLATE ARMY", "The army of King Choco is made of brave chocolate soldiers, each one wearing a tiny helmet made from a wrapper and each one deeply afraid of warm weather.", null, 5],
+    ["CHOCO AND HIS CANDY FRIENDS", "King Choco has many friends in the candy world, including a loyal lollipop, a clumsy gumdrop, and a licorice rope that mostly just hangs around.", null, 5],
+    ["THE CHOCO PROPHECY", "Deep inside the Cocoa Caves, an ancient wall of fudge carries the words of the Choco Prophecy. Scholars have read it out loud, and then immediately asked for a snack.", PROPH, 3],
+    ["THE IMAGINARY ADVENTURES OF CHOCO", "Choco has had countless imaginary adventures, and every one of them is absolutely true as long as you say it with confidence.", null, 5],
+    ["A VERY RANDOM HISTORY OF CHOCOLATE", "Chocolate has a long and delicious history that mostly consists of someone saying this tastes great and everybody else agreeing loudly.", null, 5],
+    ["FAKE CHOCO MYTHOLOGY", "In the old stories, the world was born when a giant spoon stirred a cosmic bowl of cocoa, and King Choco was the first bubble.", null, 5],
+    ["FUNNY DESCRIPTIONS OF CHOCO", "King Choco is round, warm, shiny, and slightly sticky. He looks like a hug that someone forgot to put in the fridge.", null, 5],
+    ["COMPLETELY UNNECESSARY FACTS ABOUT CHOCO", "Here are some facts about King Choco that absolutely nobody needed, but that we are going to tell you anyway.", FACTS, 2],
+    ["RANDOM CHOCOLATE JOKES", "The royal jester is on vacation, so we are forced to deliver the jokes ourselves. Please remain seated and hold your applause.", JOKES, 2],
+    ["THE CHOCO HALL OF FAME", "King Choco has earned many awards, all of which he gave to himself in a short but heartfelt ceremony.", null, 5],
+    ["A MESSAGE FROM KING CHOCO", "Dear player, thank you for running through my wonderful factory. I hope you collected lots of coins, dodged all the cookies, and did not step in the puddles. If you did, that is fine. They are delicious.", null, 4],
+  ];
+
+  const out = [];
+  const data = [];
+  for (const [title, intro, pool, n] of chapters) {
+    const sents = [];
+    for (let i = 0; i < n; i++) sents.push(sentence());
+    let extra = [];
+    if (pool) { extra = pool.slice(); rng.shuffle(extra); }
+    data.push([title, intro, sents, extra]);
+  }
+
+  const wc = (s) => s.split(/\s+/).filter(Boolean).length;
+  function count() {
+    let total = 0;
+    for (const [title, intro, sents, extra] of data) {
+      total += wc(title) + wc(intro);
+      for (const s of sents) total += wc(s);
+      for (const s of extra) total += wc(s);
+    }
+    return total;
+  }
+
+  let i = 0;
+  while (count() < 3000) {
+    data[i % data.length][2].push(sentence());
+    i++;
+  }
+  for (const [title, intro, sents, extra] of data) {
+    out.push(["h", title]);
+    out.push(["p", intro]);
+    for (let k = 0; k < sents.length; k += 3) out.push(["p", sents.slice(k, k + 3).join(" ")]);
+    for (const e of extra) out.push(["b", e]);
+  }
+  return [out, count()];
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   UI: key codes, chocolate buttons, menus, drips, animated menu background
+   ========================================================================== */
+const K = {
+  a: "KeyA", d: "KeyD", s: "KeyS", w: "KeyW", p: "KeyP",
+  left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown",
+  space: "Space", enter: "Enter", kpenter: "NumpadEnter", escape: "Escape", backspace: "Backspace",
+  pageup: "PageUp", pagedown: "PageDown", home: "Home", end: "End", f11: "F11",
+};
+
+function draw_choco_button(surf, rect, label, selected, t, size = 40) {
+  const r = rect.clone();
+  if (selected) {
+    r.inflateIp(Math.floor(Math.trunc(16 + 8 * (0.5 + 0.5 * Math.sin(t * 6))) / 4) * 4, 8);
+    rect_glow(surf, r, GOLD);
+  }
+  drawRect(surf, [30, 16, 10], r.move(0, 6), 0, 16);
+  drawRect(surf, DARK2, r, 0, 16);
+  const cols = Math.max(2, Math.floor(r.w / 84));
+  const cw = r.w / cols;
+  for (let i = 0; i < cols; i++) {
+    const cell = new Rect(Math.trunc(r.x + i * cw + 5), r.y + 5, Math.trunc(cw - 10), r.h - 10);
+    drawRect(surf, selected ? MILK2 : MILK, cell, 0, 10);
+    drawRect(surf, selected ? [190, 122, 68] : [138, 84, 48], cell.inflate(-10, -10), 0, 8);
+    drawLine(surf, [222, 160, 104], [cell.x + 8, cell.y + 5], [cell.right - 8, cell.y + 5], 2);
+  }
+  drawRect(surf, selected ? GOLD : CARAMEL, r, selected ? 4 : 2, 16);
+  draw_text(surf, label, size, CREAM, [r.centerx, r.centery], "center", 3);
+}
+
+class Menu {
+  constructor(labels, cx, top, spacing = 86, w = 440, h = 68, size = 40) {
+    this.labels = labels;
+    this.sel = 0;
+    this.size = size;
+    this.rects = labels.map((_, i) => new Rect(cx - Math.floor(w / 2), top + i * spacing, w, h));
+    this.moved = false;
+  }
+  move(d) {
+    this.sel = mod(this.sel + d, this.labels.length);
+    this.moved = true;
+  }
+  handle(ev, pos) {
+    if (ev.type === "KEYDOWN") {
+      if (ev.key === K.up || ev.key === K.w) this.move(-1);
+      else if (ev.key === K.down || ev.key === K.s) this.move(1);
+      else if (ev.key === K.enter || ev.key === K.kpenter || ev.key === K.space) return this.sel;
+    } else if (ev.type === "MOUSEMOTION" && pos) {
+      this.rects.forEach((r, i) => {
+        if (r.collidepoint(pos[0], pos[1]) && i !== this.sel) { this.sel = i; this.moved = true; }
+      });
+    } else if (ev.type === "MOUSEBUTTONDOWN" && ev.button === 1 && pos) {
+      for (let i = 0; i < this.rects.length; i++) {
+        if (this.rects[i].collidepoint(pos[0], pos[1])) { this.sel = i; return i; }
+      }
+    }
+    return null;
+  }
+  draw(surf, t) {
+    this.labels.forEach((lab, i) => draw_choco_button(surf, this.rects[i], lab, i === this.sel, t, this.size));
+  }
+}
+
+function draw_drips(surf, t, height = 34, color = DARK2, seed = 5, count = 26) {
+  const rng = new RNG(seed);
+  drawRect(surf, color, [0, 0, W, height]);
+  for (let i = 0; i < count; i++) {
+    const x = (i + rng.uniform(0.1, 0.9)) * W / count;
+    const ln = rng.uniform(20, 90);
+    const ph = rng.uniform(0, 6.28);
+    const l = ln + Math.sin(t * 0.8 + ph) * 10;
+    const wd = rng.randint(10, 20);
+    drawRect(surf, color, [x - wd / 2, height - 4, wd, l], 0, Math.floor(wd / 2));
+    drawCircle(surf, color, Math.trunc(x), Math.trunc(height + l - 2), Math.floor(wd / 2) + 2);
+    drawCircle(surf, MILK2, Math.trunc(x - wd / 5), Math.trunc(height + l - 4), 3);
+  }
+  drawLine(surf, MILK, [0, height - 6], [W, height - 6], 3);
+}
+
+class MenuBG {
+  constructor(bg) {
+    this.bg = bg;
+    this.t = 0.0;
+    const rng = new RNG(3);
+    this.items = [];
+    for (let i = 0; i < 30; i++) {
+      this.items.push([rng.uniform(0, W), rng.uniform(0, H), rng.uniform(20, 55), rng.uniform(0, 6.28),
+        rng.choice(["coin", "candy", "sprinkle", "lolli", "bar", "coin"]), rng.uniform(0.5, 1.3)]);
+    }
+  }
+  update(dt) {
+    this.t += dt;
+    for (const it of this.items) {
+      it[1] -= it[2] * dt * 0.8;
+      if (it[1] < -50) {
+        it[1] = H + 50;
+        it[0] = RND.uniform(0, W);
+      }
+    }
+  }
+  draw(surf, dark = 0.0, ground = true) {
+    const t = this.t;
+    const cam = t * 80;
+    this.bg.draw(surf, cam, t, 0.0);
+    if (ground) {
+      const tile = ground_tile();
+      for (let x = -(Math.trunc(cam) % TILE); x < W + TILE; x += TILE) blit(surf, tile, x, GROUND_Y);
+    }
+    for (const [x, y, sp, ph, kind, sc] of this.items) {
+      const xx = x + Math.sin(t * 0.8 + ph) * 24;
+      if (kind === "coin") draw_coin(surf, xx, y, t, ph, Math.trunc(15 * sc));
+      else if (kind === "candy") {
+        const c = Math.trunc(14 * sc);
+        drawPolygon(surf, PINK, [[xx - c * 2, y - c], [xx - c, y], [xx - c * 2, y + c]]);
+        drawPolygon(surf, PINK, [[xx + c * 2, y - c], [xx + c, y], [xx + c * 2, y + c]]);
+        drawCircle(surf, PINK_D, Math.trunc(xx), Math.trunc(y), c);
+        drawCircle(surf, WHITE_CHOC, Math.trunc(xx - c / 3), Math.trunc(y - c / 3), Math.floor(c / 4));
+      } else if (kind === "sprinkle") {
+        const a = t + ph;
+        const dx = Math.cos(a) * 9 * sc, dy = Math.sin(a) * 9 * sc;
+        drawLine(surf, CONFETTI[Math.trunc(ph * 3) % 7], [xx - dx, y - dy], [xx + dx, y + dy], 5);
+      } else if (kind === "lolli") {
+        const r = Math.trunc(15 * sc);
+        drawLine(surf, WHITE_CHOC, [xx, y], [xx, y + r * 2.4], 4);
+        [PINK, WHITE_CHOC, PINK_D].forEach((col, k) => drawCircle(surf, col, Math.trunc(xx), Math.trunc(y), r - k * Math.floor(r / 3)));
+      } else draw_choco_bar(surf, xx, y, Math.trunc(34 * sc), Math.trunc(24 * sc));
+    }
+    if (dark > 0) {
+      surf.ctx.fillStyle = `rgba(30,14,8,${clamp(dark, 0, 1)})`;
+      surf.ctx.fillRect(0, 0, W, H);
+    }
+  }
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   TOUCH CONTROLS: on-screen LEFT / RIGHT / JUMP / PAUSE with multi-touch.
+   The buttons feed the same key set / events as the keyboard, so gameplay
+   code is untouched. They only show while playing, once a touch screen is
+   detected (or the first touch happens).
+   ========================================================================== */
+class TouchControls {
+  constructor(game) {
+    this.game = game;
+    this.touchDevice = false;      // true on phones/tablets (used for the "rotate your phone" hint)
+    try { this.touchDevice = window.matchMedia("(pointer: coarse)").matches; } catch (e) { /* ignore */ }
+    // positions are in the 1280x720 game space
+    this.btns = {
+      left:  { x: 118,     y: 612, r: 78, key: K.a },
+      right: { x: 306,     y: 612, r: 78, key: K.d },
+      jump:  { x: W - 136, y: 596, r: 98, key: K.space },
+      pause: { x: W - 52,  y: 132, r: 34, key: null },
+    };
+    this.owner = new Map();      // touch id -> button name (or null)
+    this.held = new Set();
+  }
+
+  // buttons are visible everywhere (touch screens and desktop mouse) unless switched off in Settings
+  get enabled() { return this.game.settings.buttons; }
+
+  owns(id) { return this.owner.has(id); }
+
+  // nearest button whose (slightly enlarged) circle contains the point
+  pick(pos) {
+    let best = null, bd = 1e9;
+    for (const name in this.btns) {
+      const b = this.btns[name];
+      const grow = name === "pause" ? 14 : 30;
+      const d = Math.hypot(pos[0] - b.x, pos[1] - b.y) / (b.r + grow);
+      if (d <= 1 && d < bd) { bd = d; best = name; }
+    }
+    return best;
+  }
+
+  start(id, pos) {
+    if (!this.enabled) return;
+    if (id !== "mouse") this.touchDevice = true;
+    this.owner.set(id, this.pick(pos));
+    this.sync();
+  }
+
+  move(id, pos) {
+    if (!this.owner.has(id)) return;
+    let n = this.pick(pos);
+    if (n === "pause" && this.owner.get(id) !== "pause") n = this.owner.get(id);  // pause only by tapping it
+    this.owner.set(id, n);
+    this.sync();
+  }
+
+  end(id) {
+    if (this.owner.delete(id)) this.sync();
+  }
+
+  releaseAll() {
+    this.owner.clear();
+    this.sync();
+  }
+
+  tick() {
+    if (this.game.state !== "PLAYING" && this.owner.size) this.releaseAll();
+  }
+
+  sync() {
+    const now = new Set();
+    for (const n of this.owner.values()) if (n) now.add(n);
+    for (const name in this.btns) {
+      const was = this.held.has(name), is = now.has(name);
+      if (was === is) continue;
+      const b = this.btns[name];
+      if (is) {
+        if (b.key) {
+          this.game.keys.add(b.key);
+          if (name === "jump") this.game.handle_event({ type: "KEYDOWN", key: b.key });
+        } else if (name === "pause") {
+          this.game.handle_event({ type: "KEYDOWN", key: K.escape });
+        }
+      } else if (b.key) {
+        this.game.keys.delete(b.key);
+      }
+    }
+    this.held = now;
+  }
+
+  draw(surf) {
+    if (!this.enabled || this.game.state !== "PLAYING") return;
+    const ctx = surf.ctx;
+    for (const name in this.btns) {
+      const b = this.btns[name];
+      const down = this.held.has(name);
+      const x = b.x, y = b.y;
+      const r = Math.trunc(b.r * (down ? 0.93 : 1));
+      ctx.globalAlpha = down ? 0.92 : 0.58;
+      drawCircle(surf, [30, 16, 10], x, y + 5, r);
+      drawCircle(surf, down ? MILK2 : DARK2, x, y, r);
+      drawCircle(surf, down ? [190, 122, 68] : MILK, x, y, r - 9);
+      drawCircle(surf, down ? GOLD : CARAMEL, x, y, r, 4);
+      const g = down ? WHITE_CHOC : CREAM;
+      if (name === "left" || name === "right") {
+        const s = name === "left" ? -1 : 1;
+        const pts = [[x - s * 22, y - 32], [x + s * 24, y], [x - s * 22, y + 32]];
+        drawPolygon(surf, g, pts);
+        drawPolygon(surf, DARK, pts, 4);
+      } else if (name === "jump") {
+        const pts = [[x, y - 40], [x + 40, y + 2], [x + 18, y + 2], [x + 18, y + 28],
+                     [x - 18, y + 28], [x - 18, y + 2], [x - 40, y + 2]];
+        drawPolygon(surf, g, pts);
+        drawPolygon(surf, DARK, pts, 4);
+        draw_text(surf, "JUMP", 26, g, [x, y + 62], "center", 3);
+      } else {
+        drawRect(surf, g, [x - 12, y - 14, 8, 28], 0, 3);
+        drawRect(surf, g, [x + 4, y - 14, 8, 28], 0, 3);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   GAME: states, input, update, drawing
+   ========================================================================== */
+class Game {
+  constructor(canvas) {
+    this.domCanvas = canvas;
+    this.settings = new Settings();
+    this.canvas = new Surf(W, H, canvas);          // visible surface
+    this.world = new Surf(W, H);                   // off-screen play scene
+    this.audio = new GameAudio(this.settings);
+    this.running = true;
+    this.t = 0.0;
+    this.keys = new Set();
+
+    this.bg = new Background();
+    this.menu_bg = new MenuBG(this.bg);
+    this.particles = new Particles();
+    this.state = "MENU";
+    this.trans = null;
+    this.quit_arm = 0.0;
+
+    this.menus = {
+      MENU: new Menu(["PLAY", "CREDITS", "SETTINGS"], 380, 340),
+      PAUSED: new Menu(["RESUME", "SETTINGS", "MAIN MENU"], W / 2, 300),
+      GAME_OVER: new Menu(["TRY AGAIN", "MAIN MENU"], W / 2, 440),
+      LEVEL_COMPLETE: new Menu(["PLAY AGAIN", "MAIN MENU"], W / 2, 520, 80),
+    };
+    this.set_sel = 0;
+    this.settings_return = "MENU";
+    this.credits_lines = null;
+    this.credits_scroll = 0.0;
+    this.credits_idle = 0.0;
+    this.credits_words = 0;
+    this.credits_total = 0;
+    this.credits_view_h = H - 190 - 90;
+
+    // gameplay data
+    this.level = null;
+    this.player = null;
+    this.cam_x = 0.0;
+    this.score = 0;
+    this.coins = 0;
+    this.time_played = 0.0;
+    this.cp_snapshot = null;
+    this.finishing = false;
+    this.finish_t = 0.0;
+    this.shake = 0.0;
+    this.popups = [];
+    this.banner = null;
+    this.death_t = 0.0;
+    this.coin_pulse = 0.0;
+    this.section_idx = -1;
+    this.lc_t = 0.0;
+    this.go_t = 0.0;
+    this.hint_t = 0.0;
+    this.boost_fx = 0.0;
+  }
+
+  // ------------------------------------------------------------- display #
+  apply_display() {
+    try {
+      if (this.settings.fullscreen) {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { this.settings.fullscreen = false; });
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (e) { this.settings.fullscreen = false; }
+  }
+
+  // ------------------------------------------------------------ states #
+  goto(state, fn = null) {
+    if (this.trans) return;
+    this.trans = { t: 0.0, target: state, fn: fn, swapped: false };
+  }
+
+  update_transition(dt) {
+    const tr = this.trans;
+    if (!tr) return;
+    tr.t += dt;
+    const D = 0.38;
+    if (!tr.swapped && tr.t >= D) {
+      tr.swapped = true;
+      if (tr.fn) tr.fn();
+      this.state = tr.target;
+    }
+    if (tr.t >= 2 * D) this.trans = null;
+  }
+
+  draw_transition() {
+    const tr = this.trans;
+    const D = 0.38;
+    let p = tr.t < D ? tr.t / D : 1 - (tr.t - D) / D;
+    p = clamp(p, 0, 1);
+    p = p * p * (3 - 2 * p);
+    const edge = p * (H + 160) - 20;
+    const pts = [[0, 0], [W, 0]];
+    for (let x = W; x >= 0; x -= 20)
+      pts.push([x, edge + 28 * Math.sin(x * 0.03 + this.t * 6) + 20 * Math.sin(x * 0.09)]);
+    drawPolygon(this.canvas, DARK2, pts);
+    drawLines(this.canvas, MILK2, false, pts.slice(2), 5);
+    if (p > 0.05 && p < 0.98)
+      draw_text(this.canvas, "CHOCO RUN", 70, [150, 100, 66], [W / 2, edge > 140 ? edge - 80 : 60], "center", 3, DARK);
+  }
+
+  // ---------------------------------------------------------- game start #
+  start_game(from_cp = false) {
+    const diff = this.settings.difficulty;
+    this.level = new Level(diff);
+    const lv = this.level;
+    let spawn_x = 200;
+    this.score = 0;
+    this.coins = 0;
+    this.time_played = 0.0;
+    this.finishing = false;
+    this.finish_t = 0.0;
+    this.death_t = 0.0;
+    this.particles.clear();
+    this.popups = [];
+    this.banner = null;
+    this.shake = 0.0;
+    this.hint_t = 0.0;
+    this.section_idx = -1;
+    const snap = from_cp ? this.cp_snapshot : null;
+    if (snap) {
+      this.score = snap.score;
+      this.coins = snap.coins;
+      this.time_played = snap.time;
+      for (const c of lv.coins) if (snap.coin_ids.has(c.id)) c.taken = true;
+      lv.specials.forEach((sp, i) => { if (snap.spec_ids.has(i)) sp.taken = true; });
+      lv.cp_reached = true;
+      spawn_x = lv.checkpoint_x;
+      lv.enemies = lv.enemies.filter(e => e.cx > spawn_x + 120);
+      lv.hazards = lv.hazards.filter(h => h.left > spawn_x + 100);
+      this.section_idx = this.section_for(spawn_x);
+    } else {
+      this.cp_snapshot = null;
+    }
+    this.player = new Player(spawn_x, GROUND_Y - PLAYER_H);
+    this.player.invuln = 1.0;
+    this.cam_x = clamp(spawn_x - W * 0.36, 0, LEVEL_W - W);
+    this.audio.update_music();
+    if (!snap) {
+      this.show_banner(SECTIONS[0][1], GOLD);
+      this.section_idx = 0;
+    }
+  }
+
+  section_for(x) {
+    let idx = 0;
+    SECTIONS.forEach(([sx], i) => { if (x >= sx) idx = i; });
+    return idx;
+  }
+
+  show_banner(text, color = GOLD, dur = 2.2) { this.banner = { text, t: 0.0, dur, color }; }
+  shake_it(amount) { if (this.settings.shake) this.shake = Math.max(this.shake, amount); }
+  add_popup(text, x, y, color = GOLD, size = 30) { this.popups.push({ text, x, y, t: 0.0, color, size }); }
+
+  // ----------------------------------------------------------- events #
+  handle_event(ev) {
+    if (ev.type === "KEYDOWN" && ev.key === K.f11) {
+      this.settings.fullscreen = !this.settings.fullscreen;
+      this.apply_display();
+      return;
+    }
+    if (this.trans) return;
+    const pos = ev.pos || null;
+    const fn = this["ev_" + this.state.toLowerCase()];
+    if (fn) fn.call(this, ev, pos);
+  }
+
+  menu_input(name, ev, pos) {
+    const m = this.menus[name];
+    m.moved = false;
+    const res = m.handle(ev, pos);
+    if (m.moved) this.audio.play("select");
+    if (res !== null) this.audio.play("click");
+    return res;
+  }
+
+  ev_menu(ev, pos) {
+    const res = this.menu_input("MENU", ev, pos);
+    if (res === 0) {
+      this.cp_snapshot = null;
+      this.goto("PLAYING", () => this.start_game(false));
+    } else if (res === 1) {
+      this.credits_scroll = 0.0;
+      this.credits_idle = 0.0;
+      this.goto("CREDITS");
+    } else if (res === 2) {
+      this.settings_return = "MENU";
+      this.set_sel = 0;
+      this.goto("SETTINGS");
+    }
+    if (ev.type === "KEYDOWN" && ev.key === K.escape) {
+      if (this.quit_arm > 0) this.running = false;
+      else {
+        this.quit_arm = 2.0;
+        this.audio.play("select");
+      }
+    }
+  }
+
+  ev_playing(ev, pos) {
+    if (ev.type === "KEYDOWN") {
+      if (ev.key === K.space || ev.key === K.w || ev.key === K.up) this.player.jump_buf = 0.12;
+      else if (ev.key === K.escape || ev.key === K.p) {
+        this.state = "PAUSED";
+        this.menus.PAUSED.sel = 0;
+        this.audio.play("select");
+      }
+    }
+  }
+
+  ev_paused(ev, pos) {
+    if (ev.type === "KEYDOWN" && (ev.key === K.escape || ev.key === K.p)) {
+      this.state = "PLAYING";
+      this.audio.play("select");
+      return;
+    }
+    const res = this.menu_input("PAUSED", ev, pos);
+    if (res === 0) this.state = "PLAYING";
+    else if (res === 1) {
+      this.settings_return = "PAUSED";
+      this.set_sel = 0;
+      this.goto("SETTINGS");
+    } else if (res === 2) this.goto("MENU");
+  }
+
+  settings_rows() {
+    const s = this.settings;
+    return [["MUSIC", s.music ? "ON" : "OFF"],
+            ["SOUND EFFECTS", s.sfx ? "ON" : "OFF"],
+            ["SCREEN SHAKE", s.shake ? "ON" : "OFF"],
+            ["DIFFICULTY", DIFF_NAMES[s.difficulty]],
+            ["FULLSCREEN", s.fullscreen ? "ON" : "OFF"],
+            ["ON-SCREEN BUTTONS", s.buttons ? "ON" : "OFF"],
+            ["BACK", ""]];
+  }
+
+  settings_rects() {
+    return [0, 1, 2, 3, 4, 5, 6].map(i => new Rect(W / 2 - 360, 168 + i * 68, 720, 58));
+  }
+
+  change_setting(idx, d) {
+    const s = this.settings;
+    if (idx === 0) { s.music = !s.music; this.audio.update_music(); }
+    else if (idx === 1) s.sfx = !s.sfx;
+    else if (idx === 2) s.shake = !s.shake;
+    else if (idx === 3) s.difficulty = mod(s.difficulty + d, 3);
+    else if (idx === 4) { s.fullscreen = !s.fullscreen; this.apply_display(); }
+    else if (idx === 5) s.buttons = !s.buttons;
+    this.audio.play("click");
+  }
+
+  ev_settings(ev, pos) {
+    if (ev.type === "KEYDOWN") {
+      const k = ev.key;
+      if (k === K.up || k === K.w) { this.set_sel = mod(this.set_sel - 1, 7); this.audio.play("select"); }
+      else if (k === K.down || k === K.s) { this.set_sel = mod(this.set_sel + 1, 7); this.audio.play("select"); }
+      else if ((k === K.left || k === K.a) && this.set_sel < 6) this.change_setting(this.set_sel, -1);
+      else if ((k === K.right || k === K.d) && this.set_sel < 6) this.change_setting(this.set_sel, 1);
+      else if (k === K.enter || k === K.kpenter || k === K.space) {
+        if (this.set_sel === 6) this.leave_settings();
+        else this.change_setting(this.set_sel, 1);
+      } else if (k === K.escape) this.leave_settings();
+    } else if (ev.type === "MOUSEMOTION" && pos) {
+      this.settings_rects().forEach((r, i) => { if (r.collidepoint(pos[0], pos[1])) this.set_sel = i; });
+    } else if (ev.type === "MOUSEBUTTONDOWN" && ev.button === 1 && pos) {
+      this.settings_rects().forEach((r, i) => {
+        if (r.collidepoint(pos[0], pos[1])) {
+          this.set_sel = i;
+          if (i === 6) this.leave_settings();
+          else this.change_setting(i, 1);
+        }
+      });
+    }
+  }
+
+  leave_settings() {
+    this.audio.play("click");
+    this.goto(this.settings_return);
+  }
+
+  ev_credits(ev, pos) {
+    if (ev.type === "KEYDOWN") {
+      const k = ev.key;
+      if (k === K.escape || k === K.enter || k === K.backspace || k === K.kpenter) {
+        this.audio.play("click");
+        this.goto("MENU");
+      } else if (k === K.pagedown) { this.credits_scroll += 480; this.credits_idle = 0; }
+      else if (k === K.pageup) { this.credits_scroll -= 480; this.credits_idle = 0; }
+      else if (k === K.home) this.credits_scroll = 0;
+      else if (k === K.end) this.credits_scroll = 1e9;
+    } else if (ev.type === "MOUSEWHEEL") {
+      this.credits_scroll -= ev.y * 70;
+      this.credits_idle = 0;
+    } else if (ev.type === "MOUSEBUTTONDOWN" && ev.button === 1 && pos) {
+      if (new Rect(W / 2 - 120, H - 70, 240, 54).collidepoint(pos[0], pos[1])) {
+        this.audio.play("click");
+        this.goto("MENU");
+      }
+    }
+  }
+
+  ev_game_over(ev, pos) {
+    if (this.go_t < 0.8) return;
+    const res = this.menu_input("GAME_OVER", ev, pos);
+    if (res === 0) {
+      const snap = this.cp_snapshot !== null;
+      this.goto("PLAYING", () => this.start_game(snap));
+    } else if (res === 1) this.goto("MENU");
+  }
+
+  ev_level_complete(ev, pos) {
+    if (this.lc_t < 1.0) return;
+    if (ev.type === "KEYDOWN" && (ev.key === K.left || ev.key === K.right)) {
+      const m = this.menus.LEVEL_COMPLETE;
+      m.move(ev.key === K.left ? -1 : 1);
+      this.audio.play("select");
+      return;
+    }
+    const res = this.menu_input("LEVEL_COMPLETE", ev, pos);
+    if (res === 0) {
+      this.cp_snapshot = null;
+      this.goto("PLAYING", () => this.start_game(false));
+    } else if (res === 1) this.goto("MENU");
+  }
+
+  // ----------------------------------------------------------- update #
+  update(dt) {
+    this.update_transition(dt);
+    if (this.quit_arm > 0) this.quit_arm -= dt;
+    const st = this.state;
+    if (st === "MENU" || st === "SETTINGS" || st === "CREDITS" || st === "GAME_OVER") this.menu_bg.update(dt);
+    if (st === "PLAYING") {
+      if (!this.trans || this.trans.swapped === false) this.update_play(dt);
+    } else if (st === "LEVEL_COMPLETE") this.update_victory(dt);
+    else if (st === "GAME_OVER") this.go_t += dt;
+    else if (st === "CREDITS") this.update_credits(dt);
+    this.audio.update_music();
+  }
+
+  update_credits(dt) {
+    if (this.credits_lines === null) this.build_credit_surfaces();
+    const keys = this.keys;
+    if (keys.has(K.down) || keys.has(K.s)) { this.credits_scroll += 420 * dt; this.credits_idle = 0; }
+    else if (keys.has(K.up) || keys.has(K.w)) { this.credits_scroll -= 420 * dt; this.credits_idle = 0; }
+    else {
+      this.credits_idle += dt;
+      if (this.credits_idle > 3.0) this.credits_scroll += 38 * dt;
+    }
+    this.credits_scroll = clamp(this.credits_scroll, 0, Math.max(0, this.credits_total - this.credits_view_h));
+  }
+
+  update_victory(dt) {
+    this.lc_t += dt;
+    const p = this.player;
+    p.update(dt, this.keys, this.level, this);
+    p.x = clamp(p.x, this.level.gate.x - 260, this.level.gate.x + 40);
+    this.level.update(dt, this);
+    if (RND.random() < 0.6) {
+      this.particles.add(this.cam_x + RND.uniform(0, W), -10, 0, RND.uniform(120, 260),
+        RND.uniform(2.5, 4), RND.choice(CONFETTI), RND.uniform(3, 6), 0, "confetti");
+    }
+    this.particles.update(dt);
+    this.shake = Math.max(0, this.shake - 40 * dt);
+  }
+
+  respawn_safe() {
+    const p = this.player;
+    let target = null;
+    for (const [ts, x, y] of p.safe) if (ts <= p.clock - 0.9) target = [x, y];
+    if (target === null && p.safe.length) target = [p.safe[0][1], p.safe[0][2]];
+    if (target === null) target = [Math.max(150, this.cam_x + 200), GROUND_Y - PLAYER_H];
+    p.x = target[0]; p.y = target[1];
+    p.vx = p.vy = 0;
+    p.invuln = Math.max(p.invuln, 2.0);
+    p.safe = p.safe.filter(s => s[0] <= p.clock - 0.9);
+    this.cam_x = clamp(p.x - W * 0.36, 0, LEVEL_W - W);
+  }
+
+  hurt_player(src_x = null, respawn = false, force_hit = false) {
+    const p = this.player;
+    if (p.dead || this.finishing) return;
+    if (p.invuln > 0 && !force_hit) return;
+    const d = this.settings.difficulty;
+    p.hearts -= 1;
+    p.invuln = INVULN_TIME[d];
+    p.hit_t = 0.5;
+    p.stun = 0.28;
+    let dirn = (src_x !== null && src_x > p.cx) ? -1 : 1;
+    if (src_x === null) dirn = -p.facing;
+    p.vx = dirn * 320;
+    p.vy = -430;
+    p.on_ground = false;
+    p.jumping = false;
+    this.audio.play("hurt");
+    this.shake_it(12);
+    this.particles.burst(p.cx, p.y + 30, 12, [GOLD, WHITE_CHOC, PINK], 260, 0.55, 5, 300, "star");
+    if (p.hearts <= 0) {
+      p.dead = true;
+      p.hearts = 0;
+      this.death_t = 1.1;
+      p.vx = dirn * 160;
+      p.vy = -560;
+    } else if (respawn) this.respawn_safe();
+  }
+
+  update_play(dt) {
+    const lv = this.level, p = this.player;
+    const d = this.settings.difficulty;
+    const keys = this.keys;
+    this.hint_t += dt;
+    if (!this.finishing) {
+      if (!p.dead) this.time_played += dt;
+      p.update(dt, keys, lv, this);
+    } else {
+      this.finish_t += dt;
+      p.update(dt, keys, lv, this);
+      p.x = clamp(p.x, lv.gate.x - 300, lv.gate.x + 40);
+      if (this.finish_t > 2.4) {
+        this.state = "LEVEL_COMPLETE";
+        this.lc_t = 0.0;
+        this.menus.LEVEL_COMPLETE.sel = 0;
+      }
+    }
+    // crumble
+    if (p.ground_plat !== null) p.ground_plat.trigger(CRUMBLE_TIME[d], this);
+    lv.update(dt, this);
+
+    // camera
+    if (!this.finishing) {
+      const look = Math.abs(p.vx) > 20 ? 60 * p.facing : 0;
+      const target = p.cx - W * 0.36 + look;
+      this.cam_x += (target - this.cam_x) * Math.min(1.0, dt * 6);
+      this.cam_x = clamp(this.cam_x, 0, LEVEL_W - W);
+    }
+
+    if (!this.finishing && !p.dead) {
+      this.check_collisions(dt);
+      // fall into river
+      if (p.bottom > PIT_Y) {
+        this.audio.play("hurt");
+        this.particles.burst(p.cx, PIT_Y - 20, 16, [MILK, MILK2, DARK2], 260, 0.7, 6, 600, "circle", 200);
+        if (p.invuln <= 0) this.hurt_player(null, true);
+        else this.respawn_safe();
+      }
+      // checkpoint
+      if (!lv.cp_reached && p.cx > lv.checkpoint_x) {
+        lv.cp_reached = true;
+        this.cp_snapshot = {
+          score: this.score, coins: this.coins, time: this.time_played,
+          coin_ids: new Set(lv.coins.filter(c => c.taken).map(c => c.id)),
+          spec_ids: new Set(lv.specials.map((s, i) => [s, i]).filter(([s]) => s.taken).map(([, i]) => i)),
+        };
+        this.audio.play("checkpoint");
+        this.show_banner("CHECKPOINT!", MINT, 2.0);
+        this.particles.burst(lv.checkpoint_x, GROUND_Y - 150, 24, CONFETTI, 300, 0.9, 5, 400, "star");
+      }
+      // sections
+      const si = this.section_for(p.cx);
+      if (si !== this.section_idx) {
+        this.section_idx = si;
+        if (si !== 0) this.show_banner(SECTIONS[si][1], GOLD);
+      }
+      // gate
+      if (p.rect.colliderect(lv.gate)) this.finish_level();
+    }
+    // death
+    if (p.dead) {
+      this.death_t -= dt;
+      p.hit_t = 1;
+      if (this.death_t <= 0 && !this.trans) {
+        this.go_t = 0.0;
+        this.audio.play("gameover");
+        this.menus.GAME_OVER.sel = 0;
+        this.goto("GAME_OVER");
+      }
+    }
+    // boost trail
+    if (p.boost > 0) {
+      this.boost_fx -= dt;
+      if (this.boost_fx <= 0) {
+        this.boost_fx = 0.03;
+        this.particles.add(p.cx + RND.uniform(-26, 26), p.y + RND.uniform(10, 90),
+          -p.vx * 0.15 + RND.uniform(-30, 30), RND.uniform(-50, 20), 0.5,
+          RND.choice([MILK, MILK2, GOLD, CARAMEL]), RND.uniform(3, 6), 0, "circle");
+      }
+    }
+    this.particles.update(dt);
+    this.coin_pulse = Math.max(0, this.coin_pulse - dt);
+    this.shake = Math.max(0, this.shake - 45 * dt);
+    for (const pu of this.popups) pu.t += dt;
+    this.popups = this.popups.filter(pu => pu.t < 1.0);
+    if (this.banner) {
+      this.banner.t += dt;
+      if (this.banner.t > this.banner.dur) this.banner = null;
+    }
+  }
+
+  finish_level() {
+    this.finishing = true;
+    this.finish_t = 0.0;
+    const p = this.player;
+    p.victory = true;
+    this.score += 500;
+    this.audio.play("win");
+    this.shake_it(6);
+    const lv = this.level;
+    for (let i = 0; i < 3; i++)
+      this.particles.burst(lv.gate.centerx, GROUND_Y - 160, 40, CONFETTI, 520, 1.6, 6, 500, "confetti", 260);
+    this.particles.burst(lv.gate.centerx, GROUND_Y - 160, 30, [GOLD, WHITE_CHOC], 400, 1.2, 6, 400, "star");
+  }
+
+  check_collisions(dt) {
+    const lv = this.level, p = this.player;
+    const d = this.settings.difficulty;
+    const pr = p.rect;
+    const grab = pr.inflate(16, 10);
+    // coins
+    for (const c of lv.coins) {
+      if (!c.taken && Math.abs(c.x - p.cx) < 80 && grab.colliderect(c.rect())) {
+        c.taken = true;
+        this.coins += 1;
+        this.score += 10;
+        this.coin_pulse = 0.25;
+        this.audio.play("coin");
+        this.particles.burst(c.x, c.y, 8, [GOLD, GOLD_D, MILK2, WHITE_CHOC], 190, 0.5, 4, 250, RND.random() < 0.4 ? "star" : "circle");
+      }
+    }
+    for (const s of lv.specials) {
+      if (!s.taken && grab.colliderect(s.rect())) {
+        s.taken = true;
+        this.score += 50;
+        this.audio.play("powerup");
+        this.add_popup("+50", s.x, s.y - 30, GOLD, 40);
+        this.particles.burst(s.x, s.y, 22, [GOLD, WHITE_CHOC, PINK], 330, 0.8, 5, 200, "star");
+      }
+    }
+    for (const u of lv.powerups) {
+      if (!u.taken && grab.colliderect(u.rect())) {
+        u.taken = true;
+        p.boost = 5.0;
+        this.audio.play("powerup");
+        this.show_banner("CHOCO BOOST!", PINK, 1.6);
+        this.particles.burst(p.cx, p.y + 44, 30, [MILK, MILK2, GOLD, CARAMEL], 300, 0.8, 6, 100, "circle");
+      }
+    }
+    // hazards
+    const sc = HAZ_SCALE[d];
+    const hb = pr.inflate(-6, -6);
+    for (const h of lv.hazards) {
+      if (h.right < p.x - 80 || h.left > p.x + 140) continue;
+      if (h.hits(hb, sc)) {
+        const src = (h.kind === "blade" || h.kind === "popper" || h.kind === "bar")
+          ? (h.cx !== undefined ? h.cx : h.left + 40) : null;
+        this.hurt_player(src, h.kind === "puddle");
+      }
+    }
+    // enemies
+    for (const e of lv.enemies) {
+      if (!e.alive || e.dying > 0) continue;
+      const ex = e.kind === "bug" ? e.sx : e.cx;
+      if (!e.passed && p.cx > ex + 80) {
+        e.passed = true;
+        this.score += 25;
+        this.add_popup("+25", ex, p.y - 10, WHITE_CHOC, 26);
+      }
+      const er = e.rect();
+      if (hb.colliderect(er)) {
+        if (p.vy > 80 && p.prev_bottom <= er.top + 22) {
+          e.dying = 0.35;
+          p.vy = -640;
+          p.jumping = true;
+          p.on_ground = false;
+          if (!e.passed) e.passed = true;
+          this.score += 25;
+          this.audio.play("stomp");
+          this.add_popup("+25", ex, er.top - 10, GOLD, 30);
+          this.particles.burst(ex, er.centery, 14, [MILK, MILK2, GOLD], 240, 0.6, 5, 500, "circle");
+        } else this.hurt_player(ex);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ drawing #
+  draw() {
+    const st = this.state;
+    const c = this.canvas;
+    if (st === "MENU") this.draw_menu(c);
+    else if (st === "SETTINGS") this.draw_settings(c);
+    else if (st === "CREDITS") this.draw_credits(c);
+    else if (st === "GAME_OVER") this.draw_game_over(c);
+    else if (st === "PLAYING" || st === "PAUSED" || st === "LEVEL_COMPLETE") {
+      this.draw_play(c);
+      if (st === "PAUSED") this.draw_pause(c);
+      else if (st === "LEVEL_COMPLETE") this.draw_level_complete(c);
+    }
+    if (this.quit_arm > 0 && st === "MENU")
+      draw_text(c, "Press ESC again to quit", 26, CREAM, [W / 2, H - 26], "center", 3);
+    if (this.trans) this.draw_transition();
+  }
+
+  // -- main menu ------------------------------------------------------- //
+  draw_logo(surf, cx, cy, size = 120) {
+    const t = this.t;
+    const text = "CHOCO RUN";
+    const imgs = [];
+    let total = 0;
+    for (const ch of text) {
+      const img = render_text(ch, size, CREAM, 7, DARK, 6);
+      imgs.push(img);
+      total += img.w - 8;
+    }
+    let x = cx - total / 2;
+    imgs.forEach((img, i) => {
+      const y = cy + Math.sin(t * 2.4 + i * 0.6) * 8 - img.h / 2;
+      const col_img = render_text(text[i], size, lerp_col(GOLD, CREAM, 0.5 + 0.5 * Math.sin(t * 2 + i)), 7, DARK, 6);
+      blit(surf, col_img, x, y);
+      x += img.w - 8;
+    });
+    // shine sweep
+    if (!this._shine) {
+      this._shine = new Surf(70, size * 2);
+      const g = this._shine.ctx.createLinearGradient(0, 0, 70, 0);
+      g.addColorStop(0, "rgba(255,255,255,0)");
+      g.addColorStop(0.5, "rgba(255,255,255,0.43)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      this._shine.ctx.fillStyle = g;
+      this._shine.ctx.fillRect(0, 0, 70, size * 2);
+    }
+    const sw = ((t * 0.5) % 2.0) * 1500 - 400;
+    const bx = cx - total / 2 + sw - 240;
+    withClip(surf, new Rect(Math.trunc(cx - total / 2), cy - size / 2 - 10, Math.trunc(total), size + 20), () => {
+      surf.ctx.globalCompositeOperation = "lighter";
+      surf.ctx.drawImage(this._shine.canvas, Math.round(bx), cy - size);
+      surf.ctx.globalCompositeOperation = "source-over";
+    });
+  }
+
+  draw_menu(surf) {
+    const t = this.t;
+    this.menu_bg.draw(surf);
+    draw_drips(surf, t);
+    this.draw_logo(surf, W / 2, 190, 118);
+    for (const dx of [-1, 1]) draw_choco_bar(surf, W / 2 + dx * 470, 190, 70, 48);
+    // hero
+    const hx = 930;
+    draw_glow(surf, hx, 470, 170, [255, 190, 90]);
+    draw_hero(surf, hx, 590, Math.sin(t * 0.7) > -0.2 ? 1 : -1, "idle", t, 1.9);
+    draw_text(surf, "KING CHOCO'S FACTORY ADVENTURE", 28, CREAM, [W / 2, 290], "center", 3);
+    this.menus.MENU.draw(surf, t);
+    draw_text(surf, "UP / DOWN  +  ENTER      (or use the mouse)", 24, CREAM, [380, H - 40], "center", 3);
+  }
+
+  // -- settings -------------------------------------------------------- //
+  draw_settings(surf) {
+    const t = this.t;
+    this.menu_bg.draw(surf, 0.35);
+    draw_drips(surf, t, 30);
+    draw_text(surf, "SETTINGS", 80, CREAM, [W / 2, 105], "center", 6, DARK, 5);
+    const rows = this.settings_rows();
+    this.settings_rects().forEach((r, i) => {
+      const [lab, val] = rows[i];
+      const sel = i === this.set_sel;
+      if (i === 6) {
+        draw_choco_button(surf, new Rect(W / 2 - 150, r.y, 300, r.h), "BACK", sel, t, 38);
+        return;
+      }
+      if (sel) rect_glow(surf, r, GOLD);
+      panel(surf, r, DARK2, sel ? GOLD : CARAMEL, 18, sel ? 4 : 2);
+      draw_text(surf, lab, 36, CREAM, [r.x + 30, r.centery], "midleft", 2);
+      const pill = new Rect(0, 0, 230, 46).anchor("midright", r.right - 24, r.centery);
+      drawRect(surf, [226, 176, 100], pill, 0, 23);
+      drawRect(surf, [140, 90, 44], pill, 3, 23);
+      const col = val === "ON" ? [40, 120, 60] : val === "OFF" ? [120, 40, 40] : DARK;
+      draw_text(surf, val, 30, col, [pill.centerx, pill.centery]);
+      if (sel) {
+        draw_text(surf, "<", 34, GOLD, [pill.left - 18, pill.centery], "center", 2);
+        draw_text(surf, ">", 34, GOLD, [pill.right + 18, pill.centery], "center", 2);
+      }
+    });
+    draw_text(surf, "UP/DOWN select   LEFT/RIGHT/ENTER change   ESC back", 24, CREAM, [W / 2, H - 52], "center", 3);
+    if (this.settings_return === "PAUSED")
+      draw_text(surf, "Difficulty layout changes apply when you restart the level.", 20, CARAMEL, [W / 2, H - 24], "center", 2);
+  }
+
+  // -- credits --------------------------------------------------------- //
+  build_credit_surfaces() {
+    const [items, words] = build_credits();
+    this.credits_words = words;
+    const col_w = 900;
+    const lines = [];
+    let y = 20;
+    for (const [kind, text] of items) {
+      if (kind === "h") {
+        y += 40;
+        const img = render_text(text, 44, GOLD, 3);
+        lines.push([img, W / 2 - Math.floor(img.w / 2), y]);
+        y += img.h + 16;
+      } else {
+        const prefix = kind === "b" ? "* " : "";
+        const words_ = (prefix + text).split(/\s+/).filter(Boolean);
+        let cur = "";
+        for (const w of words_) {
+          const test = (cur + " " + w).trim();
+          if (textWidth(test, 30) > col_w && cur) {
+            lines.push([render_text(cur, 30, CREAM, 2), W / 2 - col_w / 2, y]);
+            y += 40;
+            cur = w;
+          } else cur = test;
+        }
+        if (cur) {
+          lines.push([render_text(cur, 30, CREAM, 2), W / 2 - col_w / 2, y]);
+          y += 40;
+        }
+        y += 14;
+      }
+    }
+    y += 80;
+    for (const [text, size, col] of [["THANK YOU FOR PLAYING CHOCO RUN", 52, GOLD], ["ALL HAIL KING CHOCO", 64, CREAM]]) {
+      const img = render_text(text, size, col, 4);
+      lines.push([img, W / 2 - Math.floor(img.w / 2), y]);
+      y += img.h + 30;
+    }
+    y += 150;
+    this.credits_lines = lines;
+    this.credits_total = y;
+    this.credits_view_h = H - 190 - 90;
+  }
+
+  draw_crown(surf, cx, cy, s = 1.0) {
+    let pts = [[-40, 18], [-46, -22], [-22, 0], [0, -34], [22, 0], [46, -22], [40, 18]];
+    pts = pts.map(([x, y]) => [cx + x * s, cy + y * s]);
+    drawPolygon(surf, GOLD, pts);
+    drawPolygon(surf, DARK, pts, 3);
+    drawRect(surf, GOLD_D, [cx - 40 * s, cy + 14 * s, 80 * s, 12 * s], 0, 4);
+    for (const [dx, col] of [[-46, PINK], [0, MINT], [46, PINK]])
+      drawCircle(surf, col, Math.trunc(cx + dx * s), Math.trunc(cy - (dx ? 22 : 34) * s), Math.trunc(7 * s));
+  }
+
+  _credits_bg() {
+    let s = _tex.credits_bg;
+    if (!s) {
+      s = vgradient(W, H, [56, 30, 22], [24, 12, 9]);
+      const rng = new RNG(4);
+      for (let i = 0; i < 60; i++) {
+        const x = rng.randint(0, W), y = rng.randint(0, H);
+        drawRect(s, [66, 38, 26], [x, y, rng.randint(30, 80), rng.randint(20, 50)], 0, 8);
+      }
+      _tex.credits_bg = s;
+    }
+    return s;
+  }
+
+  draw_credits(surf) {
+    const t = this.t;
+    if (this.credits_lines === null) this.build_credit_surfaces();
+    blit(surf, this._credits_bg(), 0, 0);
+    draw_drips(surf, t, 18, DARK2, 9, 20);
+    this.draw_crown(surf, W / 2 - 340, 70, 1.1);
+    this.draw_crown(surf, W / 2 + 340, 70, 1.1);
+    draw_text(surf, "CREDITS", 72, CREAM, [W / 2, 78], "center", 5, DARK, 4);
+    const pul = 1 + 0.03 * Math.sin(t * 3);
+    const txt = render_text("ALL CREDITS GOES TO THE KING CHOCO", 50, GOLD, 4);
+    draw_glow(surf, W / 2, 150, 260, [255, 190, 80]);
+    const tw = txt.w * pul, th = txt.h * pul;
+    blitScaled(surf, txt, W / 2 - tw / 2, 152 - th / 2, tw, th);
+    // scroll area
+    const area = new Rect(0, 190, W, this.credits_view_h);
+    const sc = this.credits_scroll;
+    withClip(surf, area, () => {
+      for (const [img, x, y] of this.credits_lines) {
+        const yy = 190 + y - sc;
+        if (-60 < yy - 190 && yy - 190 < area.h + 20) blit(surf, img, x, yy);
+      }
+    });
+    // fades
+    if (!this._fade) {
+      this._fade = new Surf(W, 26);
+      const g = this._fade.ctx.createLinearGradient(0, 0, 0, 26);
+      g.addColorStop(0, "rgba(40,20,14,1)");
+      g.addColorStop(1, "rgba(40,20,14,0)");
+      this._fade.ctx.fillStyle = g;
+      this._fade.ctx.fillRect(0, 0, W, 26);
+    }
+    blit(surf, this._fade, 0, 190);
+    surf.ctx.save();
+    surf.ctx.translate(0, area.bottom);
+    surf.ctx.scale(1, -1);
+    surf.ctx.drawImage(this._fade.canvas, 0, 0);
+    surf.ctx.restore();
+    // scrollbar
+    const mx = Math.max(1, this.credits_total - this.credits_view_h);
+    const bar_h = Math.max(40, area.h * area.h / this.credits_total);
+    const by = area.y + (area.h - bar_h) * (sc / mx);
+    drawRect(surf, DARK2, [W - 26, area.y, 10, area.h], 0, 5);
+    drawRect(surf, GOLD, [W - 26, by, 10, bar_h], 0, 5);
+    // footer
+    draw_choco_button(surf, new Rect(W / 2 - 120, H - 70, 240, 54), "BACK", true, t, 34);
+    draw_text(surf, "UP/DOWN  PGUP/PGDN  MOUSE WHEEL: scroll      ESC / ENTER: back", 20, CREAM, [W / 2, H - 12], "center", 2);
+  }
+
+  // -- game over ------------------------------------------------------- //
+  draw_game_over(surf) {
+    const t = this.t;
+    this.menu_bg.draw(surf, 0.62, false);
+    draw_drips(surf, t, 40, [30, 16, 10], 8, 22);
+    draw_text(surf, "GAME OVER", 120, [255, 130, 120], [W / 2, 140], "center", 7, DARK, 6);
+    for (const dx of [-1, 1]) draw_heart(surf, W / 2 + dx * 420, 140, 50, [90, 50, 44]);
+    draw_text(surf, `FINAL SCORE: ${String(this.score).padStart(5, "0")}`, 52, GOLD, [W / 2, 265], "center", 4);
+    draw_text(surf, `CHOCO COINS: ${String(this.coins).padStart(2, "0")}`, 42, CREAM, [W / 2, 330], "center", 3);
+    if (this.cp_snapshot) draw_text(surf, "You will restart from the checkpoint!", 28, MINT, [W / 2, 385], "center", 3);
+    this.menus.GAME_OVER.draw(surf, t);
+    draw_text(surf, "UP / DOWN  +  ENTER", 24, CREAM, [W / 2, H - 36], "center", 3);
+  }
+
+  // -- pause ----------------------------------------------------------- //
+  draw_pause(surf) {
+    surf.ctx.fillStyle = "rgba(25,12,8,0.686)";
+    surf.ctx.fillRect(0, 0, W, H);
+    draw_text(surf, "PAUSED", 100, CREAM, [W / 2, 180], "center", 6, DARK, 5);
+    this.menus.PAUSED.draw(surf, this.t);
+    draw_text(surf, "ESC: resume     UP / DOWN + ENTER", 24, CREAM, [W / 2, H - 40], "center", 3);
+  }
+
+  // -- level complete -------------------------------------------------- //
+  draw_level_complete(surf) {
+    let k = clamp(this.lc_t / 0.8, 0, 1);
+    k = 1 - Math.pow(1 - k, 3);
+    const top = Math.trunc(-480 + 480 * k);
+    const rect = new Rect(W / 2 - 380, 40 + top, 760, 520);
+    panel(surf, rect, [60, 32, 22], GOLD, 26, 5, 235);
+    draw_text(surf, "LEVEL COMPLETE!", 84, GOLD, [W / 2, rect.y + 70], "center", 6, DARK, 5);
+    const secs = Math.trunc(this.time_played);
+    const lv = this.level;
+    const lines = [`CHOCO COINS: ${this.coins}/${lv.total_coins}`, `SCORE: ${this.score}`,
+      `TIME: ${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`];
+    lines.forEach((ln, i) => draw_text(surf, ln, 48, CREAM, [W / 2, rect.y + 170 + i * 64], "center", 4));
+    if (this.coins >= lv.total_coins) draw_text(surf, "ALL COINS - SWEET!", 30, MINT, [W / 2, rect.y + 360], "center", 3);
+    else draw_text(surf, "ALL HAIL KING CHOCO", 30, CARAMEL, [W / 2, rect.y + 360], "center", 3);
+    const m = this.menus.LEVEL_COMPLETE;
+    if (this.lc_t > 1.0) {
+      m.rects = [0, 1].map(i => new Rect(W / 2 - 360 + i * 380, rect.bottom - 100, 340, 62));
+      m.draw(surf, this.t);
+      draw_text(surf, "LEFT / RIGHT or UP / DOWN + ENTER", 20, CREAM, [W / 2, H - 24], "center", 2);
+    }
+  }
+
+  // -- play scene ------------------------------------------------------ //
+  draw_play(surf) {
+    const w = this.world;
+    const lv = this.level, p = this.player;
+    const cam = Math.round(this.cam_x);
+    const t = this.t;
+    this.bg.draw(w, cam, t, cam / (LEVEL_W - W));
+    // river
+    const ry = GROUND_Y + 70;
+    drawRect(w, [70, 38, 24], [0, ry, W, H - ry]);
+    for (let x = 0; x < W + 40; x += 40) {
+      const yy = ry + Math.sin(t * 2.2 + (x + cam) * 0.04) * 5;
+      drawCircle(w, [110, 66, 40], x, Math.trunc(yy), 22);
+    }
+    drawLine(w, [150, 92, 54], [0, ry - 6], [W, ry - 6], 3);
+    // factory + checkpoint
+    this.draw_factory(w, cam, t);
+    this.draw_checkpoint(w, cam, t);
+    // hazards (layer 0) behind pipes
+    for (const h of lv.hazards) if (h.layer === 0 && h.right - cam > -100 && h.left - cam < W + 100) h.draw(w, cam, t);
+    // ground
+    const tile = ground_tile();
+    for (const pl of lv.platforms) {
+      if (pl.kind !== "ground") continue;
+      const x0 = Math.max(pl.rect.left, cam - TILE);
+      const x1 = Math.min(pl.rect.right, cam + W + TILE);
+      if (x1 <= x0) continue;
+      const clip = new Rect(Math.trunc(pl.rect.left - cam), 0, pl.rect.w, H).clip(new Rect(0, 0, W, H));
+      withClip(w, clip, () => {
+        let sx = Math.floor(x0 / TILE) * TILE;
+        while (sx < x1) {
+          blit(w, tile, sx - cam, GROUND_Y);
+          sx += TILE;
+        }
+      });
+    }
+    for (const pl of lv.platforms) pl.draw(w, cam, t);
+    for (const h of lv.hazards) if (h.layer === 1 && h.right - cam > -100 && h.left - cam < W + 100) h.draw(w, cam, t);
+    // collectibles
+    for (const c of lv.coins) {
+      if (!c.taken) {
+        const sx = c.x - cam;
+        if (-30 < sx && sx < W + 30) draw_coin(w, sx, c.y + Math.sin(t * 3 + c.id) * 3, t, c.phase);
+      }
+    }
+    for (const s of lv.specials) if (!s.taken && -60 < s.x - cam && s.x - cam < W + 60) s.draw(w, cam, t);
+    for (const u of lv.powerups) if (!u.taken && -60 < u.x - cam && u.x - cam < W + 60) u.draw(w, cam, t);
+    for (const e of lv.enemies) e.draw(w, cam, t);
+    p.draw(w, cam);
+    for (const h of lv.hazards) if (h.layer === 2 && h.right - cam > -100 && h.left - cam < W + 100) h.draw(w, cam, t);
+    this.particles.draw(w, cam);
+    for (const pu of this.popups) {
+      draw_text(w, pu.text, pu.size, pu.color, [pu.x - cam, pu.y - pu.t * 60], "center", 3);
+    }
+    // blit with shake
+    let sx = 0, sy = 0;
+    if (this.shake > 0.5 && this.settings.shake) {
+      sx = Math.trunc(RND.uniform(-1, 1) * this.shake);
+      sy = Math.trunc(RND.uniform(-1, 1) * this.shake);
+      surf.fill(DARK);
+    }
+    blit(surf, w, sx, sy);
+    this.draw_hud(surf);
+  }
+
+  draw_factory(w, cam, t) {
+    const lv = this.level;
+    const fx = Math.round(lv.factory_x - cam);
+    if (fx > W + 400 || fx < -900) return;
+    const g = GROUND_Y;
+    // body
+    const body = new Rect(fx, g - 340, 620, 340);
+    drawRect(w, DARK, body.inflate(10, 10), 0, 14);
+    drawRect(w, MILK, body, 0, 12);
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 3; j++) {
+        const c = new Rect(fx + 20 + i * 118, g - 330 + j * 108, 104, 96);
+        drawRect(w, MILK2, c, 0, 10);
+        drawRect(w, [138, 84, 48], c.inflate(-14, -14), 0, 8);
+      }
+    }
+    // towers
+    for (const [tx, th] of [[fx - 50, 440], [fx + 560, 480]]) {
+      drawRect(w, DARK, [tx - 3, g - th - 3, 116, th + 3], 0, 8);
+      drawRect(w, DARK2, [tx, g - th, 110, th], 0, 8);
+      drawPolygon(w, PINK, [[tx - 12, g - th], [tx + 122, g - th], [tx + 55, g - th - 90]]);
+      drawPolygon(w, DARK, [[tx - 12, g - th], [tx + 122, g - th], [tx + 55, g - th - 90]], 4);
+      drawCircle(w, GOLD, Math.trunc(tx + 55), Math.trunc(g - th - 96), 10);
+      for (let k = 0; k < 3; k++) drawRect(w, GOLD, [tx + 38, g - th + 40 + k * 90, 34, 44], 0, 14);
+    }
+    // chimneys with smoke
+    for (const cx_ of [fx + 120, fx + 260, fx + 440]) {
+      drawRect(w, DARK2, [cx_, g - 460, 44, 130]);
+      drawRect(w, PINK, [cx_ - 6, g - 470, 56, 22], 0, 6);
+      for (let j = 0; j < 4; j++) {
+        const ph = mod(t * 0.6 + j * 0.25 + cx_ * 0.01, 1);
+        drawCircle(w, [255, 235, 225], Math.trunc(cx_ + 22 + Math.sin(t + j) * 14), Math.trunc(g - 480 - ph * 140), Math.trunc(14 + ph * 22));
+      }
+    }
+    // sign
+    const sign = new Rect(fx + 90, g - 400, 440, 60);
+    panel(w, sign, DARK, GOLD, 14, 4);
+    draw_text(w, "CHOCO FACTORY", 40, GOLD, [sign.centerx, sign.centery], "center", 2);
+    // gate
+    const gt = lv.gate;
+    const gr = new Rect(gt.x - cam, gt.y, gt.w, gt.h);
+    drawRect(w, DARK, gr.inflate(14, 14), 0, 0, { tl: 70, tr: 70 });
+    drawRect(w, [255, 214, 120], gr, 0, 0, { tl: 66, tr: 66 });
+    draw_glow(w, gr.centerx, gr.centery, 160, [255, 220, 140]);
+    drawLine(w, DARK2, [gr.centerx, gr.y + 20], [gr.centerx, gr.bottom], 4);
+    for (let k = 0; k < 3; k++) drawCircle(w, GOLD, Math.trunc(gr.x + 22 + k * 53), Math.trunc(gr.y - 22), 8);
+  }
+
+  draw_checkpoint(w, cam, t) {
+    const lv = this.level;
+    const x = lv.checkpoint_x - cam;
+    if (x < -80 || x > W + 80) return;
+    const g = GROUND_Y;
+    drawRect(w, DARK, [x - 6, g - 210, 12, 210]);
+    drawRect(w, [226, 176, 100], [x - 4, g - 208, 8, 208]);
+    for (let k = 0; k < 5; k++) drawCircle(w, DARK, Math.trunc(x), g - 24 - k * 38, 3);
+    drawCircle(w, GOLD, Math.trunc(x), g - 214, 9);
+    const fy = g - 200 + (lv.cp_reached ? 0 : 90);
+    const pts = [[x + 4, fy]];
+    for (let i = 0; i < 61; i += 10) pts.push([x + 4 + i, fy + 6 + Math.sin(t * 5 + i * 0.12) * 5 * (i / 60)]);
+    for (let i = 60; i >= 0; i -= 10) pts.push([x + 4 + i, fy + 56 + Math.sin(t * 5 + i * 0.12) * 5 * (i / 60)]);
+    const col = lv.cp_reached ? MILK2 : MILK;
+    drawPolygon(w, DARK, pts);
+    drawPolygon(w, col, pts.map(([a, b]) => [a + (a > x ? 2 : 0), b]));
+    draw_choco_bar(w, Math.trunc(x + 34), Math.trunc(fy + 32), 30, 22);
+    if (lv.cp_reached) draw_glow(w, x, g - 120, 90, [150, 255, 200]);
+  }
+
+  // -- HUD ------------------------------------------------------------- //
+  draw_hud(surf) {
+    const p = this.player;
+    const t = this.t;
+    panel(surf, [16, 14, 300, 84], [50, 28, 20], GOLD, 16, 3, 215);
+    draw_text(surf, `SCORE: ${String(this.score).padStart(5, "0")}`, 30, CREAM, [32, 36], "midleft", 2);
+    const sc = 1.0 + this.coin_pulse * 1.2;
+    draw_coin(surf, 40, 74, t, 0, 13);
+    draw_text(surf, `CHOCO COINS: ${String(this.coins).padStart(2, "0")}`, Math.trunc(26 * sc), GOLD, [62, 72], "midleft", 2);
+    // hearts
+    panel(surf, [W - 232, 14, 216, 62], [50, 28, 20], GOLD, 16, 3, 215);
+    for (let i = 0; i < 3; i++) {
+      const full = i < p.hearts;
+      const shake = (p.hit_t > 0 && full) ? Math.sin(t * 40) * 3 : 0;
+      draw_heart(surf, W - 190 + i * 66 + Math.trunc(shake), 42, 40, full ? [240, 60, 90] : [90, 56, 52],
+        full ? DARK : [40, 24, 20]);
+      if (full) drawCircle(surf, [255, 170, 190], W - 198 + i * 66, 34, 4);
+    }
+    // time + progress
+    const secs = Math.trunc(this.time_played);
+    const pw = 360;
+    const px = W / 2 - pw / 2;
+    panel(surf, [px - 14, 12, pw + 28, 50], [50, 28, 20], GOLD, 14, 3, 205);
+    draw_text(surf, `TIME ${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`, 20, CREAM, [W / 2, 24], "center", 2);
+    drawRect(surf, DARK, [px, 40, pw, 10], 0, 5);
+    const prog = clamp(p.cx / this.level.gate.x, 0, 1);
+    drawRect(surf, CARAMEL, [px, 40, Math.trunc(pw * prog), 10], 0, 5);
+    drawCircle(surf, PINK, Math.trunc(px + pw * prog), 45, 8);
+    drawCircle(surf, DARK, Math.trunc(px + pw * prog), 45, 8, 2);
+    const cpx = px + pw * this.level.checkpoint_x / this.level.gate.x;
+    drawLine(surf, MINT, [cpx, 36], [cpx, 54], 3);
+    if (p.boost > 0) {
+      const r = new Rect(0, 0, 330, 52).anchor("midtop", W / 2, 74);
+      panel(surf, r, [110, 40, 70], PINK, 16, 3, 235);
+      draw_text(surf, `CHOCO BOOST: ${Math.ceil(p.boost)}`, 30, WHITE_CHOC, [r.centerx, r.centery], "center", 3);
+      drawRect(surf, DARK, [r.x + 14, r.bottom - 10, r.w - 28, 6], 0, 3);
+      drawRect(surf, GOLD, [r.x + 14, r.bottom - 10, Math.trunc((r.w - 28) * p.boost / 5), 6], 0, 3);
+    }
+    // banner
+    if (this.banner) {
+      const b = this.banner;
+      const a = Math.min(1, b.t / 0.25, (b.dur - b.t) / 0.4);
+      const ease = 1 - Math.pow(1 - Math.min(1, b.t / 0.3), 3);
+      const img = render_text(b.text, 64, b.color, 5, DARK, 4);
+      blit(surf, img, W / 2 - img.w / 2, 180 - 40 * (1 - ease) - img.h / 2, clamp(a, 0, 1));
+    }
+    // controls hint
+    if (this.state === "PLAYING" && !(this.touch && this.touch.enabled)) {
+      const a = this.hint_t < 12 ? 1 : 140 / 255;
+      const hint = render_text("A/D or LEFT/RIGHT: move     SPACE / W / UP: jump     ESC: pause", 20, CREAM, 2);
+      blit(surf, hint, W / 2 - hint.w / 2, H - 8 - hint.h, a);
+    }
+    // screen flash on hit
+    if (p.hit_t > 0.3) {
+      const al = clamp(90 * (p.hit_t - 0.3) / 0.2, 0, 90);
+      surf.ctx.fillStyle = `rgba(255,60,60,${al / 255})`;
+      surf.ctx.fillRect(0, 0, W, H);
+    }
+    // on-screen touch buttons (only visible on touch devices while playing)
+    if (this.touch) this.touch.draw(surf);
+  }
+}
+
+</script>
+<script>
+"use strict";
+/* ==========================================================================
+   MAIN: canvas fitting, keyboard / mouse / touch wiring, game loop
+   ========================================================================== */
+(function () {
+  const canvas = document.getElementById("game");
+  const rotateEl = document.getElementById("rotate");
+  const game = new Game(canvas);
+  const touch = new TouchControls(game);
+  game.touch = touch;
+  window.game = game;
+  const GAME_KEYS = new Set(["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown",
+                             "Home", "End", "Backspace", "F11", "Escape"]);
+
+  // keep the 1280x720 canvas letterboxed inside the window
+  function fit() {
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    canvas.style.width = Math.floor(W * s) + "px";
+    canvas.style.height = Math.floor(H * s) + "px";
+  }
+  window.addEventListener("resize", fit);
+  window.addEventListener("orientationchange", () => setTimeout(fit, 150));
+  fit();
+
+  function toCanvas(e) {
+    const r = canvas.getBoundingClientRect();
+    return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height];
+  }
+
+  function wake() { game.audio.resume(); }
+
+  // ------------------------------------------------------------ keyboard #
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (GAME_KEYS.has(e.code)) e.preventDefault();
+    wake();
+    game.keys.add(e.code);
+    if (e.repeat) return;               // pygame sends one KEYDOWN per press
+    game.handle_event({ type: "KEYDOWN", key: e.code });
+  });
+  window.addEventListener("keyup", (e) => { game.keys.delete(e.code); });
+  window.addEventListener("blur", () => { game.keys.clear(); touch.releaseAll(); });
+
+  // --------------------------------------------------------------- mouse #
+  // While playing, the mouse can press and hold the on-screen buttons just like a finger
+  // (one button at a time; slide the cursor from LEFT to RIGHT while holding to switch).
+  canvas.addEventListener("mousemove", (e) => {
+    const pos = toCanvas(e);
+    if (touch.owns("mouse")) touch.move("mouse", pos);
+    else game.handle_event({ type: "MOUSEMOTION", pos });
+  });
+  canvas.addEventListener("mousedown", (e) => {
+    wake();
+    const pos = toCanvas(e);
+    if (e.button === 0 && game.state === "PLAYING" && touch.enabled && touch.pick(pos)) {
+      touch.start("mouse", pos);
+      return;
+    }
+    game.handle_event({ type: "MOUSEBUTTONDOWN", button: e.button + 1, pos });
+  });
+  window.addEventListener("mouseup", () => touch.end("mouse"));
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    game.handle_event({ type: "MOUSEWHEEL", y: -Math.sign(e.deltaY) });
+  }, { passive: false });
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  // --------------------------------------------------------------- touch #
+  // While playing, touches drive the on-screen buttons (multi-touch).
+  // Everywhere else a tap behaves like a mouse click; on the credits screen a
+  // finger drag scrolls the text instead.
+  const drags = new Map();      // touch id -> {y, moved, pos}
+
+  function tap(pos) {
+    game.handle_event({ type: "MOUSEMOTION", pos });
+    game.handle_event({ type: "MOUSEBUTTONDOWN", button: 1, pos });
+  }
+
+  canvas.addEventListener("touchstart", (e) => {
+    wake();
+    for (const t of e.changedTouches) {
+      const pos = toCanvas(t);
+      if (game.state === "PLAYING") {
+        touch.start(t.identifier, pos);
+      } else if (game.state === "CREDITS") {
+        drags.set(t.identifier, { y: pos[1], moved: 0, pos });
+      } else {
+        tap(pos);
+      }
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  canvas.addEventListener("touchmove", (e) => {
+    for (const t of e.changedTouches) {
+      const pos = toCanvas(t);
+      if (touch.owns(t.identifier)) touch.move(t.identifier, pos);
+      else if (drags.has(t.identifier)) {
+        const d = drags.get(t.identifier);
+        const dy = pos[1] - d.y;
+        d.y = pos[1];
+        d.moved += Math.abs(dy);
+        game.credits_scroll -= dy;
+        game.credits_idle = 0;
+      }
+    }
+    e.preventDefault();
+  }, { passive: false });
+
+  function touchDone(e) {
+    for (const t of e.changedTouches) {
+      touch.end(t.identifier);
+      const d = drags.get(t.identifier);
+      if (d) {
+        drags.delete(t.identifier);
+        if (d.moved < 14 && e.type === "touchend") tap(d.pos);     // a tap, not a scroll
+      }
+    }
+    e.preventDefault();
+  }
+  canvas.addEventListener("touchend", touchDone, { passive: false });
+  canvas.addEventListener("touchcancel", touchDone, { passive: false });
+
+  // stop pinch-zoom / double-tap zoom inside the page
+  for (const ev of ["gesturestart", "gesturechange", "gestureend"])
+    document.addEventListener(ev, (e) => e.preventDefault());
+  document.addEventListener("dblclick", (e) => e.preventDefault());
+
+  document.addEventListener("fullscreenchange", () => {
+    game.settings.fullscreen = !!document.fullscreenElement;
+    setTimeout(fit, 50);
+  });
+
+  // pause automatically when the app / tab goes to the background
+  function autoPause() {
+    if (game.state === "PLAYING" && !game.trans) game.handle_event({ type: "KEYDOWN", key: K.escape });
+    touch.releaseAll();
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) autoPause(); });
+
+  // --------------------------------------------------------------- loop #
+  let last = performance.now();
+  let portrait = false;
+  function frame(now) {
+    if (!game.running) {
+      if (window.AndroidApp) { window.AndroidApp.quit(); return; }     // Android app: close it
+      document.getElementById("bye").style.display = "flex";
+      canvas.style.display = "none";
+      return;
+    }
+    // ask touch users to rotate the phone (and pause meanwhile)
+    const p = touch.touchDevice && window.innerHeight > window.innerWidth;
+    if (p !== portrait) {
+      portrait = p;
+      rotateEl.style.display = p ? "flex" : "none";
+      if (p) autoPause();
+    }
+    touch.tick();
+    const dt = Math.min((now - last) / 1000, 1 / 30);
+    last = now;
+    game.t += dt;
+    game.update(dt);
+    game.draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // offline support / installable web app
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+
+</script>
+</body>
+</html>

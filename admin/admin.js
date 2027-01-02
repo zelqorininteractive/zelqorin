@@ -70,7 +70,7 @@
         description:
           'Guide Choco through challenging obstacles, jump across platforms, collect chocolate coins, avoid enemies, and explore colourful worlds on an exciting adventure to reach the Choco Factory!',
         platforms: 'Windows / Android / Browser',
-        playUrl: 'https://zelqorin.itch.io/choco-run-browser-pc',
+        playUrl: 'choco-run.html',
         trailerUrl: 'https://youtu.be/F_3J5EJWbyc?si=91DFCeRfYGeFmqxj',
         cover: 'assets/choco-run.jpg',
       },
@@ -89,7 +89,7 @@
         id: 'ann-1',
         title: 'Choco Run v1.2.4 Now Playable on Browser, Windows & Android',
         tag: 'RELEASE',
-        body: 'Our debut 2D platformer is live on itch.io! Jump in instantly from your browser or download the standalone builds.',
+        body: 'Our debut 2D platformer is live! Jump in instantly from your browser or download the standalone builds.',
         published: true,
         ts: Date.now() - 86400000,
       },
@@ -106,7 +106,6 @@
     },
     socials: {
       email: 'xpale475@gmail.com',
-      itch: 'https://zelqorin.itch.io/',
       twitter: 'https://twitter.com/ZELQORIN1',
       twitterHandle: '@Zelqorin',
       youtube: 'https://youtube.com/@zelqorininteractive?si=UeHGqtXwWJwADtBa',
@@ -932,7 +931,6 @@
 
     // Social Links form
     document.getElementById('soc-email').value = cms.socials.email;
-    document.getElementById('soc-itch').value = cms.socials.itch;
     document.getElementById('soc-twitter').value = cms.socials.twitter;
     document.getElementById('soc-twitter-handle').value = cms.socials.twitterHandle;
     document.getElementById('soc-youtube').value = cms.socials.youtube;
@@ -1129,7 +1127,6 @@
     const cms = loadCMS();
     const nextSocials = {
       email: document.getElementById('soc-email').value.trim(),
-      itch: document.getElementById('soc-itch').value.trim(),
       twitter: document.getElementById('soc-twitter').value.trim(),
       twitterHandle: document.getElementById('soc-twitter-handle').value.trim(),
       youtube: document.getElementById('soc-youtube').value.trim(),

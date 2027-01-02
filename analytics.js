@@ -211,13 +211,12 @@
         if (val) val.textContent = cms.socials.email;
       }
       const links = document.querySelectorAll('.connect-grid a.connect-card');
-      if (links[0] && cms.socials.itch) links[0].href = cms.socials.itch;
-      if (links[1] && cms.socials.twitter) {
-        links[1].href = cms.socials.twitter;
-        const handle = links[1].querySelector('.connect-value');
+      if (links[0] && cms.socials.twitter) {
+        links[0].href = cms.socials.twitter;
+        const handle = links[0].querySelector('.connect-value');
         if (handle && cms.socials.twitterHandle) handle.textContent = cms.socials.twitterHandle;
       }
-      if (links[2] && cms.socials.youtube) links[2].href = cms.socials.youtube;
+      if (links[1] && cms.socials.youtube) links[1].href = cms.socials.youtube;
     }
   }
 
